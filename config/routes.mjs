@@ -95,6 +95,7 @@ export const ROUTES = [
   '/mobile',
   '/news',
   '/news-sitemap.xml',
+  '/articles-sitemap.xml',
   '/account',
   '/options',
   '/options/[commodity]',

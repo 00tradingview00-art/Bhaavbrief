@@ -51,4 +51,5 @@ export const LIVE_DATA_IMPORT_MARKERS = [
 export const LIVE_DATA_EXEMPT = [
   'app/sitemap.xml/route.ts',
   'app/news-sitemap.xml/route.ts',
+  'app/articles-sitemap.xml/route.ts',
 ]
