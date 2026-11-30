@@ -68,5 +68,15 @@
     "verdict": "rejected",
     "resolvedValue": 3599.9,
     "resolvedAt": "2026-11-26T12:51:51.568Z"
+  },
+  {
+    "forEdition": 155,
+    "resolvedByEdition": 156,
+    "edgeMetric": "WTI",
+    "edgeLevel": 85.69,
+    "edgeCondition": "above",
+    "verdict": "rejected",
+    "resolvedValue": 84.24,
+    "resolvedAt": "2026-11-30T13:59:06.134Z"
   }
 ]

@@ -252,12 +252,13 @@
       "startDate": "2026-11-26",
       "status": "active",
       "editions": [
-        154
+        154,
+        156
       ],
-      "latestDay": 1,
-      "summary": "Renewed Iranian attacks on tankers in Strait of Hormuz drive WTI crude $2.60 higher to $84.65, signaling sustained geopolitical risk premium in oil markets.",
+      "latestDay": 2,
+      "summary": "MCX Crude remains the primary daily narrative — day 2, combined move 5.8% over the last 3 editions. Latest: Gold Drops ₹1,548 as Crude Rises — Geopolitical Premium Splits.",
       "primaryCommodity": "MCX Crude",
-      "keyLevel": "₹7862",
+      "keyLevel": "₹7803",
       "tags": [
         "Iran",
         "MCX Crude",

@@ -1,5 +1,9 @@
 {
+<<<<<<< Updated upstream
   "generatedAt": "2026-11-30T13:59:08.912Z",
+=======
+  "generatedAt": "2026-11-30T13:59:05.677Z",
+>>>>>>> Stashed changes
   "generatedAtIST": "2026-11-30 19:29 IST",
   "source": "kite+yahoo",
   "instruments": {
@@ -28,9 +32,15 @@
       "unit": "INR/kg"
     },
     "MCX_NATGAS": {
+<<<<<<< Updated upstream
       "price": 314.4,
       "prevClose": 327.4,
       "changePct": -3.9707,
+=======
+      "price": 314.6,
+      "prevClose": 327.4,
+      "changePct": -3.9096,
+>>>>>>> Stashed changes
       "unit": "INR/mmBtu"
     },
     "USDINR": {
@@ -40,9 +50,15 @@
       "unit": "INR"
     },
     "COMEX_GOLD": {
+<<<<<<< Updated upstream
       "price": 3655.1,
       "prevClose": 3668.5,
       "changePct": -0.3653,
+=======
+      "price": 3654.5,
+      "prevClose": 3668.5,
+      "changePct": -0.3816,
+>>>>>>> Stashed changes
       "unit": "USD/oz"
     },
     "COMEX_SILVER": {
@@ -52,9 +68,15 @@
       "unit": "USD/oz"
     },
     "WTI": {
+<<<<<<< Updated upstream
       "price": 84.25,
       "prevClose": 83.08,
       "changePct": 1.4083,
+=======
+      "price": 84.24,
+      "prevClose": 83.08,
+      "changePct": 1.3962,
+>>>>>>> Stashed changes
       "unit": "USD/bbl"
     },
     "BRENT": {
@@ -66,7 +88,11 @@
     "HENRY_HUB": {
       "price": 3.41,
       "prevClose": 3.49,
+<<<<<<< Updated upstream
       "changePct": -2.4348,
+=======
+      "changePct": -2.4635,
+>>>>>>> Stashed changes
       "unit": "USD/mmBtu"
     },
     "COMEX_COPPER": {
@@ -94,9 +120,15 @@
       "unit": "INR/kg"
     },
     "MCX_NICKEL": {
+<<<<<<< Updated upstream
       "price": 1458,
       "prevClose": 1473.3,
       "changePct": -1.0385,
+=======
+      "price": 1457.1,
+      "prevClose": 1473.3,
+      "changePct": -1.0996,
+>>>>>>> Stashed changes
       "unit": "INR/kg"
     },
     "MCX_ELECTRICITY": {
@@ -132,8 +164,13 @@
     }
   },
   "derived": {
+<<<<<<< Updated upstream
     "importParityGoldINR": 109030,
     "mcxComexGoldSpreadPct": 13.41,
+=======
+    "importParityGoldINR": 109012,
+    "mcxComexGoldSpreadPct": 13.43,
+>>>>>>> Stashed changes
     "importParitySilverINR": 129967,
     "mcxComexSilverSpreadPct": 14.87,
     "goldSilverRatio": 83.9
