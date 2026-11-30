@@ -1,9 +1,15 @@
 {
-  "generatedAt": "2026-11-29T05:39:52.588Z",
+  "generatedAt": "2026-11-30T06:13:09.248Z",
   "overallStatus": "yellow",
   "health": {
-    "status": "green",
-    "issues": []
+    "status": "yellow",
+    "issues": [
+      {
+        "level": "yellow",
+        "component": "content/briefs",
+        "message": "No brief dated 2026-11-30 or 2026-11-29"
+      }
+    ]
   },
   "audit": {
     "learnIssues": [],
