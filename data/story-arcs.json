@@ -253,10 +253,11 @@
       "status": "active",
       "editions": [
         154,
-        156
+        156,
+        158
       ],
-      "latestDay": 2,
-      "summary": "MCX Crude remains the primary daily narrative — day 2, combined move 5.8% over the last 3 editions. Latest: Gold Drops ₹1,548 as Crude Rises — Geopolitical Premium Splits.",
+      "latestDay": 3,
+      "summary": "MCX Crude continues geopolitical premium narrative (day 3) — WTI-Brent spread reversal signals shift in supply risk perception as crude holds ₹7991 with Gold declining.",
       "primaryCommodity": "MCX Crude",
       "keyLevel": "₹7803",
       "tags": [

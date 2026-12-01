@@ -1,6 +1,26 @@
 [
   {
     "type": "brief",
+    "slug": "edition-158",
+    "href": "/briefs/edition-158",
+    "title": "WTI Surges $3.84 as Brent Drops — The Crude Spread Breaks Open",
+    "description": "A rare WTI-Brent inversion deepens as geopolitical premium fragments, leaving MCX crude caught between two opposing global signals.",
+    "excerpt": "MCX Gold ₹122999 | Crude ₹7991 | USDINR ₹92.78 — Gold -0.81% | Crude +0.11% | Silver -0.40% Yesterday's Edge — Result: Edition #157 watched whether COMEX GOLD would close below 3,657. Confirmed ✓, now",
+    "date": "2026-12-01T21:31:49.409Z",
+    "edition": "158",
+    "tags": [
+      "MCX Crude",
+      "MCX Gold",
+      "Geopolitics"
+    ],
+    "commodities": [
+      "MCX Crude",
+      "MCX Gold"
+    ],
+    "commodity": ""
+  },
+  {
+    "type": "brief",
     "slug": "edition-157",
     "href": "/briefs/edition-157",
     "title": "Rupee Firms ₹0.83 as Gold Slips — Safe-Haven Premium Narrows",

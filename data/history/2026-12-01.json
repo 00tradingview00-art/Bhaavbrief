@@ -1,5 +1,9 @@
 {
+<<<<<<< Updated upstream
   "generatedAt": "2026-12-01T21:31:39.168Z",
+=======
+  "generatedAt": "2026-12-01T21:31:47.849Z",
+>>>>>>> Stashed changes
   "generatedAtIST": "2026-12-02 03:01 IST",
   "source": "kite+yahoo",
   "instruments": {
@@ -40,14 +44,21 @@
       "unit": "INR"
     },
     "COMEX_GOLD": {
+<<<<<<< Updated upstream
       "price": 3631.8,
       "prevClose": 3665.8,
       "changePct": -0.9275,
+=======
+      "price": 3631.7,
+      "prevClose": 3665.8,
+      "changePct": -0.9302,
+>>>>>>> Stashed changes
       "unit": "USD/oz"
     },
     "COMEX_SILVER": {
       "price": 43.37,
       "prevClose": 42.92,
+<<<<<<< Updated upstream
       "changePct": 1.0532,
       "unit": "USD/oz"
     },
@@ -55,6 +66,15 @@
       "price": 86.25,
       "prevClose": 82.4,
       "changePct": 4.6723,
+=======
+      "changePct": 1.0415,
+      "unit": "USD/oz"
+    },
+    "WTI": {
+      "price": 86.24,
+      "prevClose": 82.4,
+      "changePct": 4.6602,
+>>>>>>> Stashed changes
       "unit": "USD/bbl"
     },
     "BRENT": {
@@ -133,7 +153,11 @@
     }
   },
   "derived": {
+<<<<<<< Updated upstream
     "importParityGoldINR": 108335,
+=======
+    "importParityGoldINR": 108332,
+>>>>>>> Stashed changes
     "mcxComexGoldSpreadPct": 13.54,
     "importParitySilverINR": 129370,
     "mcxComexSilverSpreadPct": 15.66,

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T21:31:39.168Z",
+  "generatedAt": "2026-12-01T21:31:47.849Z",
   "generatedAtIST": "2026-12-02 03:01 IST",
   "source": "kite+yahoo",
   "instruments": {
@@ -40,21 +40,21 @@
       "unit": "INR"
     },
     "COMEX_GOLD": {
-      "price": 3631.8,
+      "price": 3631.7,
       "prevClose": 3665.8,
-      "changePct": -0.9275,
+      "changePct": -0.9302,
       "unit": "USD/oz"
     },
     "COMEX_SILVER": {
       "price": 43.37,
       "prevClose": 42.92,
-      "changePct": 1.0532,
+      "changePct": 1.0415,
       "unit": "USD/oz"
     },
     "WTI": {
-      "price": 86.25,
+      "price": 86.24,
       "prevClose": 82.4,
-      "changePct": 4.6723,
+      "changePct": 4.6602,
       "unit": "USD/bbl"
     },
     "BRENT": {
@@ -133,7 +133,7 @@
     }
   },
   "derived": {
-    "importParityGoldINR": 108335,
+    "importParityGoldINR": 108332,
     "mcxComexGoldSpreadPct": 13.54,
     "importParitySilverINR": 129370,
     "mcxComexSilverSpreadPct": 15.66,
