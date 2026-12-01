@@ -1,13 +1,13 @@
 {
   "lastPrices": {
-    "gold": 120359,
-    "silver": 140917,
-    "crude": 7650,
-    "copper": 1121.65,
-    "natgas": 334.4,
-    "usdinr": 92.92
+    "gold": 123187,
+    "silver": 149750,
+    "crude": 7743,
+    "copper": 1155.35,
+    "natgas": 316.5,
+    "usdinr": 92.31
   },
-  "lastChecked": "2026-11-25T13:11:11.555Z",
+  "lastChecked": "2026-12-01T06:03:51.483Z",
   "lastCirculars": {
     "sebi": "Sebi eases commodity position limits, caps penalties for breaches - Livemint",
     "mcx": null,
@@ -15,21 +15,19 @@
     "ppac": null
   },
   "lastEia": {
-    "period": "2026-11-13",
-    "value": "234"
+    "period": "2026-11-20",
+    "value": "162"
   },
   "lastGeoNews": {
     "mideast": "Oil Tanker On Fire After Being Hit By \"Unknown Projectile\" In Hormuz Strait - ND",
     "iran": "Crude oil prices rise amid escalating US-Iran war, supply fears; Brent above $70",
     "russia": "Putin’s War On Ukraine Puts Oil Giant Rosneft Under Mounting Pressure - Bloomber"
   },
-  "articlesToday": [
-    "2026-11-25/2026-11-25-mcx-nat-gas-15-99-to-339-mmbtu-withdrawal-season-storage-dra"
-  ],
-  "lastArticleAt": "2026-11-25T12:14:25.457Z",
+  "articlesToday": [],
+  "lastArticleAt": "2026-11-27T11:51:09.841Z",
   "lastCoveredAt": {
     "crude": "2026-11-19T11:14:27.757Z",
-    "silver": "2026-11-20T07:40:27.519Z",
+    "silver": "2026-11-27T11:51:09.841Z",
     "natgas": "2026-11-25T12:14:25.457Z",
     "copper": "2026-11-23T15:07:11.932Z"
   }
