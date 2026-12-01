@@ -1,6 +1,25 @@
 [
   {
     "type": "brief",
+    "slug": "edition-157",
+    "href": "/briefs/edition-157",
+    "title": "Rupee Firms ₹0.83 as Gold Slips — Safe-Haven Premium Narrows",
+    "description": "A sharply stronger rupee is quietly compressing MCX Gold even as COMEX holds firm, splitting the geopolitical premium story.",
+    "excerpt": "MCX Gold ₹123278 | Crude ₹7708 | USDINR ₹91.94 — Gold -0.58% | Crude -0.01% | Silver -0.36% Yesterday's Edge — Result: Edition #156 watched whether COMEX GOLD would close above 3,654.5. Confirmed ✓, n",
+    "date": "2026-12-01T04:00:52.180Z",
+    "edition": "157",
+    "tags": [
+      "MCX Gold",
+      "USD/INR",
+      "Macro"
+    ],
+    "commodities": [
+      "MCX Gold"
+    ],
+    "commodity": ""
+  },
+  {
+    "type": "brief",
     "slug": "edition-156",
     "href": "/briefs/edition-156",
     "title": "Gold Drops ₹1,548 as Crude Rises — Geopolitical Premium Splits",
