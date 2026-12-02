@@ -1,5 +1,24 @@
 [
   {
+    "type": "hawk-scan",
+    "slug": "2026-12-02-mcx-crude-surges-3-87-to-8-073-bbl-no-headline-catalyst-visi",
+    "href": "/articles/2026-12-02-mcx-crude-surges-3-87-to-8-073-bbl-no-headline-catalyst-visi",
+    "title": "MCX Crude surges 3.87% to ₹8,073/bbl — no headline catalyst visible",
+    "description": "MCX Crude ₹8,073/bbl +3.87% SURGING. No active geopolitical supply signal detected; move lacks clear catalyst.",
+    "excerpt": "TRIGGER MCX Crude has jumped 3.87% to ₹8,073/bbl, clearing the Hawk-Scan threshold, while WTI sits at $86.71 — but no Hormuz disruption, OPEC announcement, or sanctions escalation is active in today's",
+    "date": "2026-12-02T04:49:28.157Z",
+    "edition": "hawk-scan",
+    "tags": [
+      "MCX Crude",
+      "MCX Nat Gas"
+    ],
+    "commodity": "MCX Crude",
+    "commodities": [
+      "MCX Crude"
+    ],
+    "priceAtPublish": 8073
+  },
+  {
     "type": "brief",
     "slug": "edition-158",
     "href": "/briefs/edition-158",
