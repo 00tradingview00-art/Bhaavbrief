@@ -1,5 +1,26 @@
 [
   {
+    "type": "brief",
+    "slug": "edition-159",
+    "href": "/briefs/edition-159",
+    "title": "Silver Surges $3.25 as Gold Breaks ₹1,768 Above Edition 158",
+    "description": "COMEX Silver's 7.6% single-session surge is repricing the industrial-demand story faster than gold can follow.",
+    "excerpt": "MCX Gold ₹124767 | Crude ₹8119 | USDINR ₹93.39 — Crude +0.32% Yesterday's Edge — Result: Edition #158 watched whether WTI would close above 86.24. Confirmed ✓, now at 87.06. | Commodity | Global Price",
+    "date": "2026-12-03T03:45:58.658Z",
+    "edition": "159",
+    "tags": [
+      "MCX Silver",
+      "MCX Gold",
+      "MCX Copper"
+    ],
+    "commodities": [
+      "MCX Silver",
+      "MCX Gold",
+      "MCX Copper"
+    ],
+    "commodity": ""
+  },
+  {
     "type": "article",
     "slug": "2026-12-02-mcx-silver-surges-2-18-as-dollar-weakens-industrial-demand-s",
     "href": "/articles/2026-12-02-mcx-silver-surges-2-18-as-dollar-weakens-industrial-demand-s",
