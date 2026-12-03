@@ -1,13 +1,13 @@
 {
   "lastPrices": {
-    "gold": 123187,
-    "silver": 149750,
-    "crude": 7743,
-    "copper": 1155.35,
-    "natgas": 316.5,
-    "usdinr": 92.31
+    "gold": 128040,
+    "silver": 159490,
+    "crude": 7944,
+    "copper": 1185.6,
+    "natgas": 338.1,
+    "usdinr": 92.97
   },
-  "lastChecked": "2026-12-01T06:03:51.483Z",
+  "lastChecked": "2026-12-03T17:27:49.873Z",
   "lastCirculars": {
     "sebi": "Sebi eases commodity position limits, caps penalties for breaches - Livemint",
     "mcx": null,
@@ -23,12 +23,14 @@
     "iran": "Crude oil prices rise amid escalating US-Iran war, supply fears; Brent above $70",
     "russia": "Putin’s War On Ukraine Puts Oil Giant Rosneft Under Mounting Pressure - Bloomber"
   },
-  "articlesToday": [],
-  "lastArticleAt": "2026-11-27T11:51:09.841Z",
+  "articlesToday": [
+    "2026-12-03/2026-12-03-mcx-nat-gas-3-87-to-338-mmbtu-henry-hub-winter-demand-spike"
+  ],
+  "lastArticleAt": "2026-12-03T17:27:59.333Z",
   "lastCoveredAt": {
-    "crude": "2026-11-19T11:14:27.757Z",
-    "silver": "2026-11-27T11:51:09.841Z",
-    "natgas": "2026-11-25T12:14:25.457Z",
+    "crude": "2026-12-02T04:49:37.806Z",
+    "silver": "2026-12-02T14:57:21.408Z",
+    "natgas": "2026-12-03T17:27:59.333Z",
     "copper": "2026-11-23T15:07:11.932Z"
   }
 }

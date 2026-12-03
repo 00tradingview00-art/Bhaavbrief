@@ -1,5 +1,26 @@
 [
   {
+    "type": "hawk-scan",
+    "slug": "2026-12-03-mcx-nat-gas-3-87-to-338-mmbtu-henry-hub-winter-demand-spike",
+    "href": "/articles/2026-12-03-mcx-nat-gas-3-87-to-338-mmbtu-henry-hub-winter-demand-spike",
+    "title": "MCX Nat Gas +3.87% to ₹338/mmBtu — Henry Hub Winter Demand Spike",
+    "description": "MCX Nat Gas surged 3.87% to ₹338/mmBtu as Henry Hub rises on US Northeast cold snap signal.",
+    "excerpt": "TRIGGER MCX Natural Gas has surged 3.87% to ₹338/mmBtu, breaching the 3% Hawk-Scan threshold as Henry Hub ($3.62/mmBtu, +3.58% session) reflects early-season US Northeast cold snap expectations enteri",
+    "date": "2026-12-03T22:57:00.000Z",
+    "edition": "hawk-scan",
+    "tags": [
+      "MCX Nat Gas",
+      "MCX Gold",
+      "MCX Silver",
+      "MCX Crude"
+    ],
+    "commodity": "MCX Nat Gas",
+    "commodities": [
+      "MCX Nat Gas"
+    ],
+    "priceAtPublish": 338
+  },
+  {
     "type": "brief",
     "slug": "edition-159",
     "href": "/briefs/edition-159",
@@ -37,6 +58,29 @@
       "MCX Silver"
     ],
     "priceAtPublish": 154136
+  },
+  {
+    "type": "article",
+    "slug": "2026-12-03-mcx-close-03dec2026-riskoff-gold-natgas",
+    "href": "/articles/2026-12-03-mcx-close-03dec2026-riskoff-gold-natgas",
+    "title": "MCX Close 3 Dec: Gold +2.62%, NatGas +3.68% Lead Risk-Off Rally",
+    "description": "3 Dec 2026 — MCX closes with defensive bid: gold ₹128040 +2.62%, NatGas ₹338.4 +3.68%. Crude slides -1.61% on demand concerns. COMEX gold +2.45% confirms overnight strength.",
+    "excerpt": "MCX closed in full defensive mode — gold and natural gas led a broad risk-off rally while crude collapsed. MCX Gold closed at ₹128,040/10g, up 2.62% on safe-haven demand. MCX NatGas surged ₹338.4/mmBt",
+    "date": "2026-12-02T18:30:00.000Z",
+    "edition": "evening-brief",
+    "tags": [
+      "MCX Close",
+      "Evening Brief",
+      "Gold",
+      "NatGas",
+      "Crude Oil",
+      "Risk-Off"
+    ],
+    "commodity": "multi",
+    "commodities": [
+      "multi"
+    ],
+    "priceAtPublish": 0
   },
   {
     "type": "hawk-scan",
