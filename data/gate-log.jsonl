@@ -738,3 +738,4 @@
 {"type":"generation_call","call":"consistency_check","promptVersion":null,"model":"claude-haiku-4-5-20251001","inputTokens":742,"outputTokens":222,"latencyMs":2538,"payloadHash":"e1ac51e7edc6f84c","calledAt":"2026-12-03T03:46:36.739Z"}
 {"type":"generation_call","call":"arc_detection","promptVersion":null,"model":"claude-haiku-4-5-20251001","inputTokens":1068,"outputTokens":193,"latencyMs":1948,"payloadHash":"03c9ee404754bae0","calledAt":"2026-12-03T03:46:39.834Z"}
 {"type":"gate_run","edition":159,"briefPath":"content/briefs/edition-159.mdx","clean":false,"issueCount":10,"blockerCount":0,"warningCount":10,"hasInternalError":false,"durationMs":11385,"checkedAt":"2026-12-03T03:46:53.227Z"}
+{"type":"gate_run","edition":null,"briefPath":"content/articles/2026-12-03-mcx-close-03dec2026-riskoff-gold-natgas.mdx","clean":false,"issueCount":1,"blockerCount":0,"warningCount":1,"hasInternalError":false,"durationMs":2920,"checkedAt":"2026-12-03T17:25:39.510Z"}
