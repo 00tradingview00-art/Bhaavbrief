@@ -1,6 +1,26 @@
 [
   {
     "type": "article",
+    "slug": "2026-12-04-mcx-nat-gas-rallies-2-22-as-winter-withdrawal-season-tighten",
+    "href": "/articles/2026-12-04-mcx-nat-gas-rallies-2-22-as-winter-withdrawal-season-tighten",
+    "title": "MCX Nat Gas Rallies 2.22% as Winter Withdrawal Season Tightens",
+    "description": "MCX Nat Gas ₹346/mmBtu up 2.22%. Henry Hub strength signals cold-driven heating demand; crude and copper weaken amid demand softness.",
+    "excerpt": "WHAT HAPPENED MCX Natural Gas surged 2.22% to ₹346/mmBtu this morning, breaking above its 20-day resistance of ₹346 and sitting 2.57% above the 20-SMA of ₹338, while crude and copper both retreated sh",
+    "date": "2026-12-04T03:57:51.451Z",
+    "edition": "flash",
+    "tags": [
+      "MCX Nat Gas",
+      "MCX Crude",
+      "MCX Copper"
+    ],
+    "commodity": "MCX Nat Gas",
+    "commodities": [
+      "MCX Nat Gas"
+    ],
+    "priceAtPublish": 346
+  },
+  {
+    "type": "article",
     "slug": "2026-12-04-mcx-commodity-position-limits-india",
     "href": "/articles/2026-12-04-mcx-commodity-position-limits-india",
     "title": "MCX Commodity Position Limits in India — SEBI Rules and Client Level Caps",
