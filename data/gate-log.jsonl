@@ -743,3 +743,4 @@
 {"type":"generation_call","call":"consistency_check","promptVersion":null,"model":"claude-haiku-4-5-20251001","inputTokens":740,"outputTokens":154,"latencyMs":2119,"payloadHash":"0beee44cf92c8f61","calledAt":"2026-12-04T04:01:30.191Z"}
 {"type":"generation_call","call":"arc_detection","promptVersion":null,"model":"claude-haiku-4-5-20251001","inputTokens":1070,"outputTokens":169,"latencyMs":1738,"payloadHash":"be5234fb24112061","calledAt":"2026-12-04T04:01:33.380Z"}
 {"type":"gate_run","edition":160,"briefPath":"content/briefs/edition-160.mdx","clean":false,"issueCount":5,"blockerCount":0,"warningCount":5,"hasInternalError":false,"durationMs":6146,"checkedAt":"2026-12-04T04:01:41.321Z"}
+{"type":"gate_run","edition":null,"briefPath":"content/articles/2026-12-04-mcx-close-04dec2026-natgas-leads-decline.mdx","clean":false,"issueCount":2,"blockerCount":1,"warningCount":1,"hasInternalError":false,"durationMs":795,"checkedAt":"2026-12-04T22:40:54.981Z"}
