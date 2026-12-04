@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-04T04:32:58.745Z",
-  "generatedAtIST": "2026-12-04 10:02 IST",
+  "generatedAt": "2026-12-04T04:33:06.873Z",
+  "generatedAtIST": "2026-12-04 10:03 IST",
   "source": "kite+yahoo",
   "instruments": {
     "MCX_GOLD": {
@@ -34,9 +34,9 @@
       "unit": "INR/mmBtu"
     },
     "USDINR": {
-      "price": 93.29,
+      "price": 93.28,
       "prevClose": 93.26,
-      "changePct": 0.0348,
+      "changePct": 0.0241,
       "unit": "INR"
     },
     "COMEX_GOLD": {
@@ -48,7 +48,7 @@
     "COMEX_SILVER": {
       "price": 44.67,
       "prevClose": 44.24,
-      "changePct": 0.9675,
+      "changePct": 0.9788,
       "unit": "USD/oz"
     },
     "WTI": {
@@ -72,7 +72,7 @@
     "COMEX_COPPER": {
       "price": 5.58,
       "prevClose": 5.59,
-      "changePct": -0.2058,
+      "changePct": -0.2147,
       "unit": "USD/lb"
     },
     "MCX_ZINC": {
@@ -132,18 +132,18 @@
     }
   },
   "derived": {
-    "importParityGoldINR": 111306,
-    "mcxComexGoldSpreadPct": 14.86,
-    "importParitySilverINR": 133981,
-    "mcxComexSilverSpreadPct": 17.51,
+    "importParityGoldINR": 111294,
+    "mcxComexGoldSpreadPct": 14.88,
+    "importParitySilverINR": 133966,
+    "mcxComexSilverSpreadPct": 17.53,
     "goldSilverRatio": 83.1
   },
   "warnings": [
     {
       "type": "PARITY_WEDGE_DIVERGENCE",
-      "detail": "Gold import-parity spread 14.86% vs silver 17.51% — 2.65pt gap exceeds 2pt tolerance. One metal's price feed (MCX or COMEX side) is likely stale or wrong.",
-      "goldSpreadPct": 14.86,
-      "silverSpreadPct": 17.51,
+      "detail": "Gold import-parity spread 14.88% vs silver 17.53% — 2.65pt gap exceeds 2pt tolerance. One metal's price feed (MCX or COMEX side) is likely stale or wrong.",
+      "goldSpreadPct": 14.88,
+      "silverSpreadPct": 17.53,
       "deltaPts": 2.65
     }
   ]
