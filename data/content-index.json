@@ -1,5 +1,26 @@
 [
   {
+    "type": "article",
+    "slug": "2026-12-04-mcx-silver-surges-2-91-as-gold-silver-ratio-widens",
+    "href": "/articles/2026-12-04-mcx-silver-surges-2-91-as-gold-silver-ratio-widens",
+    "title": "MCX Silver Surges 2.91% as Gold-Silver Ratio Widens",
+    "description": "MCX Silver ₹158800/kg amid broad commodity volatility. Gold +1.62%, Crude -2.09%. Industrial demand pressure vs safe-haven bid.",
+    "excerpt": "WHAT HAPPENED MCX Silver has outperformed gold today — up 2.91% to ₹158,800/kg versus MCX Gold's 1.62% gain to ₹128,552/10g — signalling the market is distinguishing between safe-haven demand (lifting",
+    "date": "2026-12-04T13:52:11.952Z",
+    "edition": "flash",
+    "tags": [
+      "MCX Silver",
+      "MCX Crude",
+      "MCX Gold",
+      "MCX Copper"
+    ],
+    "commodity": "MCX Silver",
+    "commodities": [
+      "MCX Silver"
+    ],
+    "priceAtPublish": 158800
+  },
+  {
     "type": "brief",
     "slug": "edition-160",
     "href": "/briefs/edition-160",
