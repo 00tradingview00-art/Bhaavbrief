@@ -1,5 +1,26 @@
 [
   {
+    "type": "brief",
+    "slug": "edition-160",
+    "href": "/briefs/edition-160",
+    "title": "Brent Drops $5.84 as Crude Selloff Strips the Geopolitical Premium",
+    "description": "A sharp crude selloff dominates Friday's session, pulling metals lower while natural gas quietly diverges.",
+    "excerpt": "MCX Gold ₹127903 | Crude ₹7788 | USDINR ₹93.13 — Gold -1.47% | Crude -1.74% | Silver -3.34% Yesterday's Edge — Result: Edition #159 watched whether COMEX SILVER would close above 46.05. Rejected ✗, no",
+    "date": "2026-12-04T04:00:53.862Z",
+    "edition": "160",
+    "tags": [
+      "MCX Crude",
+      "MCX Gold",
+      "MCX NatGas"
+    ],
+    "commodities": [
+      "MCX Crude",
+      "MCX Gold",
+      "MCX NatGas"
+    ],
+    "commodity": ""
+  },
+  {
     "type": "article",
     "slug": "2026-12-04-mcx-nat-gas-rallies-2-22-as-winter-withdrawal-season-tighten",
     "href": "/articles/2026-12-04-mcx-nat-gas-rallies-2-22-as-winter-withdrawal-season-tighten",
