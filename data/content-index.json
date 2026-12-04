@@ -1,5 +1,26 @@
 [
   {
+    "type": "article",
+    "slug": "2026-12-04-mcx-commodity-position-limits-india",
+    "href": "/articles/2026-12-04-mcx-commodity-position-limits-india",
+    "title": "MCX Commodity Position Limits in India — SEBI Rules and Client Level Caps",
+    "description": "Understand MCX commodity position limits India SEBI rules, client-level caps, and how exchange-wide ceilings shape price discovery on Indian futures markets.",
+    "excerpt": "MCX commodity position limits in India under SEBI rules define the maximum open interest any single entity — client, proprietary desk, or member — can hold in a futures or options contract at any give",
+    "date": "2026-12-04",
+    "edition": "keyword-brief",
+    "tags": [
+      "macro",
+      "mcx",
+      "india",
+      "policy"
+    ],
+    "commodity": "macro",
+    "commodities": [
+      "macro"
+    ],
+    "priceAtPublish": 0
+  },
+  {
     "type": "hawk-scan",
     "slug": "2026-12-03-mcx-nat-gas-3-87-to-338-mmbtu-henry-hub-winter-demand-spike",
     "href": "/articles/2026-12-03-mcx-nat-gas-3-87-to-338-mmbtu-henry-hub-winter-demand-spike",

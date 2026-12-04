@@ -1,0 +1,57 @@
+---
+title: "MCX Commodity Position Limits in India — SEBI Rules and Client Level Caps"
+description: "Understand MCX commodity position limits India SEBI rules, client-level caps, and how exchange-wide ceilings shape price discovery on Indian futures markets."
+date: "2026-12-04"
+commodity: macro
+tags: ["macro", "mcx", "india", "policy"]
+edition: keyword-brief
+articleType: keyword-brief
+keywords: ["mcx commodity position limits india sebi rules"]
+---
+
+## Introduction
+
+MCX commodity position limits in India under SEBI rules define the maximum open interest any single entity — client, proprietary desk, or member — can hold in a futures or options contract at any given time. These caps exist to prevent market concentration, reduce manipulation risk, and ensure orderly price discovery across agricultural, energy, and metal derivatives.
+
+## The Mechanism
+
+Position limits on MCX operate across three nested tiers, each tighter than the one above it.
+
+**Exchange-level (market-wide) limit** is set first. SEBI and MCX calculate this as a percentage of total open interest or as an absolute lot ceiling — whichever is lower. For most non-agricultural commodities, the market-wide limit is typically 50% of the average open interest of the past 60 trading days.
+
+**Member-level limit** is then derived: a trading member (broker) cannot collectively hold positions exceeding 20% of the market-wide limit across all client and proprietary accounts.
+
+**Client-level limit** sits inside that: an individual client is capped at 5% of market-wide open interest, or an absolute lot ceiling specified in the SEBI/MCX circular for that commodity — whichever is lower.
+
+The step-by-step transmission when a breach occurs:
+
+1. MCX surveillance flags the account crossing the threshold intraday.
+2. The risk management system (RMS) of the broker receives an auto-alert.
+3. The broker is required to bring the client position within limits before end of day; failing this, MCX may force-close the excess.
+4. Forced closure of large positions generates sudden order flow, widening the bid-ask spread and causing intraday price volatility — particularly near contract expiry.
+
+Near expiry, additional near-month position limits (typically 25% of the full-contract limit) further compress allowable open interest, amplifying this effect.
+
+## India-Specific Context
+
+India's position limit framework carries features that diverge from global exchanges. SEBI's jurisdiction over commodity derivatives (transferred from FMC in 2015) means limits are revised through SEBI circulars, not just exchange notices — creating a two-layer regulatory pipeline that can lag fast-moving market conditions.
+
+For agricultural commodities, the Ministry of Consumer Affairs can invoke the Essential Commodities Act, prompting SEBI to impose emergency position limit cuts — something with no equivalent on COMEX or LME.
+
+MCX contracts are INR-denominated, so a sudden rupee depreciation inflates the INR mark-to-market of a commodity position without any change in underlying lots, pushing leveraged accounts toward margin calls faster than the position limit itself triggers. Additionally, MCX circuit filters (typically ±3% to ±6% daily for metals, ±4% for energy) interact with position limits: when circuits halt trading, entities cannot reduce positions, creating forced carry-over risk.
+
+## Historical Episodes
+
+**2021 — Agricultural position limit cuts:** Following sharp rallies in mustard seed futures, SEBI reduced client-level position limits mid-cycle. Open interest in NCDEX mustard seed contracts fell roughly 35–40% within two weeks as overleveraged positions were unwound, compressing the spot-futures basis significantly.
+
+**2022 — Crude oil circuit breakers:** When NYMEX WTI spiked above $120/barrel in March 2022, MCX crude (INR-denominated) repeatedly hit upper circuits. Members with positions near the exchange-wide limit faced forced mark-to-market losses before they could reduce exposure, with intraday swings of ₹800–1,200 per barrel on individual sessions.
+
+**2013 — Gold position tightening:** Amid the rupee's 15% depreciation, SEBI directed MCX to tighten gold futures position limits to curb speculative pressure. MCX gold open interest dropped roughly 25% over six weeks as participants restructured exposure.
+
+## What to Watch
+
+- **SEBI circular tracker:** New commodity limit circulars typically precede contract expiry cycles — check SEBI's official circular database the first week of each month.
+- **MCX daily open interest bulletin:** When market-wide OI approaches 80% of the stated limit, forced liquidation risk rises sharply.
+- **RBI MPC dates:** Rupee volatility post-MPC decision accelerates INR mark-to-market moves on leveraged positions.
+- **MCX expiry calendar:** Near-month limit compression activates five trading days before expiry.
+- **Essential Commodities Act notifications:** Government gazette alerts signal emergency agricultural limit cuts.
