@@ -1,19 +1,19 @@
 {
   "_note": "Auto-updated by morning auth. Do not edit manually.",
   "gold": {
-    "token": 126774535,
-    "symbol": "GOLD26DECFUT",
-    "expiry": "2026-12-04"
+    "token": 143342855,
+    "symbol": "GOLD27FEBFUT",
+    "expiry": "2027-02-05"
   },
   "goldMini": {
-    "token": 147202823,
-    "symbol": "GOLDM26DECFUT",
-    "expiry": "2026-12-04"
+    "token": 148167431,
+    "symbol": "GOLDM27JANFUT",
+    "expiry": "2027-01-05"
   },
   "silver": {
-    "token": 126774791,
-    "symbol": "SILVER26DECFUT",
-    "expiry": "2026-12-04"
+    "token": 144542471,
+    "symbol": "SILVER27MARFUT",
+    "expiry": "2027-03-05"
   },
   "crude": {
     "token": 147523591,
@@ -55,7 +55,7 @@
     "symbol": "ELECDMBL26DECFUT",
     "expiry": "2026-12-30"
   },
-  "updatedAt": "2026-12-03T02:45:13.623Z",
+  "updatedAt": "2026-12-04T04:00:44.276Z",
   "currencies": {
     "usdinr": {
       "token": 321283,

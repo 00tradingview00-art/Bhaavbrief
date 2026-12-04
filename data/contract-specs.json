@@ -1,8 +1,8 @@
 {
   "gold": {
     "name": "GOLD",
-    "tradingsymbol": "GOLD26DECFUT",
-    "expiry": "2026-12-04",
+    "tradingsymbol": "GOLD27FEBFUT",
+    "expiry": "2027-02-05",
     "contractSize": 1000,
     "contractSizeStr": "1 kg",
     "priceQuote": "per 10 grams",
@@ -13,8 +13,8 @@
   },
   "silver": {
     "name": "SILVER",
-    "tradingsymbol": "SILVER26DECFUT",
-    "expiry": "2026-12-04",
+    "tradingsymbol": "SILVER27MARFUT",
+    "expiry": "2027-03-05",
     "contractSize": 30,
     "contractSizeStr": "30 kg",
     "priceQuote": "per kg",
