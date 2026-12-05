@@ -1,5 +1,27 @@
 [
   {
+    "type": "research",
+    "slug": "2026-12-05-weekly-catalyst",
+    "href": "/research/2026-12-05-weekly-catalyst",
+    "title": "The 13% MCX–COMEX Gold Premium Is Now The Dominant Signal Into Next Week",
+    "description": "MCX gold trades ~13% and silver ~14.9% above import parity at ₹92.96/USD — a domestic wedge that now matters more than COMEX direction for next week's pricing.",
+    "excerpt": "The single most important number in this snapshot is not a price — it is a spread. MCX Gold at ₹129,015/10g sits roughly 13% above import parity of ₹114,173, and MCX Silver at ₹159,627/kg sits 14.86% ",
+    "date": "2026-12-05",
+    "edition": "weekly-catalyst",
+    "tags": [
+      "weekly-catalyst",
+      "macro",
+      "gold",
+      "silver"
+    ],
+    "commodity": "gold",
+    "commodities": [
+      "gold",
+      "silver"
+    ],
+    "premium": true
+  },
+  {
     "type": "article",
     "slug": "2026-12-04-mcx-silver-surges-2-91-as-gold-silver-ratio-widens",
     "href": "/articles/2026-12-04-mcx-silver-surges-2-91-as-gold-silver-ratio-widens",
