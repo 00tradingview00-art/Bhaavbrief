@@ -1,5 +1,26 @@
 [
   {
+    "type": "hawk-scan",
+    "slug": "2026-12-07-mcx-nat-gas-plunges-4-53-to-325-mmbtu-breaks-support",
+    "href": "/articles/2026-12-07-mcx-nat-gas-plunges-4-53-to-325-mmbtu-breaks-support",
+    "title": "MCX Nat Gas plunges 4.53% to ₹325/mmBtu — breaks support",
+    "description": "MCX Nat Gas ₹325/mmBtu, -4.53% PLUNGING. Henry Hub weakness amid mild US weather outlook.",
+    "excerpt": "TRIGGER MCX Natural Gas has collapsed 4.53% to ₹325/mmBtu — breaching the ₹324 support level — as Henry Hub weakness (session –2.55% at $3.49/mmBtu) signals easing winter demand expectations despite N",
+    "date": "2026-12-07T18:18:00.000Z",
+    "edition": "hawk-scan",
+    "tags": [
+      "MCX Nat Gas",
+      "MCX Crude",
+      "Henry Hub",
+      "LNG"
+    ],
+    "commodity": "MCX Nat Gas",
+    "commodities": [
+      "MCX Nat Gas"
+    ],
+    "priceAtPublish": 325
+  },
+  {
     "type": "brief",
     "slug": "edition-161",
     "href": "/briefs/edition-161",

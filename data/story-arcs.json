@@ -250,7 +250,7 @@
       "id": "iran-hormuz-crude-surge",
       "title": "Iran-Hormuz Escalation: Crude Geopolitical Premium",
       "startDate": "2026-11-26",
-      "status": "active",
+      "status": "closed",
       "editions": [
         154,
         156,
@@ -266,7 +266,9 @@
         "Geopolitics",
         "Strait of Hormuz",
         "Supply Risk"
-      ]
+      ],
+      "endDate": "2026-12-07",
+      "outcome": "The Iran-Hormuz escalation premium in MCX Crude dissipated after six days without narrative updates, allowing the contract to decline from ₹7,803 to close at ₹7,724 as geopolitical risk perception faded."
     }
   ]
 }
