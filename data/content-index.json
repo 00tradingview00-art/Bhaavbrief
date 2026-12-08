@@ -1,5 +1,26 @@
 [
   {
+    "type": "brief",
+    "slug": "edition-162",
+    "href": "/briefs/edition-162",
+    "title": "Silver Breaks ₹161,240 as Safe-Haven and Industrial Demand Align",
+    "description": "Gold and silver surge as geopolitical tension drives safe-haven demand while crude slides on softening supply fears.",
+    "excerpt": "MCX Gold ₹130511 | Crude ₹7555 | USDINR ₹92.93 — Gold +0.75% | Crude -1.13% | Silver +2.04% Yesterday's Edge — Result: Edition #161 watched whether WTI would close above 84.3. Rejected ✗, now at 81.23",
+    "date": "2026-12-08T04:00:46.582Z",
+    "edition": "162",
+    "tags": [
+      "MCX Silver",
+      "MCX Gold",
+      "MCX Crude"
+    ],
+    "commodities": [
+      "MCX Silver",
+      "MCX Gold",
+      "MCX Crude"
+    ],
+    "commodity": ""
+  },
+  {
     "type": "hawk-scan",
     "slug": "2026-12-07-mcx-nat-gas-plunges-4-53-to-325-mmbtu-breaks-support",
     "href": "/articles/2026-12-07-mcx-nat-gas-plunges-4-53-to-325-mmbtu-breaks-support",
