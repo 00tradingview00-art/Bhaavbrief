@@ -1,5 +1,26 @@
 [
   {
+    "type": "article",
+    "slug": "2026-12-08-mcx-crude-falls-2-22-silver-rally-signals-diverging-demand",
+    "href": "/articles/2026-12-08-mcx-crude-falls-2-22-silver-rally-signals-diverging-demand",
+    "title": "MCX Crude Falls 2.22%; Silver Rally Signals Diverging Demand",
+    "description": "MCX Crude ₹7539/bbl down 2.22% as WTI weakness dominates; Silver up 1.37% to ₹160591/kg amid broad reflation trade.",
+    "excerpt": "WHAT HAPPENED MCX Crude has broken below the ₹7539/bbl level, down 2.22%, while MCX Silver surged 1.37% to ₹160591/kg — the divergence reveals a split-market narrative. Crude's weakness is mechanical:",
+    "date": "2026-12-08T04:35:22.099Z",
+    "edition": "flash",
+    "tags": [
+      "MCX Crude",
+      "MCX Silver",
+      "WTI",
+      "Reflation"
+    ],
+    "commodity": "MCX Crude",
+    "commodities": [
+      "MCX Crude"
+    ],
+    "priceAtPublish": 7539
+  },
+  {
     "type": "brief",
     "slug": "edition-162",
     "href": "/briefs/edition-162",
