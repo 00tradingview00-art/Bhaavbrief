@@ -42,6 +42,27 @@
     "commodity": ""
   },
   {
+    "type": "article",
+    "slug": "2026-12-08-copper-vs-silver-correlation-mcx-india",
+    "href": "/articles/2026-12-08-copper-vs-silver-correlation-mcx-india",
+    "title": "Copper vs Silver — Why Their MCX Prices Sometimes Move Together",
+    "description": "Copper vs silver price correlation MCX India explained — how global macro signals, China data, and rupee moves push both metals in sync.",
+    "excerpt": "The copper vs silver price correlation on MCX India, explained simply, comes down to one shared driver: both metals respond to the same global macro pulse — China's industrial activity, the US dollar,",
+    "date": "2026-12-08",
+    "edition": "keyword-brief",
+    "tags": [
+      "copper",
+      "mcx",
+      "india",
+      "metals"
+    ],
+    "commodity": "copper",
+    "commodities": [
+      "copper"
+    ],
+    "priceAtPublish": 0
+  },
+  {
     "type": "hawk-scan",
     "slug": "2026-12-07-mcx-nat-gas-plunges-4-53-to-325-mmbtu-breaks-support",
     "href": "/articles/2026-12-07-mcx-nat-gas-plunges-4-53-to-325-mmbtu-breaks-support",
