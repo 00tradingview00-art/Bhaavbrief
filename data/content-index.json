@@ -1,6 +1,26 @@
 [
   {
     "type": "article",
+    "slug": "2026-12-08-mcx-nat-gas-surges-2-44-as-winter-demand-signals-persist",
+    "href": "/articles/2026-12-08-mcx-nat-gas-surges-2-44-as-winter-demand-signals-persist",
+    "title": "MCX Nat Gas Surges 2.44% as Winter Demand Signals Persist",
+    "description": "MCX Natural Gas jumps to ₹336/mmBtu (+2.44%) on Henry Hub strength. Silver weakens 1.25%. Watch storage data Thursday.",
+    "excerpt": "WHAT HAPPENED MCX Natural Gas is the session's clear outperformer, up 2.44% to ₹336/mmBtu, while silver retreats 1.25% to ₹158,795/kg and crude edges higher by only 1.25%. The divergence reveals a com",
+    "date": "2026-12-08T13:59:29.392Z",
+    "edition": "flash",
+    "tags": [
+      "MCX Nat Gas",
+      "MCX Silver",
+      "MCX Crude"
+    ],
+    "commodity": "MCX Nat Gas",
+    "commodities": [
+      "MCX Nat Gas"
+    ],
+    "priceAtPublish": 336
+  },
+  {
+    "type": "article",
     "slug": "2026-12-08-mcx-crude-falls-2-22-silver-rally-signals-diverging-demand",
     "href": "/articles/2026-12-08-mcx-crude-falls-2-22-silver-rally-signals-diverging-demand",
     "title": "MCX Crude Falls 2.22%; Silver Rally Signals Diverging Demand",
