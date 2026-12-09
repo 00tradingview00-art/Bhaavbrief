@@ -27,6 +27,10 @@ type Guide = {
 
 const BASE = 'https://bhaavbrief.in'
 const REVIEWED = '30 September 2026'
+// Single source of truth for this page family's date — JSON-LD derives from
+// REVIEWED instead of a separate hardcoded literal, so bumping REVIEWED when
+// a guide is actually edited can't silently leave the structured data stale.
+const REVIEWED_ISO = new Date(REVIEWED).toISOString().slice(0, 10)
 
 const GUIDES: Record<GuideKey, Guide> = {
   'mcx-silver-contracts': {
@@ -277,7 +281,7 @@ export default async function GuidePage({ params }: { params: Promise<{ guide: s
     { '@type': 'ListItem', position: 3, name: data.title },
   ] }
   const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: data.faqs.map(item => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } })) }
-  const article = { '@context': 'https://schema.org', '@type': 'Article', headline: data.title, description: data.description, datePublished: '2026-09-30', dateModified: '2026-09-30', mainEntityOfPage: canonical, author: { '@type': 'Organization', name: 'BhaavBrief Editorial Desk' }, publisher: { '@type': 'Organization', name: 'BhaavBrief', url: BASE } }
+  const article = { '@context': 'https://schema.org', '@type': 'Article', headline: data.title, description: data.description, datePublished: REVIEWED_ISO, dateModified: REVIEWED_ISO, mainEntityOfPage: canonical, author: { '@type': 'Organization', name: 'BhaavBrief Editorial Desk' }, publisher: { '@type': 'Organization', name: 'BhaavBrief', url: BASE } }
 
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumb) }} />
