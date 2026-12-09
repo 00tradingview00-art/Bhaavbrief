@@ -1,36 +1,36 @@
 {
-  "generatedAt": "2026-12-09T17:04:37.364Z",
-  "generatedAtIST": "2026-12-09 22:34 IST",
+  "generatedAt": "2026-12-09T18:12:12.964Z",
+  "generatedAtIST": "2026-12-09 23:42 IST",
   "source": "kite+yahoo",
   "instruments": {
     "MCX_GOLD": {
-      "price": 130270,
+      "price": 129999,
       "prevClose": 129757,
-      "changePct": 0.3954,
+      "changePct": 0.1865,
       "unit": "INR/10g"
     },
     "MCX_SILVER": {
-      "price": 160670,
+      "price": 160699,
       "prevClose": 158683,
-      "changePct": 1.2522,
+      "changePct": 1.2705,
       "unit": "INR/kg"
     },
     "MCX_CRUDE": {
-      "price": 7624,
+      "price": 7625,
       "prevClose": 7601,
-      "changePct": 0.3026,
+      "changePct": 0.3157,
       "unit": "INR/bbl"
     },
     "MCX_COPPER": {
-      "price": 1176,
+      "price": 1175.95,
       "prevClose": 1165.9,
-      "changePct": 0.8663,
+      "changePct": 0.862,
       "unit": "INR/kg"
     },
     "MCX_NATGAS": {
-      "price": 336.4,
+      "price": 341.7,
       "prevClose": 337.7,
-      "changePct": -0.385,
+      "changePct": 1.1845,
       "unit": "INR/mmBtu"
     },
     "USDINR": {
@@ -40,45 +40,45 @@
       "unit": "INR"
     },
     "COMEX_GOLD": {
-      "price": 3816.3,
+      "price": 3805.7,
       "prevClose": 3797.1,
-      "changePct": 0.5056,
+      "changePct": 0.2265,
       "unit": "USD/oz"
     },
     "COMEX_SILVER": {
-      "price": 46.02,
+      "price": 45.99,
       "prevClose": 44.92,
-      "changePct": 2.4397,
+      "changePct": 2.3729,
       "unit": "USD/oz"
     },
     "WTI": {
-      "price": 82.12,
+      "price": 82.16,
       "prevClose": 82.29,
-      "changePct": -0.2066,
+      "changePct": -0.158,
       "unit": "USD/bbl"
     },
     "BRENT": {
-      "price": 87.94,
+      "price": 87.89,
       "prevClose": 90.75,
-      "changePct": -3.0964,
+      "changePct": -3.1515,
       "unit": "USD/bbl"
     },
     "HENRY_HUB": {
-      "price": 3.6,
+      "price": 3.68,
       "prevClose": 3.61,
-      "changePct": -0.1109,
+      "changePct": 1.9129,
       "unit": "USD/mmBtu"
     },
     "COMEX_COPPER": {
       "price": 5.66,
       "prevClose": 5.5,
-      "changePct": 2.8532,
+      "changePct": 2.7987,
       "unit": "USD/lb"
     },
     "MCX_ZINC": {
-      "price": 356.5,
+      "price": 355.95,
       "prevClose": 352.15,
-      "changePct": 1.2353,
+      "changePct": 1.0791,
       "unit": "INR/kg"
     },
     "MCX_LEAD": {
@@ -88,21 +88,21 @@
       "unit": "INR/kg"
     },
     "MCX_ALUMINIUM": {
-      "price": 302.2,
+      "price": 302.3,
       "prevClose": 301.75,
-      "changePct": 0.1491,
+      "changePct": 0.1823,
       "unit": "INR/kg"
     },
     "MCX_NICKEL": {
-      "price": 1437.6,
+      "price": 1434.3,
       "prevClose": 1438,
-      "changePct": -0.0278,
+      "changePct": -0.2573,
       "unit": "INR/kg"
     },
     "MCX_ELECTRICITY": {
-      "price": 5508,
+      "price": 5510,
       "prevClose": 5664,
-      "changePct": -2.7542,
+      "changePct": -2.7189,
       "unit": "INR/MWh"
     },
     "INDIAN_BASKET_CRUDE": {
@@ -132,19 +132,19 @@
     }
   },
   "derived": {
-    "importParityGoldINR": 113887,
-    "mcxComexGoldSpreadPct": 14.39,
-    "importParitySilverINR": 137334,
-    "mcxComexSilverSpreadPct": 16.99,
-    "goldSilverRatio": 82.9
+    "importParityGoldINR": 113571,
+    "mcxComexGoldSpreadPct": 14.46,
+    "importParitySilverINR": 137245,
+    "mcxComexSilverSpreadPct": 17.09,
+    "goldSilverRatio": 82.8
   },
   "warnings": [
     {
       "type": "PARITY_WEDGE_DIVERGENCE",
-      "detail": "Gold import-parity spread 14.39% vs silver 16.99% — 2.6pt gap exceeds 2pt tolerance. One metal's price feed (MCX or COMEX side) is likely stale or wrong.",
-      "goldSpreadPct": 14.39,
-      "silverSpreadPct": 16.99,
-      "deltaPts": 2.6
+      "detail": "Gold import-parity spread 14.46% vs silver 17.09% — 2.63pt gap exceeds 2pt tolerance. One metal's price feed (MCX or COMEX side) is likely stale or wrong.",
+      "goldSpreadPct": 14.46,
+      "silverSpreadPct": 17.09,
+      "deltaPts": 2.63
     }
   ]
 }
