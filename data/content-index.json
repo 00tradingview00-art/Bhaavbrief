@@ -1,5 +1,26 @@
 [
   {
+    "type": "brief",
+    "slug": "edition-163",
+    "href": "/briefs/edition-163",
+    "title": "WTI Climbs to $82.45 as Crude-Gold Divergence Sharpens",
+    "description": "WTI rebounds while silver outpaces gold — industrial confidence and supply fears are pulling in opposite directions across commodities.",
+    "excerpt": "MCX Gold ₹129820 | Crude ₹7644 | USDINR ₹92.79 — Gold +0.05% | Crude +0.57% | Silver +0.37% Yesterday's Edge — Result: Edition #162 watched whether COMEX SILVER would close above 46.13. Rejected ✗, no",
+    "date": "2026-12-09T04:00:49.660Z",
+    "edition": "163",
+    "tags": [
+      "MCX Crude",
+      "MCX Silver",
+      "MCX Gold"
+    ],
+    "commodities": [
+      "MCX Crude",
+      "MCX Silver",
+      "MCX Gold"
+    ],
+    "commodity": ""
+  },
+  {
     "type": "article",
     "slug": "2026-12-08-mcx-nat-gas-surges-2-44-as-winter-demand-signals-persist",
     "href": "/articles/2026-12-08-mcx-nat-gas-surges-2-44-as-winter-demand-signals-persist",
