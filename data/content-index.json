@@ -1,6 +1,27 @@
 [
   {
     "type": "brief",
+    "slug": "edition-164",
+    "href": "/briefs/edition-164",
+    "title": "Brent Drops $2.92 as the Crude-Gold Safe-Haven Trade Unravels",
+    "description": "Brent crude's sharp slide and a stronger rupee are eroding the geopolitical premium that drove oil higher — gold and silver are falling with it.",
+    "excerpt": "MCX Gold ₹129417 | Crude ₹7591 | USDINR ₹92.68 — Gold -0.51% | Crude -0.49% | Silver -1.01% Yesterday's Edge — Result: Edition #163 watched whether WTI would close above 82.45. Rejected ✗, now at 81.9",
+    "date": "2026-12-10T04:00:53.208Z",
+    "edition": "164",
+    "tags": [
+      "MCX Crude",
+      "MCX Gold",
+      "MCX Silver"
+    ],
+    "commodities": [
+      "MCX Crude",
+      "MCX Gold",
+      "MCX Silver"
+    ],
+    "commodity": ""
+  },
+  {
+    "type": "brief",
     "slug": "edition-163",
     "href": "/briefs/edition-163",
     "title": "WTI Climbs to $82.45 as Crude-Gold Divergence Sharpens",
