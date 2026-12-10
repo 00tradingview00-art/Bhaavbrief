@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * scripts/synthetic-monitor.mjs — Part 4 (M-01..M-08) synthetic monitoring.
+ * scripts/synthetic-monitor.mjs — Part 4 (M-01..M-09) synthetic monitoring.
  *
  * Runs from GitHub Actions, external to the app's own runtime, hitting real
  * production URLs — checks what a user actually sees, not what the pipeline
@@ -16,6 +16,7 @@
 import { isTradingHoliday } from './lib/holidays.js'
 import { isMcxOpen } from './lib/mcxSession.js'
 import { checkSitemapShape, expectedSitemapCount } from './lib/sitemapCheck.mjs'
+import { checkPriceParity } from './lib/priceParityCheck.mjs'
 
 const BASE = process.env.MONITOR_BASE_URL ?? 'https://bhaavbrief.in'
 const CROSS_CHECK_ROUTES = ['/', '/briefs', '/options']
@@ -48,7 +49,7 @@ async function fetchText(routePath, timeoutMs = 15000) {
     // adjacent JSX text expressions (e.g. `{a}{b}` renders as `a<!-- -->b`) —
     // strip them so extraction regexes see the text a browser would render.
     const text = rawText.replace(/<!--\s*-->/g, '')
-    return { status: res.status, text }
+    return { status: res.status, text, headers: res.headers }
   } finally {
     clearTimeout(timer)
   }
@@ -238,6 +239,34 @@ async function run() {
     }
   } catch (e) {
     issues.push(`M-08: /api/health check failed: ${e.message}`)
+  }
+
+  // M-09: live price path (lib/prices.ts, via /api/prices) vs. canonical
+  // snapshot path (lib/snapshot.ts, exposed read-only on /api/health) —
+  // per-instrument parity. The two compute independently (see
+  // lib/snapshot.ts's own header comment) and nothing previously checked
+  // that they agree beyond M-06's single-instrument, scraped-HTML gold
+  // check. Only meaningful when /api/prices actually served the live path —
+  // when the live Kite call fails it falls back to snapshot-derived prices
+  // (X-Price-Source: snapshot-fallback), and diffing a snapshot against
+  // itself would always "pass" without checking anything.
+  try {
+    const { status, text, headers } = await fetchText('/api/prices')
+    if (status !== 200) {
+      issues.push(`M-09: /api/prices returned HTTP ${status}`)
+    } else if (headers?.get('x-price-source') === 'snapshot-fallback') {
+      results.priceParitySkipped = 'live path unavailable (snapshot-fallback serving /api/prices)'
+    } else {
+      const live = JSON.parse(text)
+      const snapshotInstruments = results.health?.snapshot?.instruments
+      if (snapshotInstruments) {
+        issues.push(...checkPriceParity(live, snapshotInstruments))
+      } else {
+        results.priceParitySkipped = '/api/health did not return snapshot instruments'
+      }
+    }
+  } catch (e) {
+    issues.push(`M-09: price parity check failed: ${e.message}`)
   }
 
   return { issues, results, checkedAt: new Date().toISOString(), baseUrl: BASE }

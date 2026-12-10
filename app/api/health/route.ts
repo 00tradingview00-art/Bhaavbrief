@@ -50,6 +50,11 @@ async function checkSnapshot() {
       ageMinutes: Math.round(ageMinutes),
       marketOpen,
       generatedAtIST: snap.generatedAtIST,
+      // Read-only, already-public prices — exposed so an external monitor
+      // (scripts/lib/priceParityCheck.mjs, M-09) can diff this canonical
+      // snapshot path against the independent live path served by
+      // /api/prices, without trusting local repo state for either side.
+      instruments: snap.instruments,
     }
   } catch (e) {
     return { ok: false, reason: e instanceof Error ? e.message : 'unknown error' }
