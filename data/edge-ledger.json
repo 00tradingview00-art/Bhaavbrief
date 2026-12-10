@@ -88,5 +88,15 @@
     "verdict": "confirmed",
     "resolvedValue": 3631.7,
     "resolvedAt": "2026-12-01T21:31:48.245Z"
+  },
+  {
+    "forEdition": 164,
+    "resolvedByEdition": 165,
+    "edgeMetric": "WTI",
+    "edgeLevel": 81.99,
+    "edgeCondition": "below",
+    "verdict": "confirmed",
+    "resolvedValue": 81.73,
+    "resolvedAt": "2026-12-10T18:33:21.111Z"
   }
 ]

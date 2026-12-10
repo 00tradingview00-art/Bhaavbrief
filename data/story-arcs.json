@@ -269,6 +269,24 @@
       ],
       "endDate": "2026-12-07",
       "outcome": "The Iran-Hormuz escalation premium in MCX Crude dissipated after six days without narrative updates, allowing the contract to decline from ₹7,803 to close at ₹7,724 as geopolitical risk perception faded."
+    },
+    {
+      "id": "fed-rate-hike-gold-repricing",
+      "title": "Fed Rate-Hike Risk Strips Gold Safe-Haven Premium",
+      "startDate": "2026-12-10",
+      "status": "active",
+      "editions": [
+        165
+      ],
+      "latestDay": 1,
+      "summary": "Goldman Sachs cuts 2026 gold forecast to $4,150 as renewed Fed rate-hike expectations erode the traditional safe-haven bid, pressuring MCX gold below ₹128,500.",
+      "primaryCommodity": "MCX Gold",
+      "keyLevel": "₹128,322",
+      "tags": [
+        "MCX Gold",
+        "Fed",
+        "Monetary Policy"
+      ]
     }
   ]
 }

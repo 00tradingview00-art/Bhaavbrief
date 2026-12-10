@@ -1,6 +1,26 @@
 [
   {
     "type": "brief",
+    "slug": "edition-165",
+    "href": "/briefs/edition-165",
+    "title": "Goldman Cuts Gold to $4,150 as Fed Risk Strips the Safe-Haven Premium",
+    "description": "Goldman Sachs slashes its end-2026 gold forecast as Fed rate-hike risk dominates, pulling COMEX gold down sharply and silver harder.",
+    "excerpt": "MCX Gold ₹128322 | Crude ₹7606 | USDINR ₹92.99 — Gold -1.35% | Crude -0.29% | Silver -2.86% Yesterday's Edge — Result: Edition #164 watched whether WTI would close below 81.99. Confirmed ✓, now at 81.",
+    "date": "2026-12-10T18:33:22.504Z",
+    "edition": "165",
+    "tags": [
+      "MCX Gold",
+      "MCX Silver",
+      "Fed"
+    ],
+    "commodities": [
+      "MCX Gold",
+      "MCX Silver"
+    ],
+    "commodity": ""
+  },
+  {
+    "type": "brief",
     "slug": "edition-164",
     "href": "/briefs/edition-164",
     "title": "Brent Drops $2.92 as the Crude-Gold Safe-Haven Trade Unravels",
