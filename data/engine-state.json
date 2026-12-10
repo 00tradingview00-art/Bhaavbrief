@@ -1,13 +1,13 @@
 {
   "lastPrices": {
-    "gold": 130252,
-    "silver": 160700,
-    "crude": 7626,
-    "copper": 1175.7,
-    "natgas": 336.6,
+    "gold": 129971,
+    "silver": 159947,
+    "crude": 7622,
+    "copper": 1171,
+    "natgas": 342.4,
     "usdinr": 92.5
   },
-  "lastChecked": "2026-12-09T17:00:14.989Z",
+  "lastChecked": "2026-12-10T05:55:29.814Z",
   "lastCirculars": {
     "sebi": "Sebi eases commodity position limits, caps penalties for breaches - Livemint",
     "mcx": null,
@@ -15,8 +15,8 @@
     "ppac": null
   },
   "lastEia": {
-    "period": "2026-11-27",
-    "value": "211"
+    "period": "2026-12-04",
+    "value": "180"
   },
   "lastGeoNews": {
     "mideast": "Oil Tanker On Fire After Being Hit By \"Unknown Projectile\" In Hormuz Strait - ND",
