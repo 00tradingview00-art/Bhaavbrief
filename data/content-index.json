@@ -21,6 +21,27 @@
     "commodity": ""
   },
   {
+    "type": "article",
+    "slug": "2026-12-10-india-cgd-demand-mcx-natural-gas",
+    "href": "/articles/2026-12-10-india-cgd-demand-mcx-natural-gas",
+    "title": "How India's City Gas Distribution Rollout Affects MCX Natural Gas Demand",
+    "description": "Understand how India's city gas distribution demand impact on MCX natural gas prices works — from Henry Hub to your trading terminal in Mumbai.",
+    "excerpt": "India's city gas distribution demand impact on MCX natural gas is frequently misunderstood — domestic CGD expansion does not directly move MCX prices, but it reshapes India's long-term LNG import volu",
+    "date": "2026-12-10",
+    "edition": "keyword-brief",
+    "tags": [
+      "natgas",
+      "mcx",
+      "india",
+      "energy"
+    ],
+    "commodity": "natgas",
+    "commodities": [
+      "natgas"
+    ],
+    "priceAtPublish": 0
+  },
+  {
     "type": "brief",
     "slug": "edition-163",
     "href": "/briefs/edition-163",
