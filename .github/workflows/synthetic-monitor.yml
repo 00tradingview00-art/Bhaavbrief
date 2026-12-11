@@ -1,12 +1,14 @@
 name: Synthetic Monitor
 
 # Part 4 (M-01..M-06) — external, independent of app infra. Checks what a
-# user actually sees on production, every 15 min. This is the layer that
-# would have caught the May 27 feed death in minutes instead of 51 days.
+# user actually sees on production, every 60 min (cut from 15 min on
+# 2026-12-11 to reduce Vercel Observability/Function-Invocation cost —
+# detection latency for a repeat of the May 27 feed death goes from minutes
+# to up to an hour; accepted as a deliberate cost/risk tradeoff).
 
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '0 * * * *'
   workflow_dispatch:
 
 concurrency:
