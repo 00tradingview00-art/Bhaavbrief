@@ -14,9 +14,10 @@ export const revalidate = 0
 const SNAPSHOT_STALE_MARKET_OPEN_MIN   = 120
 const SNAPSHOT_STALE_MARKET_CLOSED_MIN = 720
 
-// intelligence-engine.yml runs every 15-30min during MCX hours; >60min silent during
-// market hours means the pipeline is stuck, not just between runs.
-const ENGINE_STALE_MARKET_OPEN_MIN = 60
+// intelligence-engine.yml runs hourly during MCX hours (since 2026-12-11); >90min
+// silent during market hours means the pipeline is stuck, not just between runs
+// (60 min cadence + GitHub cron start delay + run time).
+const ENGINE_STALE_MARKET_OPEN_MIN = 90
 
 // Code-review follow-up: todayIST/isWeekend/holiday-loading used to be
 // reimplemented inline here, a third copy of logic that also lives in

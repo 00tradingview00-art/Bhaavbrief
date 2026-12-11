@@ -8,8 +8,10 @@ name: Keepalive
 #    cron scheduler drops those workflows' own schedules.
 #
 #  Tier 2 — Hourly during market hours (4:30–17:30 UTC = 10 AM–11 PM IST):
-#    Triggers intelligence-engine every hour so a dropped 15-min cron never
-#    goes undetected for more than 60 minutes.
+#    Triggers intelligence-engine only if it hasn't started a run in the last
+#    75 minutes, so a dropped cron is rescued within the hour. The engine now
+#    runs hourly on its own schedule; dispatching it unconditionally here would
+#    double every run (and every commit/build) back to back.
 #    generate-brief has its own date dedup so it's safe to trigger hourly too.
 
 on:
@@ -39,8 +41,23 @@ jobs:
           echo "Generate Brief triggered"
 
       # ── Every run (pre-market + hourly): rescue Intelligence Engine ─────────
+      # Skips the dispatch when the engine started a run within the last 75 min.
+      # Any failure to read the last run's time falls through to dispatching.
       - name: Trigger Intelligence Engine
         run: |
+          LAST=$(curl -s \
+            -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Accept: application/vnd.github.v3+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/intelligence-engine.yml/runs?per_page=1" \
+            | jq -r '.workflow_runs[0].created_at // empty' 2>/dev/null || true)
+          if [ -n "$LAST" ]; then
+            AGE_MIN=$(( ( $(date -u +%s) - $(date -u -d "$LAST" +%s) ) / 60 ))
+            if [ "$AGE_MIN" -lt 75 ]; then
+              echo "Intelligence Engine last started ${AGE_MIN} min ago — not dispatching."
+              exit 0
+            fi
+            echo "Intelligence Engine last started ${AGE_MIN} min ago — dispatching rescue run."
+          fi
           curl -s -X POST \
             -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
             -H "Accept: application/vnd.github.v3+json" \
