@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Vercel "Ignored Build Step" (Project Settings → Build and Deployment →
-# Ignored Build Step → "Run my Bash script" → `bash scripts/vercel-ignored-build-step.sh`).
+# Vercel "Ignored Build Step", wired up through `ignoreCommand` in vercel.json
+# (which takes precedence over the Project Settings → Build and Deployment →
+# Ignored Build Step dashboard field, so the setting lives in the repo).
 #
 # Exit 0 = skip this build. Exit 1 (or anything non-zero) = build normally.
 # Every decision point below defaults to building whenever a signal is
@@ -110,7 +111,34 @@ fi
 #   scripts/seen-geopolitical.json — only read by scripts/site-guardian.mjs itself.
 SAFE_PATHS_REGEX='^(data/(market-snapshot\.json|mcx-last-prices\.json|gate-log\.jsonl|last-article-title\.txt|guardian-report\.json|site-stats\.json|flash-state\.json|follower-history\.json|keyword-coverage\.json)|scripts/seen-(macro|geopolitical)\.json)$'
 
-UNSAFE="$(echo "$CHANGED" | grep -Ev "$SAFE_PATHS_REGEX" || true)"
+# Intraday snapshot commits ("chore: snapshot HH:MM UTC", from
+# intelligence-engine.yml every 30 min and the "(no new brief)" runs) rewrite
+# today's data/history/YYYY-MM-DD.json, which lib/history.ts reads for the
+# homepage/markets 20-30 day sparklines. Those sparklines plot one close per
+# day, so rebuilding for every intraday rewrite of today's point is the bulk
+# of the build-minute overage for very little visible change; live prices on
+# those pages come from lib/prices.ts / the ticker, not from this file.
+#
+# So: when EVERY commit since the last build is a "chore: snapshot" commit,
+# day-history files are also treated as safe. Any other commit in the range
+# (MCX Close Brief, Flash, Brief #NNN, code changes...) falls back to the
+# normal list above, so today's history point goes live with the next one of
+# those — at the latest the next scheduled brief, i.e. within a day.
+# If a commit subject can't be read, the range is treated as non-snapshot
+# and builds as before.
+SNAPSHOT_ONLY=0
+SUBJECTS="$(git log --format=%s "${PREV_SHA}..HEAD" 2>/dev/null || true)"
+if [ -n "$SUBJECTS" ] && ! echo "$SUBJECTS" | grep -qv '^chore: snapshot '; then
+  SNAPSHOT_ONLY=1
+fi
+
+EFFECTIVE_SAFE_REGEX="$SAFE_PATHS_REGEX"
+if [ "$SNAPSHOT_ONLY" -eq 1 ]; then
+  echo "Only \"chore: snapshot\" commits since the last build — day-history files count as safe."
+  EFFECTIVE_SAFE_REGEX="(${SAFE_PATHS_REGEX})|(^data/history/[0-9]{4}-[0-9]{2}-[0-9]{2}\.json$)"
+fi
+
+UNSAFE="$(echo "$CHANGED" | grep -Ev "$EFFECTIVE_SAFE_REGEX" || true)"
 
 if [ -n "$UNSAFE" ]; then
   echo "Changes outside the known-safe list — building. Changed files:"
