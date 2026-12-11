@@ -117,6 +117,12 @@ export async function GET(req: NextRequest) {
     {
       width:  1200,
       height: 630,
+      headers: {
+        // This route is `Allow`-ed in robots.txt so social/LLM crawlers can
+        // fetch OG images for link previews, but it's an image, not a page —
+        // tell Googlebot not to treat each one as its own indexable URL.
+        'X-Robots-Tag': 'noindex',
+      },
     }
   )
 }
