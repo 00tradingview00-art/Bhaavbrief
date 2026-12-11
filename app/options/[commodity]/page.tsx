@@ -55,7 +55,15 @@ const COMMODITY_META: Record<string, { label: string; title: string; description
   },
   'silver-mini': {
     label: 'Silver Mini',
-    title: 'MCX Silver Mini Option Chain Live — Greeks, IV & Max Pain',
+    // Title test — logged in docs/BHAAVBRIEF-EXECUTION-PLAN-V2.md Section 3.5:
+    // GSC showed 0.9-1% CTR at ~position 8 (3mo), well below benchmark for that
+    // rank. Live SERP check (2026-12-11) found 2 of 6 competitors (Dhan,
+    // TradingView) lead with the bare ticker "SILVERM" in their own
+    // title/snippet; ours only had it in the description. Single-variable
+    // test: add the ticker to the title, nothing else. Measure again in ~4
+    // weeks (early Jan); if CTR hasn't moved, revert and stop iterating here —
+    // same conclusion already reached for /tools/mcx-bhavcopy after 5 rewrites.
+    title: 'MCX Silver Mini (SILVERM) Option Chain — Greeks, IV & Max Pain',
     description: 'Live MCX Silver Mini (SILVERM) option chain with Black-76 Greeks, implied volatility (iVIX), Max Pain and Put-Call Ratio. Real-time option data for Indian traders.',
     keywords: ['MCX silver mini option chain', 'MCX SILVERM options India', 'MCX silver mini max pain today', 'MCX silver mini put call ratio'],
   },
