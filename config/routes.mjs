@@ -24,6 +24,7 @@ export const ROUTES = [
   '/api/cron/intelligence',
   '/api/cron/iv-snapshot',
   '/api/cron/kite-auth',
+  '/api/cron/nifty-atm-alert',
   '/api/cron/oi-snapshot',
   '/api/cron/watchdog',
   '/api/eia',
