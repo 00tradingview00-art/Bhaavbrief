@@ -21,6 +21,27 @@
     "priceAtPublish": 375
   },
   {
+    "type": "article",
+    "slug": "2026-12-11-india-lng-terminal-capacity-mcx-price",
+    "href": "/articles/2026-12-11-india-lng-terminal-capacity-mcx-price",
+    "title": "India's LNG Import Terminal Capacity and What It Means for MCX Natural Gas",
+    "description": "Understand how India LNG import terminal capacity shapes MCX natural gas price via Henry Hub parity, rupee rates, and infrastructure bottlenecks.",
+    "excerpt": "India's LNG import terminal capacity and MCX natural gas price are directly linked through an import parity mechanism that makes domestic contract prices hostage to global supply chains, US benchmark ",
+    "date": "2026-12-11",
+    "edition": "keyword-brief",
+    "tags": [
+      "natgas",
+      "mcx",
+      "india",
+      "energy"
+    ],
+    "commodity": "natgas",
+    "commodities": [
+      "natgas"
+    ],
+    "priceAtPublish": 0
+  },
+  {
     "type": "brief",
     "slug": "edition-165",
     "href": "/briefs/edition-165",
