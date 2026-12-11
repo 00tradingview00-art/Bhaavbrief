@@ -35,6 +35,7 @@ export const ROUTES = [
   '/api/invest-prices',
   '/api/kite/callback',
   '/api/kite/discover',
+  '/api/kite/nifty-atm',
   '/api/learn-card/[topic]',
   '/api/og',
   '/api/options',
