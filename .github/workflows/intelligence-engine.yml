@@ -2,11 +2,13 @@ name: BhaavBrief Intelligence Engine
 
 on:
   schedule:
-    # MCX market hours — every 30 min (halved from every 15 min on 2026-11-10 to
-    # cut Vercel Build CPU Minutes; each run that commits triggers a full production build)
+    # MCX market hours — hourly (15 min → 30 min on 2026-11-10, → hourly on
+    # 2026-12-11 to keep Vercel usage inside the Pro plan's included credit; each
+    # run that commits can trigger a production build). Live prices and the
+    # options chain are fetched at request time and don't depend on this cadence.
     # 3:30 AM–6:00 PM UTC = 9:00 AM–11:30 PM IST, Mon–Fri
-    - cron: '*/30 3-17 * * 1-5'   # 9 AM – 11 PM IST
-    - cron: '0,30 18 * * 1-5'     # 11 PM – 11:30 PM IST final window
+    - cron: '30 3-17 * * 1-5'     # 9 AM – 11 PM IST, on the hour IST
+    - cron: '0 18 * * 1-5'        # 11:30 PM IST final window (MCX close)
     # No runs 12 AM – 8 AM IST — MCX closed, not worth the API spend.
   workflow_dispatch:               # Manual trigger anytime
 
