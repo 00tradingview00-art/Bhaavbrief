@@ -1,5 +1,26 @@
 [
   {
+    "type": "hawk-scan",
+    "slug": "2026-12-11-mcx-nat-gas-surges-11-74-to-375-winter-demand-shock",
+    "href": "/articles/2026-12-11-mcx-nat-gas-surges-11-74-to-375-winter-demand-shock",
+    "title": "MCX Nat Gas surges 11.74% to ₹375 — winter demand shock",
+    "description": "MCX Nat Gas ₹375/mmBtu (+11.74%) breaks above 20-day resistance on US cold snap signal.",
+    "excerpt": "TRIGGER MCX Natural Gas has surged 11.74% to ₹375.10/mmBtu, breaking above 20-day resistance of ₹378 on a suspected US weather-driven demand spike into winter withdrawal season. PRICE ₹375 · +11.74% ·",
+    "date": "2026-12-11T04:26:28.422Z",
+    "edition": "hawk-scan",
+    "tags": [
+      "MCX Nat Gas",
+      "MCX Silver",
+      "MCX Gold",
+      "MCX Crude"
+    ],
+    "commodity": "MCX Nat Gas",
+    "commodities": [
+      "MCX Nat Gas"
+    ],
+    "priceAtPublish": 375
+  },
+  {
     "type": "brief",
     "slug": "edition-165",
     "href": "/briefs/edition-165",
