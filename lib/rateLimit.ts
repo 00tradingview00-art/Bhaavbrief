@@ -47,13 +47,28 @@ export async function checkRateLimit(key: string, limit: number, windowMs: numbe
 }
 
 /**
+ * INCR a fixed-window counter and give it a TTL if it has none, in one atomic
+ * Redis call.
+ *
+ * The earlier SET ... EX ... NX followed by a separate INCR had a race: if
+ * the key expired between the two calls, INCR recreated it with no TTL. From
+ * then on SET ... NX never applied again, the count only grew, and once it
+ * passed the limit that key was rate-limited forever. Running both steps in
+ * one script closes the race, and the TTL check also repairs any key that is
+ * already stuck without an expiry, on its next request.
+ */
+export const INCR_WITH_TTL_SCRIPT =
+  "local c = redis.call('INCR', KEYS[1]) " +
+  "if redis.call('TTL', KEYS[1]) < 0 then redis.call('EXPIRE', KEYS[1], ARGV[1]) end " +
+  'return c'
+
+/**
  * Cheaper per-IP throttle for high-frequency public GET routes (prices,
- * options chain, etc.) — a single INCR+EXPIRE instead of checkRateLimit's
- * 4-call sliding-window zset, since those routes can be polled every 30s by
- * many legitimate concurrent visitors and a 4x-the-calls check per request
- * would multiply Upstash load and latency on the hottest paths in the app.
- * Fixed window (not sliding), same fail-open posture as checkRateLimit — a
- * Redis hiccup must never turn into a site-wide 429 on these public routes.
+ * options chain, etc.): one atomic INCR-with-TTL script instead of
+ * checkRateLimit's 4-call sliding-window zset, since those routes can be
+ * polled every 10s by many legitimate concurrent visitors. Fixed window (not
+ * sliding), same fail-open posture as checkRateLimit: a Redis hiccup must
+ * never turn into a site-wide 429 on these public routes.
  */
 export async function checkFixedWindowRateLimit(key: string, limit: number, windowSeconds: number): Promise<boolean> {
   const url   = process.env.UPSTASH_REDIS_REST_URL
@@ -61,19 +76,16 @@ export async function checkFixedWindowRateLimit(key: string, limit: number, wind
   if (!url || !token) return true
 
   try {
-    const headers = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }
-    // SET ... NX creates the key with its TTL before the first INCR — same
-    // fix as lib/userRateLimit.ts's incrementWindow. The previous
-    // INCR-then-EXPIRE-only-on-count-1 order left a key with no TTL
-    // whenever that EXPIRE call failed, which would rate-limit that key
-    // forever (count only ever grows, never resets) until manually cleared.
-    await fetch(`${url}/set/${key}/0/EX/${windowSeconds}/NX`, { method: 'POST', headers })
-    const incrRes = await fetch(`${url}/incr/${key}`, { method: 'POST', headers })
-    const count = await readCount(incrRes)
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify(['EVAL', INCR_WITH_TTL_SCRIPT, '1', key, String(windowSeconds)]),
+      cache: 'no-store',
+    })
+    const count = await readCount(res)
     // Fail open, as documented above. Upstash answers errors such as
     // "ERR max requests limit exceeded" with an { error } body and no numeric
-    // result; comparing that undefined result to the limit read as "limited",
-    // which turned any Redis error into a 429 for every visitor.
+    // result; that means "couldn't check", not "over the limit".
     if (count === null) return true
     return count <= limit
   } catch {
