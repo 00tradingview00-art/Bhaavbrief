@@ -33,6 +33,13 @@ jobs:
       - name: Trigger Generate Brief (pre-market)
         if: github.event.schedule == '25 3 * * 1-5' || github.event_name == 'workflow_dispatch'
         run: |
+          # GitHub has been delivering this schedule 10-15h late; a pre-market
+          # trigger that lands outside the morning only creates a duplicate.
+          HOUR=$(TZ=Asia/Kolkata date +%-H)
+          if [ "${{ github.event_name }}" = "schedule" ] && { [ "$HOUR" -lt 7 ] || [ "$HOUR" -ge 13 ]; }; then
+            echo "Pre-market trigger arrived at ${HOUR}h IST — too late/early, not dispatching generate-brief"
+            exit 0
+          fi
           curl -s -X POST \
             -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
             -H "Accept: application/vnd.github.v3+json" \

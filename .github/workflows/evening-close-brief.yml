@@ -45,10 +45,22 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Late GitHub schedules (10-16h, Dec 2026) land this run on a weekend
+      # afternoon, where the snapshot step fails on stale prices and emails a
+      # false "pipeline failed" alert. Run the script's own window/session
+      # checks first and skip every later step when there is nothing to do.
+      - name: Check evening window and session
+        id: window
+        run: |
+          OK=$(node --input-type=module -e "import { isInEveningWindow } from './scripts/lib/closeBriefDates.mjs'; import { tradingSessionDate } from './scripts/lib/mcxSession.js'; console.log(isInEveningWindow() && !!tradingSessionDate() ? 'true' : 'false')")
+          echo "ok=${OK}" >> $GITHUB_OUTPUT
+          [ "$OK" = "true" ] || echo "::notice::Outside the evening window or no MCX session to report on — skipping"
+
       # No continue-on-error: a failed snapshot used to let the brief be
       # generated and gated against hours-old prices (29 Sep: blocked as
       # STALE, 196 min). Failing here reaches the alert step below instead.
       - name: Fetch market snapshot
+        if: steps.window.outputs.ok == 'true'
         env:
           KITE_API_KEY:             ${{ secrets.KITE_API_KEY }}
           KITE_ACCESS_TOKEN:        ${{ secrets.KITE_ACCESS_TOKEN }}
@@ -58,6 +70,7 @@ jobs:
 
       - name: Generate Evening Close Brief
         id: generate
+        if: steps.window.outputs.ok == 'true'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           KITE_API_KEY:      ${{ secrets.KITE_API_KEY }}

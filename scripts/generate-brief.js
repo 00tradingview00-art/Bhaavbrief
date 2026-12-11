@@ -2,7 +2,7 @@ import Anthropic from '@anthropic-ai/sdk'
 import * as fs from 'fs'
 import * as path from 'path'
 import { fileURLToPath } from 'url'
-import { isTradingHoliday, todayIST, getHolidayName } from './lib/holidays.js'
+import { isTradingHoliday, todayIST, hourIST, getHolidayName } from './lib/holidays.js'
 import { deriveCommodityLabelsFromTags } from './lib/commodity-tags.js'
 import { getRelatedLink } from './lib/commodity-to-learn-slug.js'
 import { resolveEdge, formatEdgeResultBlock, appendToLedger } from './lib/edgeLedger.mjs'
@@ -562,13 +562,31 @@ async function main() {
     return
   }
 
-  // Date dedup: check most recent brief's frontmatter date to prevent double-publishing on the same day
+  // Morning-window guard: GitHub's `schedule` trigger (ours and keepalive's)
+  // has been firing 10-15 hours late (Dec 2026). A pre-market trigger that
+  // lands at midnight IST must not publish the next day's brief from
+  // overnight data, which then makes the real 9:30 AM run a duplicate.
+  const BRIEF_WINDOW_START_IST = 7    // 7:00 AM IST
+  const BRIEF_WINDOW_END_IST   = 13   // 1:00 PM IST
+  const nowHourIST = hourIST()
+  if ((nowHourIST < BRIEF_WINDOW_START_IST || nowHourIST >= BRIEF_WINDOW_END_IST) && !process.env.FORCE) {
+    console.log(`Outside the morning brief window (${nowHourIST.toFixed(2)}h IST) — skipping. Set FORCE=1 to override.`)
+    process.exit(0)
+  }
+
+  // Date dedup: check most recent brief's frontmatter date to prevent double-publishing on the same day.
+  // Frontmatter `date` is a UTC ISO timestamp, so convert it to the IST calendar
+  // day before comparing with todayIST() (a brief written 18:30-23:59 UTC
+  // belongs to the next IST day, which the old UTC-prefix compare missed).
   try {
-    const files = fs.readdirSync(BRIEFS_DIR).filter(f => /^edition-\d+\.mdx$/.test(f)).sort()
+    const files = fs.readdirSync(BRIEFS_DIR)
+      .filter(f => /^edition-\d+\.mdx$/.test(f))
+      .sort((a, b) => parseInt(a.match(/\d+/)[0], 10) - parseInt(b.match(/\d+/)[0], 10))
     if (files.length > 0) {
       const lastContent = fs.readFileSync(path.join(BRIEFS_DIR, files[files.length - 1]), 'utf8')
-      const dateMatch   = lastContent.match(/^date:\s*"?(\d{4}-\d{2}-\d{2})/m)
-      if (dateMatch && dateMatch[1] === today && !process.env.FORCE) {
+      const dateMatch   = lastContent.match(/^date:\s*"?([^"\n]+)/m)
+      const lastDateIST = dateMatch ? todayIST(new Date(dateMatch[1].trim()).getTime()) : null
+      if (lastDateIST && lastDateIST === today && !process.env.FORCE) {
         console.log(`Brief for ${today} already published (${files[files.length - 1]}) — skipping`)
         process.exit(0)
       }

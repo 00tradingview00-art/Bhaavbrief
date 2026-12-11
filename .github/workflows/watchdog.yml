@@ -56,11 +56,21 @@ jobs:
             exit 0
           fi
 
-          echo "Checking for brief dated $TODAY..."
-          # Brief frontmatter stores an ISO timestamp: date: "2026-08-13T04:27:40.394Z"
-          # Grep for the date prefix (no closing quote) to match ISO timestamps.
-          FOUND=$(grep -rl "date: \"${TODAY}" content/briefs/ 2>/dev/null | head -1)
-          if [ -z "$FOUND" ]; then
+          # GitHub has delivered this schedule 10-15h late (Dec 2026). A 9:45 AM
+          # check that lands at 1 AM checks the wrong day and fires a false
+          # "brief missing" plus a duplicate generate-brief dispatch.
+          HOUR=$(TZ=Asia/Kolkata date +%-H)
+          if [ -n "$SCHEDULE" ] && { [ "$HOUR" -lt 9 ] || [ "$HOUR" -ge 13 ]; }; then
+            echo "::warning::9:45 AM brief check delivered at ${HOUR}h IST — schedule is late, skipping"
+            echo "brief_ok=true" >> $GITHUB_OUTPUT
+            exit 0
+          fi
+
+          echo "Checking for brief dated $TODAY (IST)..."
+          # Frontmatter date is a UTC ISO timestamp — convert to the IST day
+          # before comparing (a UTC-prefix grep misses 18:30-23:59 UTC briefs).
+          FOUND=$(node -e 'const fs=require("fs"),p=require("path"),d=process.argv[1],t=process.argv[2];let n=0;for(const f of fs.existsSync(d)?fs.readdirSync(d):[]){const m=fs.readFileSync(p.join(d,f),"utf8").match(/^date:\s*"?([^"\n]+)/m);if(m&&new Date(new Date(m[1]).getTime()+19800000).toISOString().slice(0,10)===t)n++}console.log(n)' content/briefs "$TODAY")
+          if [ "$FOUND" = "0" ]; then
             echo "brief_ok=false" >> $GITHUB_OUTPUT
             echo "brief_date=$TODAY" >> $GITHUB_OUTPUT
             echo "::error::Morning brief NOT published for $TODAY"
@@ -94,15 +104,21 @@ jobs:
             exit 0
           fi
 
-          echo "Checking for intelligence articles dated $TODAY..."
-          # Same ISO-timestamp prefix match as brief check
-          FOUND=$(grep -rl "date: \"${TODAY}" content/articles/ 2>/dev/null | head -1)
-          if [ -z "$FOUND" ]; then
+          HOUR=$(TZ=Asia/Kolkata date +%-H)
+          if [ -n "$SCHEDULE" ] && { [ "$HOUR" -lt 13 ] || [ "$HOUR" -ge 19 ]; }; then
+            echo "::warning::2:00 PM engine check delivered at ${HOUR}h IST — schedule is late, skipping"
+            echo "engine_ok=true" >> $GITHUB_OUTPUT
+            exit 0
+          fi
+
+          echo "Checking for intelligence articles dated $TODAY (IST)..."
+          COUNT=$(node -e 'const fs=require("fs"),p=require("path"),d=process.argv[1],t=process.argv[2];let n=0;for(const f of fs.existsSync(d)?fs.readdirSync(d):[]){const m=fs.readFileSync(p.join(d,f),"utf8").match(/^date:\s*"?([^"\n]+)/m);if(m&&new Date(new Date(m[1]).getTime()+19800000).toISOString().slice(0,10)===t)n++}console.log(n)' content/articles "$TODAY")
+          FOUND=$COUNT
+          if [ "$FOUND" = "0" ]; then
             echo "engine_ok=false" >> $GITHUB_OUTPUT
             echo "engine_date=$TODAY" >> $GITHUB_OUTPUT
             echo "::error::Intelligence engine has NOT published any articles for $TODAY by 2:00 PM IST"
           else
-            COUNT=$(grep -rl "date: \"${TODAY}" content/articles/ 2>/dev/null | wc -l | tr -d ' ')
             echo "engine_ok=true" >> $GITHUB_OUTPUT
             echo "✓ Engine articles today: $COUNT"
           fi
@@ -263,6 +279,12 @@ jobs:
             exit 0
           fi
           TODAY=$(TZ=Asia/Kolkata date +%Y-%m-%d)
+          HOUR=$(TZ=Asia/Kolkata date +%-H)
+          if [ -n "$SCHEDULE" ] && { [ "$HOUR" -lt 9 ] || [ "$HOUR" -ge 13 ]; }; then
+            echo "::warning::9:45 AM Kite check delivered at ${HOUR}h IST — schedule is late, skipping"
+            echo "kite_ok=true" >> $GITHUB_OUTPUT
+            exit 0
+          fi
 
           # MCX holiday guard — same source as the brief/engine checks above.
           # No trading today means no one needs to have logged in.
@@ -276,7 +298,16 @@ jobs:
             exit 0
           fi
 
+          # data/last-kite-auth.json stopped updating when the Kite login moved
+          # to the production callback (/api/kite/callback), so it always reads
+          # 2026-07-19. Treat a market snapshot fetched today with Kite as its
+          # source as proof the day's token works; fall back to the file.
           LAST_AUTH=$(jq -r '.lastAuth // ""' data/last-kite-auth.json 2>/dev/null || echo "")
+          SNAP_DAY=$(jq -r '.generatedAt // ""' data/market-snapshot.json 2>/dev/null | xargs -I{} env TZ=Asia/Kolkata date -d {} +%Y-%m-%d 2>/dev/null || echo "")
+          SNAP_SRC=$(jq -r '.source // ""' data/market-snapshot.json 2>/dev/null || echo "")
+          if [ "$SNAP_DAY" = "$TODAY" ] && [[ "$SNAP_SRC" == *kite* ]]; then
+            LAST_AUTH="$TODAY"
+          fi
           if [ "$LAST_AUTH" = "$TODAY" ]; then
             echo "kite_ok=true" >> $GITHUB_OUTPUT
             echo "✓ Kite login done today ($TODAY)"
