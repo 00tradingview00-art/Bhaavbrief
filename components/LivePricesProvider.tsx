@@ -18,12 +18,25 @@ const LivePricesContext = createContext<PriceData | null>(null)
 // cause of "stale on some refreshes, fresh on others." One poll here, read
 // via useLivePrices(), fixes the multiplicity regardless of how many
 // components on a page want the data.
+//
+// Cadence: every 10s during MCX hours (5 min outside them), and only while
+// the tab is visible. A hidden tab stops polling and catches up with one
+// fetch when it is shown again, so background tabs, which used to poll all
+// session, cost nothing. Together with the route's 10s edge cache this keeps
+// quotes at most ~20s old.
+export const MCX_POLL_MS    = 10_000
+export const CLOSED_POLL_MS = 300_000
+
 export function LivePricesProvider({ initialPrices, children }: { initialPrices: PriceData | null; children: ReactNode }) {
   const [prices, setPrices] = useState<PriceData | null>(initialPrices)
   const pollRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
 
   useEffect(() => {
+    let lastFetchAt = 0
+    let stopped = false
+
     async function load() {
+      lastFetchAt = Date.now()
       try {
         const res = await fetch('/api/prices', { cache: 'no-store' })
         if (!res.ok) return
@@ -33,17 +46,37 @@ export function LivePricesProvider({ initialPrices, children }: { initialPrices:
       }
     }
 
+    const interval = () => (isWithinMcxHours() ? MCX_POLL_MS : CLOSED_POLL_MS)
+    const hidden   = () => typeof document !== 'undefined' && document.visibilityState === 'hidden'
+
     function scheduleNext() {
-      const delay = isWithinMcxHours() ? 30_000 : 300_000
+      clearTimeout(pollRef.current)
+      if (stopped || hidden()) return
       pollRef.current = setTimeout(async () => {
         await load()
         scheduleNext()
-      }, delay)
+      }, interval())
     }
 
-    load()
+    function onVisibility() {
+      if (hidden()) {
+        clearTimeout(pollRef.current)
+        return
+      }
+      // Shown again: refresh now if the last reading is older than one
+      // interval, then resume the normal cadence.
+      if (Date.now() - lastFetchAt >= interval()) load().then(scheduleNext)
+      else scheduleNext()
+    }
+
+    if (!hidden()) load()
     scheduleNext()
-    return () => clearTimeout(pollRef.current)
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => {
+      stopped = true
+      clearTimeout(pollRef.current)
+      document.removeEventListener('visibilitychange', onVisibility)
+    }
   }, [])
 
   return <LivePricesContext.Provider value={prices}>{children}</LivePricesContext.Provider>

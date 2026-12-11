@@ -334,7 +334,7 @@ export default function MarketsClient({ initialPrices, eiaData, sparklines, opti
       {/* ── MCX Futures ── */}
       <SectionHeader label="MCX Futures" right={
         <span style={{ fontFamily: 'var(--font-sans)', fontSize: 10, color: 'var(--ink-4)', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-          {marketOpen ? 'Live · refreshed every 30s' : 'Market closed'}
+          {marketOpen ? 'Live · refreshed every 10s' : 'Market closed'}
         </span>
       } />
       <div className="markets-card-grid" style={{ display: 'grid', gap: 12, marginBottom: 32 }}>
@@ -520,7 +520,7 @@ export default function MarketsClient({ initialPrices, eiaData, sparklines, opti
           })}
         </div>
         <div style={{ fontSize: 10, color: 'var(--ink-4)', lineHeight: 1.7, marginTop: 12 }}>
-          MCX prices: live during market hours, refreshed every 30s · Global: 15-min delayed · MCX hours: 9 AM – {mcxCloseLabelIST(istParts().date)} IST
+          MCX prices: live during market hours, refreshed every 10s · Global: 15-min delayed · MCX hours: 9 AM – {mcxCloseLabelIST(istParts().date)} IST
         </div>
       </div>
     </div>

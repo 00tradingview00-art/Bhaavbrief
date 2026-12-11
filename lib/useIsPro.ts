@@ -33,13 +33,43 @@ export interface ProStatus {
   cancelling: boolean
 }
 
-const FREE: ProStatus = { isPro: false, cancelling: false }
+export interface AuthStatus extends ProStatus {
+  signedIn: boolean
+}
 
-let cached: { status: ProStatus; expiresAt: number } | null = null
-let inFlight: Promise<ProStatus> | null = null
+const FREE: ProStatus = { isPro: false, cancelling: false }
+const SIGNED_OUT: AuthStatus = { signedIn: false, ...FREE }
+
+let cached: { status: AuthStatus; expiresAt: number } | null = null
+let inFlight: Promise<AuthStatus> | null = null
 const CACHE_MS = 15_000
 
-function fetchProStatus(): Promise<ProStatus> {
+/**
+ * Whether this browser may have a Clerk session, read from Clerk's
+ * `__client_uat` cookie (not HttpOnly; Clerk sets it on the site's own domain,
+ * suffixed `__client_uat_<id>` on newer SDKs). It holds the last sign-in time
+ * as Unix seconds, and "0" or nothing once signed out. A signed-out visitor
+ * then never calls /api/cashfree/poll-status: before, every page view sent it
+ * one or two requests that were bound to come back 401, which showed as a
+ * console error and cost a function invocation each. A positive value only
+ * means "ask the server", which stays the source of truth.
+ */
+export function mayHaveClerkSession(cookie: string = typeof document === 'undefined' ? '' : document.cookie): boolean {
+  const re = /(?:^|;\s*)__client_uat(?:_[A-Za-z0-9-]+)?=([^;]*)/g
+  for (let m = re.exec(cookie); m; m = re.exec(cookie)) {
+    if (Number(m[1]) > 0) return true
+  }
+  return false
+}
+
+/**
+ * Signed-in and Pro state from one shared, briefly cached fetch, for every
+ * component on the page (nav chip included). 200 + isPro field = signed in,
+ * 401 = signed out.
+ */
+export function fetchAuthStatus(): Promise<AuthStatus> {
+  if (!mayHaveClerkSession()) return Promise.resolve(SIGNED_OUT)
+
   const now = Date.now()
   if (cached && cached.expiresAt > now) return Promise.resolve(cached.status)
   if (inFlight) return inFlight
@@ -48,14 +78,18 @@ function fetchProStatus(): Promise<ProStatus> {
     .then(r => (r.ok ? r.json() : null))
     .then((d: { isPro?: boolean; cancelling?: boolean } | null) => {
       const isPro = d?.isPro === true
-      const status = { isPro, cancelling: isPro && d?.cancelling === true }
+      const status = { signedIn: d !== null, isPro, cancelling: isPro && d?.cancelling === true }
       cached = { status, expiresAt: Date.now() + CACHE_MS }
       return status
     })
-    .catch(() => FREE)
+    .catch(() => SIGNED_OUT)
     .finally(() => { inFlight = null })
 
   return inFlight
+}
+
+function fetchProStatus(): Promise<ProStatus> {
+  return fetchAuthStatus().then(({ isPro, cancelling }) => ({ isPro, cancelling }))
 }
 
 export function useProStatus(): ProStatus {

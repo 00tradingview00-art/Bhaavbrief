@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { getClientIp, checkRateLimit, checkFixedWindowRateLimit } from './rateLimit'
+import { getClientIp, checkRateLimit, checkFixedWindowRateLimit, rateLimitStatus } from './rateLimit'
 
 const fetchMock = vi.fn()
 
@@ -17,6 +17,11 @@ afterEach(() => {
 
 function jsonRes(result: unknown) {
   return new Response(JSON.stringify({ result }), { status: 200 })
+}
+
+// What Upstash sends once a database is over its monthly command quota.
+function upstashError(status = 400) {
+  return new Response(JSON.stringify({ error: 'ERR max requests limit exceeded' }), { status })
 }
 
 describe('getClientIp', () => {
@@ -44,6 +49,14 @@ describe('checkRateLimit (sliding window)', () => {
     expect(await checkRateLimit('k', 3, 1000)).toBe(true)
   })
 
+  it('reports an Upstash error reply as unknown (fails open), not as limited', async () => {
+    fetchMock.mockImplementation(async () => upstashError())
+    expect(await rateLimitStatus('k', 3, 1000)).toBe('unknown')
+    expect(await checkRateLimit('k', 3, 1000)).toBe(true)
+    fetchMock.mockImplementation(async () => new Response(JSON.stringify({ error: 'WRONGPASS' }), { status: 200 }))
+    expect(await rateLimitStatus('k', 3, 1000)).toBe('unknown')
+  })
+
   it('allows under the limit, blocks over it', async () => {
     fetchMock.mockResolvedValue(jsonRes(2))
     expect(await checkRateLimit('k', 3, 1000)).toBe(true)
@@ -69,6 +82,16 @@ describe('checkFixedWindowRateLimit', () => {
     expect(fetchMock).toHaveBeenCalledTimes(2)
     expect(String(fetchMock.mock.calls[0][0])).toContain('/set/k/0/EX/60/NX')
     expect(String(fetchMock.mock.calls[1][0])).toContain('/incr/k')
+  })
+
+  it('fails open on an Upstash error reply instead of returning a 429 to everyone', async () => {
+    fetchMock.mockResolvedValueOnce(upstashError()).mockResolvedValueOnce(upstashError())
+    expect(await checkFixedWindowRateLimit('k', 10, 60)).toBe(true)
+
+    fetchMock
+      .mockResolvedValueOnce(jsonRes('OK'))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ error: 'ERR max requests limit exceeded' }), { status: 200 }))
+    expect(await checkFixedWindowRateLimit('k', 10, 60)).toBe(true)
   })
 
   it('allows under the limit, blocks once the count exceeds it', async () => {

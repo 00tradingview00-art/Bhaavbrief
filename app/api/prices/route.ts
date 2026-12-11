@@ -8,9 +8,36 @@ export const dynamic  = 'force-dynamic'
 export const revalidate = 0
 
 // Generous enough for many concurrent visitors behind one IP polling every
-// 30s (the frontend's own cadence during market hours) — only a real flood
+// 10s (the frontend's own cadence during market hours) — only a real flood
 // of distinct requests exceeds this.
 const RATE_LIMIT = Number(process.env.PRICES_RATE_LIMIT ?? 750)
+
+// Edge cache window. The client polls every 10s during MCX hours
+// (components/LivePricesProvider.tsx), so a visitor sees a quote at most
+// ~20s old. Each CDN region then invokes this route at most ~6 times a
+// minute however many visitors are polling.
+const CDN_CACHE = 'public, s-maxage=10, stale-while-revalidate=5'
+
+// Kite's /quote endpoint allows 1 request a second per API key, shared with
+// every other route and job using the same key; a 429 from Kite silently
+// drops MCX to last-known prices (mcxStale). Concurrent misses on a warm
+// instance share one getPrices() call, and its result is reused for 3s.
+const SERVER_REUSE_MS = 3_000
+let lastLive: { at: number; data: NonNullable<Awaited<ReturnType<typeof getPrices>>> } | null = null
+let liveInFlight: ReturnType<typeof getPrices> | null = null
+
+async function getPricesShared() {
+  if (lastLive && Date.now() - lastLive.at < SERVER_REUSE_MS) return lastLive.data
+  if (!liveInFlight) {
+    liveInFlight = getPrices()
+      .then(data => {
+        if (data) lastLive = { at: Date.now(), data }
+        return data
+      })
+      .finally(() => { liveInFlight = null })
+  }
+  return liveInFlight
+}
 
 export async function GET(req: NextRequest) {
   const ip = getClientIp(req)
@@ -19,11 +46,11 @@ export async function GET(req: NextRequest) {
   }
 
   // Live Kite path — full OHLC + volume + OI, all 9 MCX + 4 CDS pairs
-  const live = await getPrices()
+  const live = await getPricesShared()
   if (live) {
     return NextResponse.json(live, {
       headers: {
-        'Cache-Control':  'public, s-maxage=15, stale-while-revalidate=5',
+        'Cache-Control':  CDN_CACHE,
         'X-Price-Source': live.source,
         'X-Market-Open':  String(live.marketOpen),
       },
