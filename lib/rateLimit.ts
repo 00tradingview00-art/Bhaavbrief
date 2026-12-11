@@ -32,7 +32,10 @@ export async function rateLimitStatus(key: string, limit: number, windowMs: numb
     await fetch(`${url}/zadd/${key}/${now}/${now}`,                   { method: 'POST', headers })
     await fetch(`${url}/expire/${key}/${Math.ceil(windowMs / 1000)}`, { method: 'POST', headers })
     const countRes = await fetch(`${url}/zcard/${key}`,               { method: 'POST', headers })
-    const { result } = await countRes.json() as { result: number }
+    const result = await readCount(countRes)
+    // An Upstash error reply (quota exceeded, bad token, ...) has no numeric
+    // result. That's "couldn't check", not "over the limit".
+    if (result === null) return 'unknown'
     return result <= limit ? 'allowed' : 'limited'
   } catch {
     return 'unknown'
@@ -66,9 +69,29 @@ export async function checkFixedWindowRateLimit(key: string, limit: number, wind
     // forever (count only ever grows, never resets) until manually cleared.
     await fetch(`${url}/set/${key}/0/EX/${windowSeconds}/NX`, { method: 'POST', headers })
     const incrRes = await fetch(`${url}/incr/${key}`, { method: 'POST', headers })
-    const { result: count } = await incrRes.json() as { result: number }
+    const count = await readCount(incrRes)
+    // Fail open, as documented above. Upstash answers errors such as
+    // "ERR max requests limit exceeded" with an { error } body and no numeric
+    // result; comparing that undefined result to the limit read as "limited",
+    // which turned any Redis error into a 429 for every visitor.
+    if (count === null) return true
     return count <= limit
   } catch {
     return true
   }
+}
+
+// Numeric `result` of an Upstash REST reply, or null for an error reply
+// (non-2xx status, an { error } body, or a non-numeric result).
+async function readCount(res: Response): Promise<number | null> {
+  if (!res.ok) {
+    console.warn('Upstash rate-limit check failed:', res.status)
+    return null
+  }
+  const body = await res.json() as { result?: unknown; error?: string }
+  if (typeof body.result !== 'number') {
+    console.warn('Upstash rate-limit check returned no count:', body.error ?? 'no result')
+    return null
+  }
+  return body.result
 }

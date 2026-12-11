@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Button from '@/components/ui/Button'
+import { fetchAuthStatus } from '@/lib/useIsPro'
 
 // No Clerk import here, deliberately. This chip is rendered on every page
 // via Nav.tsx/MobileMenu.tsx, including pages with no other Clerk-aware
@@ -22,14 +23,15 @@ export default function AuthNavChip() {
 
   useEffect(() => {
     let cancelled = false
-    fetch('/api/cashfree/poll-status')
-      .then(res => (res.ok ? res.json() : null))
-      .then((data: { isPro?: boolean } | null) => {
+    // Shared with lib/useIsPro.ts: one request per page instead of one here
+    // plus one per Pro-aware component, and none at all for a visitor with
+    // no Clerk session cookie (the 401 that used to show on every page).
+    fetchAuthStatus()
+      .then(status => {
         if (cancelled) return
-        setIsSignedIn(data !== null)
-        setIsPro(data?.isPro === true)
+        setIsSignedIn(status.signedIn)
+        setIsPro(status.isPro)
       })
-      .catch(() => { /* keep signed-out default */ })
     return () => { cancelled = true }
   }, [])
 
