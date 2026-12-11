@@ -1,84 +1,84 @@
 {
-  "generatedAt": "2026-12-11T07:44:16.546Z",
-  "generatedAtIST": "2026-12-11 13:14 IST",
+  "generatedAt": "2026-12-11T07:46:19.591Z",
+  "generatedAtIST": "2026-12-11 13:16 IST",
   "source": "kite+yahoo",
   "instruments": {
     "MCX_GOLD": {
-      "price": 126497,
+      "price": 126500,
       "prevClose": 128367,
-      "changePct": -1.4568,
+      "changePct": -1.4544,
       "unit": "INR/10g"
     },
     "MCX_SILVER": {
-      "price": 152627,
+      "price": 152683,
       "prevClose": 156183,
-      "changePct": -2.2768,
+      "changePct": -2.241,
       "unit": "INR/kg"
     },
     "MCX_CRUDE": {
-      "price": 7278,
+      "price": 7274,
       "prevClose": 7613,
-      "changePct": -4.4004,
+      "changePct": -4.4529,
       "unit": "INR/bbl"
     },
     "MCX_COPPER": {
-      "price": 1148.25,
+      "price": 1148.45,
       "prevClose": 1159.4,
-      "changePct": -0.9617,
+      "changePct": -0.9445,
       "unit": "INR/kg"
     },
     "MCX_NATGAS": {
-      "price": 368.7,
+      "price": 368.5,
       "prevClose": 369.3,
-      "changePct": -0.1625,
+      "changePct": -0.2166,
       "unit": "INR/mmBtu"
     },
     "USDINR": {
-      "price": 92.42,
+      "price": 92.45,
       "prevClose": 92.97,
-      "changePct": -0.5916,
+      "changePct": -0.554,
       "unit": "INR"
     },
     "COMEX_GOLD": {
-      "price": 3704.1,
+      "price": 3703,
       "prevClose": 3745.8,
-      "changePct": -1.1132,
+      "changePct": -1.1426,
       "unit": "USD/oz"
     },
     "COMEX_SILVER": {
-      "price": 43.36,
+      "price": 43.31,
       "prevClose": 43.9,
-      "changePct": -1.2482,
+      "changePct": -1.3621,
       "unit": "USD/oz"
     },
     "WTI": {
-      "price": 78.97,
+      "price": 78.91,
       "prevClose": 81.91,
-      "changePct": -3.5893,
+      "changePct": -3.6626,
       "unit": "USD/bbl"
     },
     "BRENT": {
-      "price": 87.08,
+      "price": 87,
       "prevClose": 90.18,
-      "changePct": -3.4376,
+      "changePct": -3.5263,
       "unit": "USD/bbl"
     },
     "HENRY_HUB": {
-      "price": 3.99,
+      "price": 3.98,
       "prevClose": 3.97,
-      "changePct": 0.4026,
+      "changePct": 0.1258,
       "unit": "USD/mmBtu"
     },
     "COMEX_COPPER": {
-      "price": 5.5,
+      "price": 5.49,
       "prevClose": 5.48,
-      "changePct": 0.4018,
+      "changePct": 0.347,
       "unit": "USD/lb"
     },
     "MCX_ZINC": {
-      "price": 349.65,
+      "price": 349.5,
       "prevClose": 352.1,
-      "changePct": -0.6958,
+      "changePct": -0.7384,
       "unit": "INR/kg"
     },
     "MCX_LEAD": {
@@ -88,9 +88,9 @@
       "unit": "INR/kg"
     },
     "MCX_ALUMINIUM": {
-      "price": 296.2,
+      "price": 296.9,
       "prevClose": 299.55,
-      "changePct": -1.1183,
+      "changePct": -0.8847,
       "unit": "INR/kg"
     },
     "MCX_NICKEL": {
@@ -100,9 +100,9 @@
       "unit": "INR/kg"
     },
     "MCX_ELECTRICITY": {
-      "price": 5759,
+      "price": 5757,
       "prevClose": 5562,
-      "changePct": 3.5419,
+      "changePct": 3.5059,
       "unit": "INR/MWh"
     },
     "INDIAN_BASKET_CRUDE": {
@@ -132,19 +132,19 @@
     }
   },
   "derived": {
-    "importParityGoldINR": 110063,
+    "importParityGoldINR": 110066,
     "mcxComexGoldSpreadPct": 14.93,
-    "importParitySilverINR": 128839,
-    "mcxComexSilverSpreadPct": 18.46,
-    "goldSilverRatio": 85.4
+    "importParitySilverINR": 128732,
+    "mcxComexSilverSpreadPct": 18.61,
+    "goldSilverRatio": 85.5
   },
   "warnings": [
     {
       "type": "PARITY_WEDGE_DIVERGENCE",
-      "detail": "Gold import-parity spread 14.93% vs silver 18.46% — 3.53pt gap exceeds 2pt tolerance. One metal's price feed (MCX or COMEX side) is likely stale or wrong.",
+      "detail": "Gold import-parity spread 14.93% vs silver 18.61% — 3.68pt gap exceeds 2pt tolerance. One metal's price feed (MCX or COMEX side) is likely stale or wrong.",
       "goldSpreadPct": 14.93,
-      "silverSpreadPct": 18.46,
-      "deltaPts": 3.53
+      "silverSpreadPct": 18.61,
+      "deltaPts": 3.68
     }
   ]
 }
