@@ -172,10 +172,14 @@ describe("expectedSitemapCount", () => {
 
   test("against the real repo: matches route composition and is in a sane band", () => {
     const n = expectedSitemapCount();
-    // 39 statics + ~68 briefs + 6 arcs + 1 event as of 2026-07-21; grows ~1/weekday.
-    // A wide band so this test states "the wiring works", not today's exact corpus.
+    // 39 statics + ~68 briefs + 6 arcs + 1 event as of 2026-07-21; 257 by
+    // 2026-12-11 (165 briefs). Grows ~1/weekday plus research and articles.
+    // A wide band so this test states "the wiring works", not today's exact
+    // corpus. The old upper bound of 250 was outgrown by normal publishing,
+    // not by a bug; 2,000 leaves years of headroom while still catching a
+    // runaway count (one sitemap may hold 50,000 URLs).
     expect(n).toBeGreaterThan(80);
-    expect(n).toBeLessThan(250);
+    expect(n).toBeLessThan(2000);
   });
 
   test("throws loudly if STATIC_PAGES can no longer be found in the route source", () => {
