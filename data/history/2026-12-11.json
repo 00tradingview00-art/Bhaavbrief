@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-11T20:48:26.810Z",
-  "generatedAtIST": "2026-12-12 02:18 IST",
+  "generatedAt": "2026-12-11T21:11:43.633Z",
+  "generatedAtIST": "2026-12-12 02:41 IST",
   "source": "kite+yahoo",
   "instruments": {
     "MCX_GOLD": {
@@ -40,39 +40,39 @@
       "unit": "INR"
     },
     "COMEX_GOLD": {
-      "price": 3744.5,
+      "price": 3743.5,
       "prevClose": 3745.8,
-      "changePct": -0.0347,
+      "changePct": -0.0614,
       "unit": "USD/oz"
     },
     "COMEX_SILVER": {
       "price": 43.73,
       "prevClose": 43.9,
-      "changePct": -0.4054,
+      "changePct": -0.3941,
       "unit": "USD/oz"
     },
     "WTI": {
-      "price": 76.96,
+      "price": 77.1,
       "prevClose": 81.91,
-      "changePct": -6.0432,
+      "changePct": -5.8723,
       "unit": "USD/bbl"
     },
     "BRENT": {
-      "price": 82.8,
+      "price": 82.93,
       "prevClose": 90.18,
-      "changePct": -8.1836,
+      "changePct": -8.0395,
       "unit": "USD/bbl"
     },
     "HENRY_HUB": {
       "price": 4.01,
       "prevClose": 3.97,
-      "changePct": 0.9311,
+      "changePct": 0.9814,
       "unit": "USD/mmBtu"
     },
     "COMEX_COPPER": {
       "price": 5.48,
       "prevClose": 5.48,
-      "changePct": 0.0365,
+      "changePct": 0.0183,
       "unit": "USD/lb"
     },
     "MCX_ZINC": {
@@ -132,8 +132,8 @@
     }
   },
   "derived": {
-    "importParityGoldINR": 111528,
-    "mcxComexGoldSpreadPct": 14.61,
+    "importParityGoldINR": 111498,
+    "mcxComexGoldSpreadPct": 14.64,
     "importParitySilverINR": 130247,
     "mcxComexSilverSpreadPct": 18.01,
     "goldSilverRatio": 85.6
@@ -141,10 +141,10 @@
   "warnings": [
     {
       "type": "PARITY_WEDGE_DIVERGENCE",
-      "detail": "Gold import-parity spread 14.61% vs silver 18.01% — 3.4pt gap exceeds 2pt tolerance. One metal's price feed (MCX or COMEX side) is likely stale or wrong.",
-      "goldSpreadPct": 14.61,
+      "detail": "Gold import-parity spread 14.64% vs silver 18.01% — 3.37pt gap exceeds 2pt tolerance. One metal's price feed (MCX or COMEX side) is likely stale or wrong.",
+      "goldSpreadPct": 14.64,
       "silverSpreadPct": 18.01,
-      "deltaPts": 3.4
+      "deltaPts": 3.37
     }
   ]
 }
