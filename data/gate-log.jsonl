@@ -778,3 +778,4 @@
 {"type":"generation_call","call":"consistency_check","promptVersion":null,"model":"claude-haiku-4-5-20251001","inputTokens":736,"outputTokens":54,"latencyMs":1117,"payloadHash":"ed4727905af1daa8","calledAt":"2026-12-11T04:01:29.955Z"}
 {"type":"generation_call","call":"arc_detection","promptVersion":null,"model":"claude-haiku-4-5-20251001","inputTokens":1041,"outputTokens":85,"latencyMs":1064,"payloadHash":"59b434c0d8f5d124","calledAt":"2026-12-11T04:01:31.671Z"}
 {"type":"gate_run","edition":166,"briefPath":"content/briefs/edition-166.mdx","clean":false,"issueCount":4,"blockerCount":1,"warningCount":3,"hasInternalError":false,"durationMs":8401,"checkedAt":"2026-12-11T04:01:41.186Z"}
+{"type":"research_gate_run","researchPath":"content/research/2026-12-13-weekly-catalyst.mdx","clean":false,"issueCount":1,"blockerCount":0,"warningCount":1,"hasInternalError":false,"durationMs":1901,"checkedAt":"2026-12-12T19:29:54.546Z"}

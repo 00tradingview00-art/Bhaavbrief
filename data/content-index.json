@@ -1,5 +1,31 @@
 [
   {
+    "type": "research",
+    "slug": "2026-12-13-weekly-catalyst",
+    "href": "/research/2026-12-13-weekly-catalyst",
+    "title": "Brent's 7.9% Air Pocket: Crude Repricing Dominates the Week Into 18 Dec Expiry",
+    "description": "Brent fell 7.92% to $83.04 while MCX crude slipped only 4.45% to ₹7,274 — a convergence gap colliding with the 18 December expiry and a lagging Indian basket.",
+    "excerpt": "The single most consequential move in the verified snapshot is not in metals — it is the size and asymmetry of the crude break. Brent is marked at $83.04/bbl, down 7.92% from a $90.18 prior close. WTI",
+    "date": "2026-12-13",
+    "edition": "weekly-catalyst",
+    "tags": [
+      "weekly-catalyst",
+      "macro",
+      "crude",
+      "natgas",
+      "gold",
+      "copper"
+    ],
+    "commodity": "crude",
+    "commodities": [
+      "crude",
+      "natgas",
+      "gold",
+      "copper"
+    ],
+    "premium": true
+  },
+  {
     "type": "hawk-scan",
     "slug": "2026-12-11-mcx-nat-gas-surges-11-74-to-375-winter-demand-shock",
     "href": "/articles/2026-12-11-mcx-nat-gas-surges-11-74-to-375-winter-demand-shock",
