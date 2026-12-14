@@ -7,7 +7,7 @@
       "source_url": "https://ir.eia.gov/ngs/ngs.html",
       "frequency": "weekly",
       "cadence_type": "rule_based",
-      "next_release_utc": "2026-12-10T15:30:00.000Z",
+      "next_release_utc": "2026-12-17T15:30:00.000Z",
       "affected_contracts": [
         "natgas"
       ],
@@ -128,7 +128,7 @@
       "source_url": "https://www.eia.gov/petroleum/supply/weekly/",
       "frequency": "weekly",
       "cadence_type": "rule_based",
-      "next_release_utc": "2026-12-09T15:30:00.000Z",
+      "next_release_utc": "2026-12-16T15:30:00.000Z",
       "affected_contracts": [
         "crude"
       ],
@@ -249,7 +249,7 @@
       "source_url": "https://www.api.org/",
       "frequency": "weekly",
       "cadence_type": "rule_based",
-      "next_release_utc": "2026-12-08T21:30:00.000Z",
+      "next_release_utc": "2026-12-15T21:30:00.000Z",
       "affected_contracts": [
         "crude"
       ],
@@ -479,7 +479,7 @@
       "source_url": "https://rigcount.bakerhughes.com/",
       "frequency": "weekly",
       "cadence_type": "rule_based",
-      "next_release_utc": "2026-12-11T17:00:00.000Z",
+      "next_release_utc": "2026-12-18T17:00:00.000Z",
       "affected_contracts": [
         "crude",
         "natgas"
@@ -501,7 +501,7 @@
       "source_url": "https://www.cpc.ncep.noaa.gov/",
       "frequency": "daily",
       "cadence_type": "rule_based",
-      "next_release_utc": "2026-12-07T20:00:00.000Z",
+      "next_release_utc": "2026-12-15T20:00:00.000Z",
       "affected_contracts": [
         "natgas"
       ],
@@ -682,7 +682,7 @@
       "source_url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/",
       "frequency": "weekly",
       "cadence_type": "rule_based",
-      "next_release_utc": "2026-12-11T19:30:00.000Z",
+      "next_release_utc": "2026-12-18T19:30:00.000Z",
       "affected_contracts": [
         "gold",
         "silver",
@@ -706,6 +706,10 @@
       "description_educational": "A weekly snapshot of futures positioning by trader category (commercial, managed money, etc.) on the international benchmark contracts — context on how crowded a positioning is, not a signal of future direction.",
       "recent_values": {
         "gold": [
+          {
+            "period": "2026-12-08",
+            "value": 160260
+          },
           {
             "period": "2026-12-01",
             "value": 151238
@@ -797,13 +801,13 @@
           {
             "period": "2026-06-30",
             "value": 194019
-          },
-          {
-            "period": "2026-06-23",
-            "value": 181339
           }
         ],
         "silver": [
+          {
+            "period": "2026-12-08",
+            "value": 12627
+          },
           {
             "period": "2026-12-01",
             "value": 14527
@@ -895,13 +899,13 @@
           {
             "period": "2026-06-30",
             "value": 27368
-          },
-          {
-            "period": "2026-06-23",
-            "value": 23751
           }
         ],
         "copper": [
+          {
+            "period": "2026-12-08",
+            "value": 11751
+          },
           {
             "period": "2026-12-01",
             "value": 8199
@@ -993,13 +997,13 @@
           {
             "period": "2026-06-30",
             "value": 64788
-          },
-          {
-            "period": "2026-06-23",
-            "value": 71620
           }
         ],
         "crude": [
+          {
+            "period": "2026-12-08",
+            "value": 41910
+          },
           {
             "period": "2026-12-01",
             "value": 41590
@@ -1091,13 +1095,13 @@
           {
             "period": "2026-06-30",
             "value": 110531
-          },
-          {
-            "period": "2026-06-23",
-            "value": 114633
           }
         ],
         "natgas": [
+          {
+            "period": "2026-12-08",
+            "value": -254531
+          },
           {
             "period": "2026-12-01",
             "value": -257253
@@ -1189,10 +1193,6 @@
           {
             "period": "2026-06-30",
             "value": -170803
-          },
-          {
-            "period": "2026-06-23",
-            "value": -176689
           }
         ]
       }

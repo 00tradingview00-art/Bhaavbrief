@@ -1,20 +1,20 @@
 {
   "eia_natural_gas_storage": {
     "natgas": {
-      "avgAbsMovePct": 2.35,
+      "avgAbsMovePct": 2.49,
       "maxAbsMovePct": 9.67,
       "sampleSize": 24,
-      "computedAt": "2026-12-07T14:15:19.486Z",
+      "computedAt": "2026-12-14T20:02:25.757Z",
       "surpriseSplit": {
         "baselineAvg": 44.79,
         "aboveAvg": {
-          "avgAbsMovePct": 2.86,
-          "maxAbsMovePct": 9.67,
+          "avgAbsMovePct": 1.97,
+          "maxAbsMovePct": 6.53,
           "sampleSize": 11
         },
         "belowAvg": {
-          "avgAbsMovePct": 1.92,
-          "maxAbsMovePct": 4.41,
+          "avgAbsMovePct": 2.94,
+          "maxAbsMovePct": 9.67,
           "sampleSize": 13
         }
       }
@@ -22,19 +22,19 @@
   },
   "eia_petroleum_status_report": {
     "crude": {
-      "avgAbsMovePct": 2.54,
+      "avgAbsMovePct": 2.38,
       "maxAbsMovePct": 8.13,
       "sampleSize": 24,
-      "computedAt": "2026-12-07T14:15:19.486Z",
+      "computedAt": "2026-12-14T20:02:25.757Z",
       "surpriseSplit": {
         "baselineAvg": -2.75,
         "aboveAvg": {
-          "avgAbsMovePct": 2.64,
+          "avgAbsMovePct": 2.11,
           "maxAbsMovePct": 8.13,
           "sampleSize": 13
         },
         "belowAvg": {
-          "avgAbsMovePct": 2.43,
+          "avgAbsMovePct": 2.7,
           "maxAbsMovePct": 6.72,
           "sampleSize": 11
         }
@@ -43,24 +43,24 @@
   },
   "api_crude_inventories": {
     "crude": {
-      "avgAbsMovePct": 2.41,
+      "avgAbsMovePct": 2.42,
       "maxAbsMovePct": 5.81,
       "sampleSize": 24,
-      "computedAt": "2026-12-07T14:15:19.486Z"
+      "computedAt": "2026-12-14T20:02:25.757Z"
     }
   },
   "baker_hughes_rig_count": {
     "crude": {
-      "avgAbsMovePct": 1.77,
-      "maxAbsMovePct": 4.65,
+      "avgAbsMovePct": 1.9,
+      "maxAbsMovePct": 6.13,
       "sampleSize": 24,
-      "computedAt": "2026-12-07T14:15:19.486Z"
+      "computedAt": "2026-12-14T20:02:25.757Z"
     },
     "natgas": {
       "avgAbsMovePct": 1.81,
       "maxAbsMovePct": 5.86,
       "sampleSize": 24,
-      "computedAt": "2026-12-07T14:15:19.486Z"
+      "computedAt": "2026-12-14T20:02:25.757Z"
     }
   },
   "cftc_cot_report": {
@@ -68,75 +68,75 @@
       "avgAbsMovePct": 1.26,
       "maxAbsMovePct": 4.45,
       "sampleSize": 24,
-      "computedAt": "2026-12-07T14:15:19.486Z",
+      "computedAt": "2026-12-14T20:02:25.757Z",
       "surpriseSplit": {
-        "baselineAvg": 199465.58,
+        "baselineAvg": 198587.29,
         "aboveAvg": {
           "avgAbsMovePct": 0.92,
           "maxAbsMovePct": 1.93,
           "sampleSize": 11
         },
         "belowAvg": {
-          "avgAbsMovePct": 1.55,
+          "avgAbsMovePct": 1.54,
           "maxAbsMovePct": 4.45,
           "sampleSize": 13
         }
       }
     },
     "silver": {
-      "avgAbsMovePct": 1.73,
+      "avgAbsMovePct": 1.76,
       "maxAbsMovePct": 6.14,
       "sampleSize": 24,
-      "computedAt": "2026-12-07T14:15:19.486Z",
+      "computedAt": "2026-12-14T20:02:25.757Z",
       "surpriseSplit": {
-        "baselineAvg": 22704.04,
+        "baselineAvg": 22240.54,
         "aboveAvg": {
-          "avgAbsMovePct": 1.04,
-          "maxAbsMovePct": 2.04,
-          "sampleSize": 13
-        },
-        "belowAvg": {
-          "avgAbsMovePct": 2.54,
-          "maxAbsMovePct": 6.14,
-          "sampleSize": 11
-        }
-      }
-    },
-    "crude": {
-      "avgAbsMovePct": 1.77,
-      "maxAbsMovePct": 4.65,
-      "sampleSize": 24,
-      "computedAt": "2026-12-07T14:15:19.486Z",
-      "surpriseSplit": {
-        "baselineAvg": 97918.25,
-        "aboveAvg": {
-          "avgAbsMovePct": 1.43,
-          "maxAbsMovePct": 3.48,
+          "avgAbsMovePct": 1.1,
+          "maxAbsMovePct": 2.49,
           "sampleSize": 14
         },
         "belowAvg": {
-          "avgAbsMovePct": 2.26,
-          "maxAbsMovePct": 4.65,
+          "avgAbsMovePct": 2.68,
+          "maxAbsMovePct": 6.14,
           "sampleSize": 10
         }
       }
     },
+    "crude": {
+      "avgAbsMovePct": 1.9,
+      "maxAbsMovePct": 6.13,
+      "sampleSize": 24,
+      "computedAt": "2026-12-14T20:02:25.757Z",
+      "surpriseSplit": {
+        "baselineAvg": 94888.13,
+        "aboveAvg": {
+          "avgAbsMovePct": 1.3,
+          "maxAbsMovePct": 3.48,
+          "sampleSize": 13
+        },
+        "belowAvg": {
+          "avgAbsMovePct": 2.61,
+          "maxAbsMovePct": 6.13,
+          "sampleSize": 11
+        }
+      }
+    },
     "copper": {
-      "avgAbsMovePct": 0.93,
+      "avgAbsMovePct": 0.95,
       "maxAbsMovePct": 4.41,
       "sampleSize": 24,
-      "computedAt": "2026-12-07T14:15:19.486Z",
+      "computedAt": "2026-12-14T20:02:25.757Z",
       "surpriseSplit": {
-        "baselineAvg": 62463.54,
+        "baselineAvg": 59969,
         "aboveAvg": {
           "avgAbsMovePct": 0.56,
           "maxAbsMovePct": 1.62,
-          "sampleSize": 17
+          "sampleSize": 16
         },
         "belowAvg": {
-          "avgAbsMovePct": 1.83,
+          "avgAbsMovePct": 1.74,
           "maxAbsMovePct": 4.41,
-          "sampleSize": 7
+          "sampleSize": 8
         }
       }
     },
@@ -144,44 +144,44 @@
       "avgAbsMovePct": 1.81,
       "maxAbsMovePct": 5.86,
       "sampleSize": 24,
-      "computedAt": "2026-12-07T14:15:19.486Z",
+      "computedAt": "2026-12-14T20:02:25.757Z",
       "surpriseSplit": {
-        "baselineAvg": -217512.71,
+        "baselineAvg": -220756.12,
         "aboveAvg": {
-          "avgAbsMovePct": 1.7,
+          "avgAbsMovePct": 1.65,
           "maxAbsMovePct": 3.16,
           "sampleSize": 12
         },
         "belowAvg": {
-          "avgAbsMovePct": 1.92,
+          "avgAbsMovePct": 1.97,
           "maxAbsMovePct": 5.86,
           "sampleSize": 12
         }
       }
     },
     "zinc": {
-      "avgAbsMovePct": 1.1,
+      "avgAbsMovePct": 1.09,
       "maxAbsMovePct": 5.18,
       "sampleSize": 24,
-      "computedAt": "2026-12-07T14:15:19.486Z"
+      "computedAt": "2026-12-14T20:02:25.757Z"
     },
     "aluminium": {
       "avgAbsMovePct": 0.63,
       "maxAbsMovePct": 1.7,
       "sampleSize": 24,
-      "computedAt": "2026-12-07T14:15:19.486Z"
+      "computedAt": "2026-12-14T20:02:25.757Z"
     },
     "lead": {
-      "avgAbsMovePct": 0.65,
+      "avgAbsMovePct": 0.59,
       "maxAbsMovePct": 4.35,
       "sampleSize": 24,
-      "computedAt": "2026-12-07T14:15:19.486Z"
+      "computedAt": "2026-12-14T20:02:25.757Z"
     },
     "nickel": {
-      "avgAbsMovePct": 0.99,
+      "avgAbsMovePct": 1,
       "maxAbsMovePct": 2.85,
       "sampleSize": 24,
-      "computedAt": "2026-12-07T14:15:19.486Z"
+      "computedAt": "2026-12-14T20:02:25.757Z"
     }
   }
 }
