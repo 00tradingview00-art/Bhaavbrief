@@ -30,6 +30,12 @@ vi.mock('@/lib/redis', () => ({
       store.set(args[0], String(n))
       return n
     }
+    if (c === 'EVAL') { // lib/userRateLimit's INCR-with-TTL script: EVAL script 1 key ttl
+      const key = args[2]
+      const n = Number(store.get(key) ?? 0) + 1
+      store.set(key, String(n))
+      return n
+    }
     return 'OK' // EXPIRE, LPUSH, LTRIM — not relevant to the assertions
   }),
 }))
