@@ -1,6 +1,27 @@
 [
   {
     "type": "brief",
+    "slug": "edition-167",
+    "href": "/briefs/edition-167",
+    "title": "Gold Recovers to ₹126387 as Fed Flip Rewrites the Safe-Haven Script",
+    "description": "Gold and silver rebound as a softer rupee and Fed pivot hopes override three sessions of rate-fear selling.",
+    "excerpt": "MCX Gold ₹126387 | Crude ₹7138 | USDINR ₹92.13 — Gold +0.59% | Crude -0.63% | Silver +0.86% Yesterday's Edge — Result: Edition #166 watched whether COMEX GOLD would close below 3,724.2. Confirmed ✓, n",
+    "date": "2026-12-15T04:01:00.323Z",
+    "edition": "167",
+    "tags": [
+      "MCX Gold",
+      "MCX Silver",
+      "Fed",
+      "USD/INR"
+    ],
+    "commodities": [
+      "MCX Gold",
+      "MCX Silver"
+    ],
+    "commodity": ""
+  },
+  {
+    "type": "brief",
     "slug": "edition-166",
     "href": "/briefs/edition-166",
     "title": "Fed Countdown Strips Gold's Safe-Haven Premium to ₹126960",
