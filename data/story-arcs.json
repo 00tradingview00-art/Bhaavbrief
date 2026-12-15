@@ -274,7 +274,7 @@
       "id": "fed-rate-hike-gold-repricing",
       "title": "Fed Rate-Hike Risk Strips Gold Safe-Haven Premium",
       "startDate": "2026-12-10",
-      "status": "active",
+      "status": "closed",
       "editions": [
         165
       ],
@@ -286,7 +286,9 @@
         "MCX Gold",
         "Fed",
         "Monetary Policy"
-      ]
+      ],
+      "endDate": "2026-12-15",
+      "outcome": "MCX gold declined from ₹128,322 to ₹126,450 as Goldman Sachs' lowered 2026 forecast and rising Fed rate-hike expectations diminished its safe-haven appeal."
     }
   ]
 }
