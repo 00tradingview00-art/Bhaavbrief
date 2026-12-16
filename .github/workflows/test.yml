@@ -60,6 +60,9 @@ jobs:
       - name: Commodity constants consistency check
         run: node scripts/check-commodity-constants.mjs
 
+      - name: Duty facts check (published content vs commodity-constants.json)
+        run: node scripts/check-duty-facts.mjs
+
       - name: KB freshness check
         run: node scripts/check-kb-freshness.mjs
 
