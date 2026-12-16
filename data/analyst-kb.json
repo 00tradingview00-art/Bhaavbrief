@@ -2,22 +2,22 @@
   "_note": "Analyst-grade structural knowledge base. Content is editorial truth — update when world changes. Injected into Claude prompts to give top-analyst depth. Each string value is a prompt-ready sentence or paragraph.",
   "crude": {
     "_meta": {
-      "lastVerified": "2026-08",
+      "lastVerified": "2026-12",
       "primarySource": "EIA/OPEC/CME"
     },
     "supply_stack": {
-      "swing_producer": "The marginal barrel of crude is US Permian shale with a breakeven of $45–55/bbl WTI. Eagle Ford runs $52–62/bbl. This means any sustained WTI move below $50 chokes new US supply within 12–18 months; any move above $75 accelerates US rig count and adds 0.8–1.0 mb/d within 18 months.",
-      "opec_spare_capacity": "OPEC+ spare capacity is ~3.2 mb/d (mid-2026), concentrated almost entirely in Saudi Arabia and UAE. Below 1.5 mb/d spare capacity, OPEC loses its price-setter role. Above 4 mb/d, the cartel can flood the market to punish cheaters. Current ~3.2 mb/d means Saudi Arabia has credible but not overwhelming leverage.",
-      "quota_cheating_trigger": "Historical pattern: OPEC members with fiscal breakevens above $70/bbl (Nigeria ~$139, Iraq ~$96, Venezuela ~$115) begin overproducing within 3–6 months of announced cuts. The discipline premium is front-loaded — fade it as weeks pass without compliance data.",
-      "spr_mechanism": "The US Strategic Petroleum Reserve holds ~365 mb (mid-2026). Historically deployed when WTI remains above $90/bbl for 30+ consecutive days and domestic gasoline prices breach $4.00/gallon. SPR releases temporarily suppress the spot price by 2–5% but do not change the fundamental supply-demand balance.",
-      "non_opec_growth": "US adds ~0.8–1.0 mb/d per year at current Permian capex (2026). Brazil deepwater adds ~0.3 mb/d. Guyana ramps 0.2–0.3 mb/d. Combined non-OPEC growth offsets ~1.5 mb/d of demand growth annually — this is why OPEC cuts alone rarely drive sustained $100+ WTI without a demand shock.",
+      "swing_producer": "The marginal barrel of crude is US shale (Permian, Eagle Ford). When prices sit below the cost of drilling new wells for long enough, US drilling slows within roughly 12–18 months; when they sit well above it, rig counts and output respond with a similar lag. For the current breakeven range use the latest Dallas Fed Energy Survey rather than a figure from this file.",
+      "opec_spare_capacity": "OPEC+ spare capacity is concentrated almost entirely in Saudi Arabia and the UAE. Below about 1.5 mb/d of spare capacity, OPEC loses its price-setter role; above about 4 mb/d, the cartel can flood the market to punish cheaters. Do not cite a current spare-capacity number from this file: take it from the latest IEA Oil Market Report (the November and December 2026 reports project a market surplus in 4Q26 and 2027, and the December report notes there are no new OPEC+ production targets for 2027).",
+      "quota_cheating_trigger": "Historical pattern: OPEC members whose fiscal breakeven oil price is well above the market price tend to begin overproducing within 3–6 months of announced cuts (check current IMF fiscal-breakeven estimates before naming a country or a figure). The discipline premium is front-loaded — fade it as weeks pass without compliance data.",
+      "spr_mechanism": "The US Strategic Petroleum Reserve fell to about 267 mb in early December 2026, the lowest in EIA's weekly records, from 413 mb in December 2025, after a 172 mb release first outlined by the Department of Energy in March 2026. EIA's November 2026 Short-Term Energy Outlook projects about 248.5 mb at end-December 2026 and 241.5 mb through the first half of 2027. With the reserve this low, the government has less room to cap prices with further releases. SPR releases temporarily soften the spot price but do not change the underlying supply-demand balance.",
+      "non_opec_growth": "Non-OPEC supply growth (US shale, Brazil deepwater, Guyana, Canada) is the main offset to OPEC+ cuts, which is why cuts alone rarely drive sustained $100+ WTI without a demand shock or a major supply disruption. Take current annual growth estimates from the latest IEA Oil Market Report rather than from this file.",
       "contango_backwardation": "Backwardation (prompt month > futures) = physical market is tight, buyers are competing for immediate supply. This is the bullish structure. Contango (futures > prompt) = oversupply, traders are storing crude for future sale. Watch the M1-M3 spread: backwardation >$2/bbl = genuine supply squeeze, not just sentiment."
     },
     "demand_destruction": {
       "threshold_aviation": "WTI at $90–100: Indian aviation ATF cost rises but IndiGo/Air India absorb via hedges. WTI >$100 sustained: aviation yields suffer; Indian carriers face ₹8–12/litre ATF under-recovery against IATA parity. WTI >$120: visible capacity cuts and ticket price hikes within 2 quarters.",
       "threshold_road": "WTI $100–110: Indian petrol retail at ~₹120–130/litre at ₹84–86/USD (calibrated 2022–23 baseline; at current ₹95+/USD, the same WTI range implies ~₹135–145/litre — use the live USD/INR rate from the prompt for any calculation). OMCs (HPCL, BPCL, IOC) absorb under-recovery initially. WTI >$110 for 30+ days: government authorizes petrol/diesel price hike; demand elasticity kicks in. Historical: 2022 Ukraine-driven spike above $120 destroyed 0.5–1.0 mb/d globally.",
       "duration_lag": "Demand destruction from high prices takes 6–9 months to fully register in inventory draws. This is why crude can stay elevated long after the 'rational' price level — demand destruction is slow and behavioural.",
-      "india_import_math": "India imports 85% of crude needs (~4.5 mb/d). Every $10/bbl WTI rise = additional annual import bill of ~(4.5M × 365 × $10 × live USD/INR) — at ₹95/USD that is ~₹1.56 lakh crore. Compute using the live USD/INR from the prompt; do not cite ₹84 or any stale rate. This feeds into India's current account deficit, rupee pressure, and inflation — the full macro chain."
+      "india_import_math": "India imports about 89% of its crude (88.7% in FY2025-26, provisional; roughly 4.9–5 mb/d). Every $10/bbl WTI rise = additional annual import bill of ~(4.9M × 365 × $10 × live USD/INR) — at ₹95/USD that is ~₹1.7 lakh crore. Compute using the live USD/INR from the prompt; do not cite ₹84 or any stale rate. This feeds into India's current account deficit, rupee pressure, and inflation — the full macro chain."
     },
     "market_structure": {
       "grm_complex_vs_simple": "Complex refiners (Reliance, BPCL Kochi) benefit when crude grades diverge: they can run heavy/sour crude at a discount vs Brent and sell refined products at international prices, expanding GRM. Simple refiners (most PSU units) are squeezed when light-heavy differentials narrow.",
@@ -32,81 +32,81 @@
   },
   "gold": {
     "_meta": {
-      "lastVerified": "2026-08",
+      "lastVerified": "2026-12",
       "primarySource": "LBMA/COMEX/World Gold Council"
     },
     "real_rates_relationship": {
       "primary_driver": "Gold's primary macro driver is the US 10-year TIPS yield (real interest rate). Gold is a zero-yield asset: when real yields rise, the opportunity cost of holding gold rises. Rule: 100bps rise in 10Y TIPS → gold -8% to -12% over 3–6 months in normal macro regimes.",
       "when_breaks_down": "The real-rates relationship breaks down during: (1) central bank reserve diversification buying, (2) tail risk events where gold functions as systemic hedge, (3) de-dollarization flows. 2022–2024 is the canonical example: Fed hiked 525bps but gold held near $2,000 because central banks were buying 1,000+ tonnes/year.",
-      "current_regime": "Central banks (Turkey, China, India RBI, Middle East) bought 1,037 tonnes in 2023 — the largest annual purchase in recorded history. India's RBI added 27 tonnes in FY26. This structural bid has absorbed the rate pressure that would previously have sent gold to $1,600. The regime question for 2026: does CB buying continue?",
+      "current_regime": "Central banks bought more than 1,000 tonnes a year in 2022 (1,082t), 2023 (1,037t) and 2024 (1,045t). Buying continued in 2026: net official purchases were 321t in Q3 2026, up 42% year on year and the highest quarter since Q4 2024 (World Gold Council, Gold Demand Trends Q3 2026). This structural bid absorbed rate pressure that would previously have sent gold to $1,600. The regime question: does CB buying stay this strong at record prices?",
       "tips_signal": "Watch the 10Y TIPS yield in real time. Rising real yield + gold holding = CB or geopolitical buying overwhelming rate logic (bullish). Falling real yield + gold falling = something else is driving selling (typically a dollar flight or liquidation)."
     },
     "central_bank_flows": {
       "de_dollarization": "Countries holding USD reserves face seizure risk post-Russia 2022 SWIFT exclusion. China, India, Middle East CBs have accelerated gold reserve building as a sanctions-proof alternative. This is a multi-decade structural demand floor — not cyclical.",
-      "rbi_buying": "RBI added 27 tonnes in FY26, holding ~882 tonnes total (8% of forex reserves). RBI typically buys on weakness, creating support at price dips. This is new — pre-2018, RBI was a negligible gold buyer.",
-      "china_pboc": "PBoC gold reserves: ~2,264 tonnes (mid-2026). China has been buying consistently since 2022. PBoC rarely discloses purchases in real time — monthly reporting lag. A PBoC pause is a bearish signal for gold."
+      "rbi_buying": "RBI held 880.5 tonnes at end-September 2026, unchanged from end-March, and bought no gold in April–September 2026. It moved about 60 tonnes from overseas vaults to India, so about 84% is now held domestically. Gold was 14.4% of forex reserves by value at end-September 2026 (16.7% at end-March; a peak of 19.0% on 30 January 2026 at record prices), the change driven by price, not tonnage. RBI buying is episodic, not a reliable dip-buyer. Before 2018, RBI was a negligible gold buyer.",
+      "china_pboc": "PBoC reported gold reserves of 2,455.3 tonnes at end-November 2026 after adding about 20 tonnes, its 25th consecutive monthly increase, which may make China the world's third-largest official holder. The PBoC does not explain its buying and reports monthly with a lag. A PBoC pause is a bearish signal for gold."
     },
     "india_demand_deep": {
-      "annual_volume": "India consumes 700–800 tonnes/year, making it the 2nd largest gold consumer globally after China. Roughly 65% is jewellery, 25% bars and coins, 10% industrial/technology.",
+      "annual_volume": "India is the second-largest gold consumer after China. The World Gold Council puts India's 2025 demand at 710.9 tonnes, down 11% from 802.8 tonnes in 2024: jewellery 430.5 tonnes (down 24%) and bar-and-coin investment 280.4 tonnes (up 17%). WGC expects 600–700 tonnes in 2026; Indian bar and coin demand in Q3 2026 was 55 tonnes, down 40% year on year. High prices cut jewellery volume while investment holds up.",
       "festival_calendar": "Peak demand periods: Dhanteras (October–November), Akha Teej (April–May), wedding season (November–December and February–April). Off-season: July–August (monsoon, marriage inauspicious period). Price rises of 5–10% in off-season dampen demand; same rise in Dhanteras season is absorbed.",
       "duty_structure": "Current duty (since 13 May 2026): 10% basic customs duty + 4.35% AIDC, about 14.35% customs-only; GST is added at sale and is not in MCX quotes. Source: Customs Notifications 15–17/2026. Each 1 percentage point of duty is about 1% of the pre-duty parity price (roughly ₹1,100 per 10g at recent prices). The July 2024 Budget cut total gold import duty from 15% to 6% and caused the largest single-day MCX gold drop in years (several thousand rupees per 10g) — duty changes are more impactful than most global macro events for Indian traders.",
-      "scrap_supply_ceiling": "When MCX gold crosses ₹65,000–70,000 per 10g, Indian households recycle old jewellery as scrap at scale. This scrap supply (300–500 tonnes latent) acts as a natural price ceiling. In the 2023 rally above ₹60,000, scrap supplies absorbed demand and capped the move.",
+      "scrap_supply_ceiling": "High prices bring out household scrap, which brakes sharp spikes, but the response has been muted: with gold at records in 2025, global recycling rose only about 3% to 1,404 tonnes (WGC). Treat scrap as a brake on spikes, not a hard price ceiling, and do not cite a rupee price level for it.",
       "hallmarking_impact": "BIS hallmarking mandate reduced unorganized jewellers' margins; organized sector (Titan, Kalyan, Senco) gained market share. This formalization means demand is now more reliably tracked and MCX-to-retail price transmission is faster."
     },
     "supply_structure": {
-      "mining_supply": "Global mine supply: ~3,600 tonnes/year, growing <1% annually. Grade depletion at major mines (Nevada, South Africa, Australia) means supply cannot respond meaningfully to price within 5 years. This is structurally different from copper or crude.",
-      "recycling": "Recycled gold: ~1,200 tonnes/year globally. Rises when price exceeds local consumer thresholds. India's scrap supply elasticity is high — see above.",
-      "all_in_sustaining_cost": "Global average AISC: $1,100–1,300/oz. Marginal mine cost: $1,400–1,600/oz. Gold below $1,500 for 12+ months would cause meaningful mine supply curtailment — creates a structural floor that crude (with lower marginal cost) does not have."
+      "mining_supply": "Global mine supply: about 3,670 tonnes in 2025 (WGC initial estimate, up about 1%), a new high. Growth is slow because of grade depletion at major mines (Nevada, South Africa, Australia), so supply cannot respond meaningfully to price within 5 years. This is structurally different from copper or crude.",
+      "recycling": "Recycled gold: 1,404 tonnes in 2025 (up about 3%, WGC), a muted response to a much higher price. India's household scrap is price-sensitive — see above.",
+      "all_in_sustaining_cost": "Industry all-in sustaining cost (AISC) hit a record of about $1,536/oz in Q1 2025 (WGC), and WGC's Q3 2026 supply report points to continued cost inflation. With spot gold far above AISC, miners earn very wide margins, so a cost floor is not a near-term support. It only matters if gold falls back toward AISC for a sustained period, which would force curtailment of marginal mines."
     }
   },
   "silver": {
     "_meta": {
-      "lastVerified": "2026-08",
+      "lastVerified": "2026-12",
       "primarySource": "LBMA/COMEX/Silver Institute"
     },
     "industrial_demand_stack": {
-      "split": "Silver demand: ~54% industrial, ~25% jewellery/silverware, ~20% investment (ETF + coins). The industrial share is rising: solar photovoltaics, EV charging infrastructure, semiconductor manufacturing are all growing.",
-      "solar_demand": "Each GW of solar capacity requires ~0.6–1.0 tonnes of silver in photovoltaic cells (silver paste for conductivity). India targets 500 GW solar by 2030 from ~80 GW in 2024 = structural demand of 250,000–420,000 tonnes over 6 years (vs current global silver mine supply of ~26,000 tonnes/year). This is the largest structural demand driver in silver's history.",
-      "electronics": "Silver paste is used in semiconductor bonding and printed circuit boards. Demand is cyclical with the global semiconductor fab cycle — a chip upcycle (2024–2026) is structural silver tailwind.",
+      "split": "Silver demand is about 58% industrial (657.4 million oz of roughly 1.13 billion oz in 2025); the rest is jewellery, silverware and investment. Industrial demand fell 3% in 2025, ending four years of growth, as photovoltaic (PV) makers thrifted and substituted. Total demand is forecast at about 1.11 billion oz in 2026 (Silver Institute / Metals Focus, World Silver Survey 2026).",
+      "solar_demand": "PV silver demand was 186.6 million oz in 2025 (down 6%) and is forecast to fall about 19% to roughly 151 million oz in 2026. Intensity is about 10 tonnes of silver per GW of modules (ITRPV: about 7,244 tonnes for roughly 706 GW shipped in 2025) and is falling as makers thrift and move toward copper metallisation. India had about 180 GW of installed solar at end-November 2026 (150 GW at end-March 2026; 44.6 GW added in FY2025-26) against a 500 GW non-fossil capacity target for 2030. At about 10 tonnes per GW, a year of Indian additions is on the order of 450 tonnes of silver (arithmetic from the ITRPV intensity), under 2% of annual mine supply of about 26,000 tonnes (846.6 million oz in 2025).",
+      "electronics": "Silver paste is used in semiconductor bonding and printed circuit boards, and demand follows the global semiconductor cycle. Even so, the Silver Institute / Metals Focus forecast for 2026 has total industrial fabrication falling to a four-year low.",
       "ev_charging": "Silver is used in EV charging connectors and battery management systems. Less volume than solar but growing with EV penetration.",
-      "supply_inelasticity": "80% of silver is produced as a byproduct of copper, gold, zinc, and lead mining. Silver prices alone cannot incentivize new mine supply — supply responds to prices of primary metals. This is why silver can be in structural deficit (demand > supply) for extended periods."
+      "supply_inelasticity": "Most silver (roughly 70–80%) is produced as a byproduct of copper, gold, zinc, and lead mining, so silver prices alone cannot incentivize new mine supply — supply responds to prices of primary metals. This is why silver can be in structural deficit for extended periods: the market was short by 40.3 million oz in 2025 and the Silver Institute forecasts 46.3 million oz in 2026 (mine supply 846.6 million oz in 2025, expected flat in 2026; recycling 197.6 million oz, a 13-year high)."
     },
     "gold_silver_ratio": {
-      "current": "Gold-silver ratio (GSR) was ~80–90x in mid-2026 — historically elevated. Historically normalizes to 65–75x in reflationary environments and economic expansions.",
-      "interpretation": "GSR >90x historically = silver is cheap relative to gold. In past reflationary episodes (2009–2011, 2020–2021), GSR compressed from >90x to 65x as silver outperformed — silver rose faster than gold in the recovery. GSR <60x historically = silver is expensive relative to gold.",
+      "current": "The gold-silver ratio (GSR) swings widely: about 82–83 in early December 2026 (gold near $3,790, silver near $46). Always compute it from the live COMEX prices in the prompt; do not cite a ratio from this file. Its 10-year range is roughly 46–122; the Silver Institute describes a long-run mean near 60. Historically it normalizes toward 65–75x in reflationary environments and economic expansions.",
+      "interpretation": "GSR >90x historically = silver is cheap relative to gold. In past reflationary episodes (2009–2011, 2020–2021), GSR fell sharply as silver outperformed — silver rose faster than gold in the recovery. GSR <60x historically = silver is expensive relative to gold.",
       "limitation": "GSR is a relative trade, not an absolute signal. Both can fall together if the macro regime turns deflationary or if industrial demand collapses."
     },
     "etf_flows": {
-      "key_vehicles": "iShares Silver Trust (SLV): ~14,000 tonnes. Aberdeen Silver ETF (ETFSL London): ~22,000 tonnes. Sprott Physical Silver Trust: ~6,000 tonnes. Combined ETF holdings = ~42,000 tonnes or ~1.5 years of mine supply.",
+      "key_vehicles": "Global silver ETP holdings were about 1.28 billion oz (roughly 39,700 tonnes) in March 2026, up from 1.13 billion oz in mid-2025 — about 1.5 years of mine supply. iShares Silver Trust (SLV) holds roughly 490 million oz (about 15,300 tonnes, April 2026) and Sprott Physical Silver Trust (PSLV) roughly 215 million oz (about 6,700 tonnes, July 2026). Fund-level figures vary by source and date; check issuer reports before quoting one.",
       "flow_signal": "Silver ETF inflows in rising-price environment = investment demand is additive to industrial demand = sustained move. ETF outflows despite rising prices = institutional distribution, move likely to fade."
     }
   },
   "copper": {
     "_meta": {
-      "lastVerified": "2026-08",
+      "lastVerified": "2026-12",
       "primarySource": "LME/COMEX/ICSG"
     },
     "structural_balance": {
-      "long_term_deficit": "Energy transition (EVs, grid upgrades, solar, wind) requires 25–40% more copper than a fossil-fuel economy. CRU Group forecasts a 4–8 million tonne cumulative supply deficit by 2030. This structural deficit is not priced in to current spot copper — it's a 5-year tailwind.",
-      "ev_intensity": "An EV requires 4× more copper than an internal combustion vehicle (83kg vs 23kg). Global EV penetration rising from 15% of new car sales (2024) toward 40–50% (2030) is a multi-year copper demand multiplier.",
+      "long_term_deficit": "The energy transition (EVs, grid upgrades, solar, wind) requires substantially more copper than a fossil-fuel economy, and several forecasters expect a structural supply deficit later this decade (estimates vary widely). The near-term market has been in surplus: ICSG's preliminary 2025 refined balance was a 380,000 tonne surplus, up from 69,000 tonnes in 2024. The long-run deficit is a medium-term support, not a certainty.",
+      "ev_intensity": "An EV requires about 4× more copper than an internal combustion vehicle (83kg vs 23kg). Rising EV share of new car sales is a multi-year copper demand multiplier.",
       "mine_supply_lag": "A new copper mine takes 16–20 years from discovery to production. No large greenfield project will meaningfully add supply before 2030. The supply side cannot respond fast enough to energy-transition demand — deficit is structural, not cyclical."
     },
     "chile_risk": {
-      "dominance": "Chile produces 27% of global copper (Codelco, Escondida/BHP, Collahuasi). Any major disruption is globally significant.",
-      "codelco_decline": "Codelco's average ore grade fell from 1.3% to 0.65% over 20 years — the world's largest copper producer is structurally declining. 2026 production guidance is the lowest in decades.",
+      "dominance": "Chile is the largest copper miner, producing about 23% of world output in 2025 (USGS: 5.3 million tonnes of about 23 million; DR Congo about 14%, Peru about 12%). Codelco, Escondida/BHP and Collahuasi dominate. Any major disruption is globally significant.",
+      "codelco_decline": "Chile's output fell almost 2% in 2025 to about 5.4 million tonnes, and Codelco's own divisions produced 11% less in H1 2026 (564,000 tonnes) than a year earlier, after the July 2025 El Teniente accident. Declining ore grade at Codelco is a long-run structural issue.",
       "water_rights": "Atacama Desert copper mines face water availability crisis; Chile's environmental regulations on water use are tightening. Production growth constrained independent of commodity price.",
       "strike_premium": "A full strike at Escondida (5% of world supply) historically adds +5–8% to LME copper within 1–2 weeks. Resolved strikes lead to 50% price reversal within 10 sessions."
     },
     "china_linkage": {
-      "demand_share": "China accounts for 55–60% of global copper demand (construction, power grid, manufacturing, EVs).",
-      "pmi_sensitivity": "China Caixin Manufacturing PMI miss vs consensus: typically -0.8 to -1.5% copper within 48 hours. PMI beat: +0.5 to +1.0%. This is mechanical and well-documented — algos trade it.",
+      "demand_share": "China accounts for about 58% of global refined copper usage (ICSG, 2025: 58.9%), across construction, the power grid, manufacturing and EVs.",
+      "pmi_sensitivity": "China RatingDog Manufacturing PMI (compiled by S&P Global; formerly the Caixin PMI, renamed from August 2025) miss vs consensus: typically -0.8 to -1.5% copper within 48 hours. PMI beat: +0.5 to +1.0%. This is mechanical and well-documented — algos trade it.",
       "when_pmi_misleads": "When copper is in structural backwardation (physical tightness), PMI misses cause smaller downside than expected — physical buyers step in at dips. When copper is in contango (oversupply), PMI misses amplify downside.",
       "strategic_reserves": "China's State Reserve Bureau (SRB) occasionally releases copper reserves when domestic prices spike. An SRB release is 1–3% immediate price suppressor but is a one-time event, not sustained supply."
     },
     "india_capex_cycle": {
-      "power_grid": "India's power grid capex: ₹3–4 lakh crore FY26–FY30. Each lakh crore of grid investment uses ~50–60kt of copper. This is India's largest structural copper demand driver.",
+      "power_grid": "India's National Electricity Plan (Transmission) targets roughly ₹9.15 lakh crore of transmission investment through 2031-32, sized for a projected 458 GW peak demand. Grid build-out is India's largest structural domestic copper demand driver; do not cite a tonnage per lakh crore.",
       "ev_ramp": "India targets 30% EV penetration by 2030. At 4 million vehicles and 83kg copper/EV = 330,000 tonnes additional demand over 5 years.",
-      "domestic_producers": "Hindalco (Birla Copper) and Sterlite (Vedanta) are the two major MCX copper suppliers. Sterlite Tuticorin plant (400kt/yr) was shut since 2018 — its reopening would be a significant domestic supply event. MCX copper tracks LME with USD/INR amplification."
+      "domestic_producers": "Hindalco (Birla Copper) and Adani's Kutch Copper (ramped up in 2025, which lifted India's refined output) are the main domestic refined copper producers. Vedanta's Sterlite Tuticorin smelter (400kt/yr) has been shut since 2018 and was still shut in late 2026; Vedanta is seeking approval for a 'green copper' restart, and a reopening would be a significant domestic supply event. MCX copper tracks LME with USD/INR amplification."
     },
     "lme_warehouse_mechanics": {
       "decoupling_risk": "LME warehouse copper stocks are often decoupled from real-world availability. Traders (Glencore, Trafigura) periodically concentrate warrants to create artificial tightness (or use them to deliver against shorts). LME data alone is not a reliable supply signal.",
@@ -116,11 +116,11 @@
   },
   "natgas": {
     "_meta": {
-      "lastVerified": "2026-08",
+      "lastVerified": "2026-12",
       "primarySource": "EIA/CME/IEA"
     },
     "storage_cycle": {
-      "us_seasonality": "Henry Hub natural gas: injection season (May–October), withdrawal season (November–March). EIA reports weekly storage every Thursday (~8:30 PM IST). Storage draw vs 5-year average is the key signal: a draw of 80+ Bcf above seasonal norms = bullish; 80+ Bcf below norms = bearish.",
+      "us_seasonality": "Henry Hub natural gas: injection season (May–October), withdrawal season (November–March). EIA reports weekly storage every Thursday at 10:30 AM ET — 8:00 PM IST during US daylight time and 9:00 PM IST during US standard time. Storage draw vs 5-year average is the key signal: a draw of 80+ Bcf above seasonal norms = bullish; 80+ Bcf below norms = bearish.",
       "storage_level_context": "US gas storage: 5-year average at any given week is the baseline. Storage at 10%+ deficit vs 5-year avg = bullish pressure. Storage at 10%+ surplus = price suppression. Spring (March–May): storage refill begins; price seasonally weak even without bearish news.",
       "weather_driver": "Weather is the #1 short-term natgas driver. 1°F colder-than-normal winter = ~2 Bcf/day extra US heating demand. A cold snap in the US Northeast causes Henry Hub to spike 10–30% within 24–48 hours — this transmits to MCX NatGas via NYMEX reference."
     },
@@ -130,7 +130,7 @@
       "mcx_linkage": "MCX NatGas tracks NYMEX Henry Hub with USD/INR amplification. A 10% Henry Hub move = approximately 10% MCX NatGas move (assuming stable USD/INR). India's domestic gas (APM pricing by government) is separate and not freely tradeable — MCX natural gas is the NYMEX-linked forward, not domestic APM gas."
     },
     "india_market": {
-      "infrastructure": "India's city gas distribution (CGD) network covers 400+ cities. Key players: IGL (Delhi), MGL (Mumbai), Mahanagar Gas, Gujarat Gas. All are cost-plus models — LNG spot price spikes compress margins with a 30–60 day lag.",
+      "infrastructure": "India's city gas distribution (CGD) network spans 307 authorised geographical areas (PNGRB, 31 March 2026). Key players: IGL (Delhi), MGL (Mumbai), Mahanagar Gas, Gujarat Gas. All are cost-plus models — LNG spot price spikes compress margins with a 30–60 day lag.",
       "gail_petronet": "GAIL and Petronet LNG are the primary LNG importers. Petronet's Dahej and Kochi terminals handle spot and term LNG. Spot LNG spike >$15/mmBtu causes Petronet to activate term contracts and defer spot — volume-based margin compression.",
       "fertilizer_link": "Natural gas is the feedstock for urea production (60% of India's fertilizer consumption). Gas price spike → urea production cost rises → either fertilizer subsidy burden on government rises or gas-based plants curtail production."
     }
