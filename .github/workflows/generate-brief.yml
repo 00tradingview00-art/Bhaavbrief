@@ -103,58 +103,21 @@ jobs:
             exit $CODE
           fi
 
-      - name: Generate brief MDX
-        id: generate
+      # One step for generate -> publish gate -> compliance lint so the retry
+      # lives in one tested place (scripts/lib/briefAttempts.mjs). A content
+      # rejection (gate or lint exit 1) discards the draft and allows exactly one
+      # more draft, each draft going through the FULL gate and lint; the gate is
+      # never weakened or skipped. Exit-code contract (see validate-brief.mjs):
+      # 0 = pass, 1 = legitimate content rejection (stay silent, "rejected=true"),
+      # 2 or anything else = the gate/lint itself could not run (must alert).
+      # Root cause of the 2026-07-16 missed brief was a validate-gate API error
+      # and a real content rejection looking identical to this workflow.
+      - name: Generate and gate the brief (one retry after a content rejection)
+        id: gate
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           EDITION: ${{ steps.edition.outputs.number }}
-        run: node scripts/generate-brief.js
-
-      - name: Validate brief (publish gate)
-        id: validate
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          EDITION: ${{ steps.edition.outputs.number }}
-        run: |
-          PADDED=$(printf '%03d' $EDITION)
-          BRIEF="content/briefs/edition-${PADDED}.mdx"
-          if [ ! -f "$BRIEF" ]; then
-            echo "No new brief generated (already published today or skipped) — skipping validation"
-            exit 0
-          fi
-          # Capture the gate's exit code explicitly (0=pass, 1=legit content
-          # rejection, 2=gate-internal failure) so "Alert on failure" below can
-          # tell "gate correctly rejected bad content" (stay silent) apart from
-          # "gate itself couldn't run" (must alert) — see validate-brief.mjs's
-          # exit-code contract. Root cause of the 2026-07-16 missed brief was
-          # this distinction not existing: a validate-gate API error and a real
-          # content rejection looked identical to this workflow.
-          set +e
-          node scripts/validate-brief.mjs data/market-snapshot.json "$BRIEF"
-          CODE=$?
-          set -e
-          echo "exit_code=$CODE" >> "$GITHUB_OUTPUT"
-          exit $CODE
-
-      - name: Compliance lint (banned-phrase scan)
-        id: compliance
-        env:
-          EDITION: ${{ steps.edition.outputs.number }}
-        run: |
-          PADDED=$(printf '%03d' $EDITION)
-          BRIEF="content/briefs/edition-${PADDED}.mdx"
-          if [ ! -f "$BRIEF" ]; then
-            echo "No new brief generated — skipping compliance lint"
-            exit 0
-          fi
-          # Same exit-code contract as the publish gate: 1 = blocked content
-          # (silent, working as intended), 2 = the lint itself failed (alert).
-          set +e
-          node scripts/compliance-lint.mjs data/market-snapshot.json "$BRIEF"
-          CODE=$?
-          set -e
-          echo "exit_code=$CODE" >> "$GITHUB_OUTPUT"
-          exit $CODE
+        run: node scripts/run-brief-attempts.mjs
 
       - name: Apply human approval gate (G-12)
         id: humangate
@@ -346,7 +309,9 @@ jobs:
       # rate was survivorship-biased. Commit just the log line for it. Not an
       # alertable failure: the run already failed as a legitimate rejection.
       - name: Record rejected brief in gate log
-        if: failure() && steps.validate.outputs.exit_code == '1'
+        # Same trigger as before the retry existed: only a publish-gate rejection
+        # (validate exit 1) is recorded; a lint-only rejection never was.
+        if: failure() && steps.gate.outputs.rejected == 'true' && steps.gate.outputs.validate_exit == '1'
         continue-on-error: true
         run: |
           git config user.name "BhaavBrief Bot"
@@ -363,15 +328,16 @@ jobs:
           echo "::warning::Could not push the rejected-run gate-log entry"
 
       - name: Alert on failure
-        # Alert on generation/commit failure, or a gate-internal failure (validate
-        # exit code 2 — see validate-brief.mjs's exit-code contract). Stay silent
-        # only when validate exited 1 (a legitimate content rejection — quality
-        # control working as intended), compliance-lint blocked a bad brief, or
-        # the snapshot step exited 3 (Kite session expired before the morning
-        # login — expected, the 9:45 AM watchdog owns the real "login missing" alert).
-        # steps.validate.outputs.exit_code is empty if the validate step never ran
-        # (e.g. an earlier step failed), which correctly falls through to alerting.
-        if: failure() && steps.validate.outputs.exit_code != '1' && steps.compliance.outputs.exit_code != '1' && steps.snapshot.outputs.exit_code != '3'
+        # Alert on generation/commit failure, or a gate-internal failure (exit
+        # code 2 from the gate or the lint — see validate-brief.mjs's exit-code
+        # contract). Stay silent only when the final draft was a legitimate content
+        # rejection (steps.gate.outputs.rejected, set after the one allowed retry —
+        # quality control working as intended) or the snapshot step exited 3 (Kite
+        # session expired before the morning login — expected, the 9:45 AM watchdog
+        # owns the real "login missing" alert). steps.gate.outputs.rejected is empty
+        # if the step never ran (e.g. an earlier step failed), which correctly falls
+        # through to alerting.
+        if: failure() && steps.gate.outputs.rejected != 'true' && steps.snapshot.outputs.exit_code != '3'
         run: |
           curl -s -X POST https://api.brevo.com/v3/smtp/email \
             -H "api-key: ${{ secrets.BREVO_API_KEY }}" \

@@ -16,7 +16,8 @@ banner past 9:45 IST on a trading day), or `.github/workflows/watchdog.yml`'s 9:
 1. **Was generation attempted?** Check `data/gate-log.jsonl` for a `gate_run` entry with
    today's date. If present:
    - `clean: false` with `blockerCount > 0` → the gate correctly rejected bad content. Read
-     the blocking issue(s) — printed in the `Validate brief (publish gate)` step's job log —
+     the blocking issue(s) — printed in the `Generate and gate the brief` step's job log (one draft, or two:
+     a rejected draft is regenerated once) —
      and decide: fix the data/payload issue and re-run
      (`gh workflow run generate-brief.yml`), or if it's a content-quality issue in the prompt,
      fix `prompts/brief_v1.md` (bump to `brief_v2.md` per Part 8.2's versioning rule) separately.
