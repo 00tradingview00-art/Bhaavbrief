@@ -23,6 +23,8 @@
     "mcxSymbol": "GOLD",
     "importDutyBreakdown": "10% BCD + 4.35% AIDC (customs only, GST excluded, SWS treatment unresolved)",
     "importDutyFactorEffective": 1.1435,
+    "importDutyBcdPct": 10,
+    "importDutyAidcPct": 4.35,
     "importDutyNote": "From 13 May 2026 (Customs Notifications 15, 16, 17/2026 dated 12 May 2026): basic duty on gold/silver under notification 57/2000 Sl. 1 raised 4.35% to 10%; AIDC for headings 7106/7108 is 4.35%. Customs-only factor 1.1435 (MCX quotes exclude GST). SWS treatment not confirmed; up to ~1.154 if applied. See docs/DUTY-CLAIMS-AUDIT-2026-12.md section 8.",
     "mcxContractSizeGrams": 1000,
     "mcxLotUnits": "100 units of 10 grams",
@@ -35,6 +37,8 @@
   "silver": {
     "mcxSymbol": "SILVER",
     "importDutyFactor": 1.1435,
+    "importDutyBcdPct": 10,
+    "importDutyAidcPct": 4.35,
     "importDutyNote": "Same 57/2000 Sl. 1 route as gold since 13 May 2026: 10% BCD + 4.35% AIDC, customs only. See gold importDutyNote and docs/DUTY-CLAIMS-AUDIT-2026-12.md section 8.",
     "mcxLotSizeKg": 30,
     "tickSize": 1,
