@@ -1,6 +1,26 @@
 [
   {
     "type": "brief",
+    "slug": "edition-168",
+    "href": "/briefs/edition-168",
+    "title": "Winter Demand Ignites NatGas While Crude Splits From Brent",
+    "description": "MCX NatGas leads commodity gains as winter heating demand builds, even as WTI and Brent diverge sharply.",
+    "excerpt": "MCX Gold ₹126329 | Crude ₹7062 | USDINR ₹92.20 — Gold -0.65% | Crude +0.87% | Silver -1.01% Yesterday's Edge — Result: Edition #167 watched whether COMEX GOLD would close above 3,713.6. Rejected ✗, no",
+    "date": "2026-12-16T04:01:05.516Z",
+    "edition": "168",
+    "tags": [
+      "MCX NatGas",
+      "MCX Crude",
+      "Macro"
+    ],
+    "commodities": [
+      "MCX NatGas",
+      "MCX Crude"
+    ],
+    "commodity": ""
+  },
+  {
+    "type": "brief",
     "slug": "edition-167",
     "href": "/briefs/edition-167",
     "title": "Gold Recovers to ₹126387 as Fed Flip Rewrites the Safe-Haven Script",
