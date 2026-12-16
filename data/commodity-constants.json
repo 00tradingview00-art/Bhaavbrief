@@ -1,6 +1,6 @@
 {
   "_note": "Canonical source of truth for all hard commodity facts. Every duty factor, lot size, tax note, and structural constant used anywhere in this codebase must match what is here. market-structure.json, analyst-kb.json, and intelligence-engine.js must never contradict this file. Updated manually when world facts change; CI script check-commodity-constants.mjs validates consistency with contract-specs.json.",
-  "_lastVerified": "2026-08",
+  "_lastVerified": "2026-12",
 
   "crude": {
     "mcxSymbol": "CRUDEOIL",
@@ -21,9 +21,9 @@
 
   "gold": {
     "mcxSymbol": "GOLD",
-    "importDutyBreakdown": "6% BCD + 3% AIDC + 3% GST",
-    "importDutyFactorEffective": 1.12,
-    "importDutyNote": "Post-July 2024 budget. Previously 12.5% BCD + 3% AIDC = ~15.5% (pre-2024). Canonical source: app/learn/comex-vs-mcx-gold and data/analyst-kb.json.",
+    "importDutyBreakdown": "10% BCD + 4.35% AIDC (customs only, GST excluded, SWS treatment unresolved)",
+    "importDutyFactorEffective": 1.1435,
+    "importDutyNote": "From 13 May 2026 (Customs Notifications 15, 16, 17/2026 dated 12 May 2026): basic duty on gold/silver under notification 57/2000 Sl. 1 raised 4.35% to 10%; AIDC for headings 7106/7108 is 4.35%. Customs-only factor 1.1435 (MCX quotes exclude GST). SWS treatment not confirmed; up to ~1.154 if applied. See docs/DUTY-CLAIMS-AUDIT-2026-12.md section 8.",
     "mcxContractSizeGrams": 1000,
     "mcxLotUnits": "100 units of 10 grams",
     "tickSize": 1,
@@ -34,8 +34,8 @@
 
   "silver": {
     "mcxSymbol": "SILVER",
-    "importDutyFactor": 1.10,
-    "importDutyNote": "~10% effective duty on silver imports. Verify if July 2024 budget changed silver duty (gold was cut from 12.5% to 6% BCD; silver duty may differ).",
+    "importDutyFactor": 1.1435,
+    "importDutyNote": "Same 57/2000 Sl. 1 route as gold since 13 May 2026: 10% BCD + 4.35% AIDC, customs only. See gold importDutyNote and docs/DUTY-CLAIMS-AUDIT-2026-12.md section 8.",
     "mcxLotSizeKg": 30,
     "tickSize": 1,
     "tickValuePerLotINR": 30,
