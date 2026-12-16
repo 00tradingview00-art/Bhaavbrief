@@ -58,6 +58,27 @@
     "priceAtPublish": 0
   },
   {
+    "type": "article",
+    "slug": "2026-12-16-mcx-close-16dec2026-crude-leads-metals-fade",
+    "href": "/articles/2026-12-16-mcx-close-16dec2026-crude-leads-metals-fade",
+    "title": "MCX Close 16 Dec: Crude +3.4% Leads, Precious Metals Fade",
+    "description": "MCX crude hits ₹7239/bbl (+3.4%) on supply tightness. Gold, silver retreat -2.17%, -3.08%. COMEX fading into US close—overnight signal mixed.",
+    "excerpt": "MCX crude dominated the session, closing at ₹7239/bbl (+3.4%) as supply tightness signals refinery demand into year-end. Silver collapsed -3.08% to ₹147,500/kg, tracking COMEX weakness and profit-taki",
+    "date": "2026-12-15T18:30:00.000Z",
+    "edition": "evening-brief",
+    "tags": [
+      "MCX Close",
+      "Evening Brief",
+      "Crude Rally",
+      "Overnight Watch"
+    ],
+    "commodity": "multi",
+    "commodities": [
+      "multi"
+    ],
+    "priceAtPublish": 0
+  },
+  {
     "type": "brief",
     "slug": "edition-167",
     "href": "/briefs/edition-167",
