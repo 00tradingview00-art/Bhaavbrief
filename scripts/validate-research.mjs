@@ -28,6 +28,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { checkClaims } from './lib/claimsCheck.mjs'
+import { checkDutyFacts, loadDutyConstants } from './lib/dutyFactsCheck.mjs'
 import { appendGateLogEntry } from './lib/gateLog.mjs'
 import { priceSanityIssues } from './lib/researchPriceCheck.mjs'
 
@@ -102,6 +103,14 @@ try {
   pushInternalError(`could not load data/claims.json: ${e.message}`)
 }
 issues.push(...checkClaims(body, claims))
+
+// 2b. Gold/silver import-duty facts must match data/commodity-constants.json
+// (same rule as validate-brief.mjs check 13).
+try {
+  issues.push(...checkDutyFacts(body, loadDutyConstants()))
+} catch (e) {
+  pushInternalError(`duty facts check threw: ${e.message}`)
+}
 
 // 3. Loose price sanity (scripts/lib/researchPriceCheck.mjs) — catches the
 // wrong commodity's price or a wrong order of magnitude, not rupee-level

@@ -29,6 +29,7 @@ import { mcxCloseLabelIST } from './lib/mcxHours.js'
 import { formatApprovedLinks } from '../lib/learn-link-map.js'
 import { escapeBareLessThan } from './lib/mdxSafe.mjs'
 import { redisCommand, redisSetJSON } from './lib/redisClient.js'
+import { checkDutyFacts, loadDutyConstants } from './lib/dutyFactsCheck.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.join(__dirname, '..')
@@ -1744,6 +1745,21 @@ async function main() {
     saveState(state)
     await saveStateToRedis(state)
     return
+  }
+
+  // Gold/silver duty statements must match data/commodity-constants.json —
+  // same suppress-and-log behaviour as the compliance scan above. If the
+  // constants file can't be read, don't block publishing on that alone.
+  try {
+    const dutyIssues = checkDutyFacts(mdx, loadDutyConstants(ROOT))
+    if (dutyIssues.length > 0) {
+      console.error(`Duty facts check failed — article suppressed. ${dutyIssues.join(' | ')}`)
+      saveState(state)
+      await saveStateToRedis(state)
+      return
+    }
+  } catch (e) {
+    console.warn(`Duty facts check skipped: ${e.message}`)
   }
 
   const ratioWarnings = ratioSanityCheck(mdx, prices)

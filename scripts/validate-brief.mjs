@@ -17,6 +17,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { checkWeekday } from "./lib/weekdayCheck.js";
 import { checkClaims } from "./lib/claimsCheck.mjs";
+import { checkDutyFacts, loadDutyConstants } from "./lib/dutyFactsCheck.mjs";
 import { appendGateLogEntry } from "./lib/gateLog.mjs";
 import { classifySemanticIssue } from "./lib/semanticDemote.mjs";
 import { checkStaleInstruments } from "./lib/staleInstrumentCheck.mjs";
@@ -509,6 +510,19 @@ try {
   }
 } catch (e) {
   pushInternalError(`claims ledger check threw: ${e.message}`);
+}
+
+// 13. Gold/silver import-duty facts must match data/commodity-constants.json
+//     (scripts/lib/dutyFactsCheck.mjs). The 2026-12 audit found a stale
+//     "1.12 = 6% BCD + 3% AIDC + 3% GST" structure copied into ~66 articles
+//     from the generators' knowledge files; this stops it recurring. A missing
+//     constants file is a gate failure (exit 2), not a content rejection.
+try {
+  for (const msg of checkDutyFacts(brief, loadDutyConstants())) {
+    issues.push(msg);
+  }
+} catch (e) {
+  pushInternalError(`duty facts check threw: ${e.message}`);
 }
 
 // ---------------------------------------------------------------------------
