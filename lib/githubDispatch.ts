@@ -5,8 +5,10 @@ import { NextResponse } from 'next/server'
 // silently skip scheduled runs under load (confirmed live, repeatedly, for
 // several of this repo's workflows — see the "Phase 7" scheduling review),
 // so an external timer (cron-job.org) calls these routes on each workflow's
-// own cadence instead, with `Authorization: Bearer <CRON_SECRET>`. The native
-// `schedule:` trigger stays as a backup, not a replacement.
+// own cadence instead, with `Authorization: Bearer <CRON_SECRET>`. For most
+// workflows the native `schedule:` trigger stays as a backup. generate-brief.yml
+// is the exception: its native schedule arrives hours late, so its route
+// (/api/cron/brief) is the trigger that actually publishes the morning brief.
 const REPO = '00tradingview00-art/Bhaavbrief'
 
 export async function dispatchWorkflow(req: Request, workflow: string, tag: string): Promise<NextResponse> {
