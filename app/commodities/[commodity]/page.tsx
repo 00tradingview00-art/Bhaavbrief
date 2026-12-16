@@ -338,7 +338,7 @@ export default async function CommodityPage({ params }: Props) {
   if (snap) {
     const usdinr = snap.instruments?.USDINR?.price ?? 0
     if (entry.key === 'gold' && snap.derived?.importParityGoldINR && usdinr > 0) {
-      const dutyInclusive = Math.round(dutyInclusiveParity(snap.derived.importParityGoldINR, dutyFactors.gold ?? 1.12)!)
+      const dutyInclusive = Math.round(dutyInclusiveParity(snap.derived.importParityGoldINR, dutyFactors.gold ?? 1.1435)!)
       const premiumPct    = ltp > 0 ? ((ltp - dutyInclusive) / dutyInclusive) * 100 : 0
       liveParity = {
         dutyInclusivePrice: dutyInclusive,
@@ -347,7 +347,7 @@ export default async function CommodityPage({ params }: Props) {
         dutyNote: 'Includes applicable import duty',
       }
     } else if (entry.key === 'silver' && snap.derived?.importParitySilverINR && usdinr > 0) {
-      const dutyInclusive = Math.round(dutyInclusiveParity(snap.derived.importParitySilverINR, dutyFactors.silver ?? 1.10)!)
+      const dutyInclusive = Math.round(dutyInclusiveParity(snap.derived.importParitySilverINR, dutyFactors.silver ?? 1.1435)!)
       const premiumPct    = ltp > 0 ? ((ltp - dutyInclusive) / dutyInclusive) * 100 : 0
       liveParity = {
         dutyInclusivePrice: dutyInclusive,
