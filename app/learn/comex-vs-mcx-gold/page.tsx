@@ -49,7 +49,7 @@ const HOWTO_SCHEMA = {
     { '@type': 'HowToStep', position: 1, name: 'Get COMEX gold price in $/oz', text: 'Find the current COMEX gold spot or front-month futures price in USD per troy ounce (e.g. $3,300/oz).' },
     { '@type': 'HowToStep', position: 2, name: 'Convert $/oz to $/gram', text: 'Divide by 31.1035 (troy ounces per kg) to get $/gram, then multiply by 10 to get $/10g. Example: $3,300 ÷ 31.1035 × 10 = $1,061/10g.' },
     { '@type': 'HowToStep', position: 3, name: 'Apply USD/INR exchange rate', text: 'Multiply by the current USD/INR rate. Example: $1,061 × 84.5 = ₹89,664/10g (base import value).' },
-    { '@type': 'HowToStep', position: 4, name: 'Add import duties', text: 'Add 6% Basic Customs Duty (BCD) + 3% Agriculture Infrastructure Development Cess (AIDC) + 3% GST on the landed cost. Total duty effect ≈ 12–13% on the base import value.' },
+    { '@type': 'HowToStep', position: 4, name: 'Add import duties', text: 'Add 10% Basic Customs Duty (BCD) + 4.35% Agriculture Infrastructure Development Cess (AIDC) on the base import value (in force since 13 May 2026). Total customs effect ≈ 14.35%. GST (3%) is charged at sale and is not included in MCX futures quotes.' },
     { '@type': 'HowToStep', position: 5, name: 'Add market premium', text: 'Add ₹200–600/10g for the physical market premium (varies by demand season). This is the MCX import parity price.' },
     { '@type': 'HowToStep', position: 6, name: 'Compare to MCX spot', text: 'The result is the theoretical MCX fair value. MCX trades within ±₹200–400 of this level normally. Large divergences signal arbitrage opportunity or data error.' },
   ],
@@ -62,12 +62,12 @@ const FAQ_SCHEMA = {
     {
       '@type': 'Question',
       name: 'Why is MCX gold price higher than COMEX gold price?',
-      acceptedAnswer: { '@type': 'Answer', text: 'MCX gold is priced in Indian rupees per 10 grams, while COMEX gold is priced in US dollars per troy ounce. The MCX price is higher for three reasons: (1) Currency conversion — multiplying the dollar price by USD/INR (~84–95) gives the rupee value; (2) Import duties — India charges 6% Basic Customs Duty + 3% AIDC + 3% GST, adding roughly 12–13% to the landed cost; (3) Physical market premium — domestic demand (weddings, festivals, RBI buying) adds ₹200–600/10g above import parity. The sum of these factors means MCX gold typically trades at a 12–16% premium to the raw COMEX price converted to INR.' },
+      acceptedAnswer: { '@type': 'Answer', text: 'MCX gold is priced in Indian rupees per 10 grams, while COMEX gold is priced in US dollars per troy ounce. The MCX price is higher for three reasons: (1) Currency conversion — multiplying the dollar price by USD/INR (~84–95) gives the rupee value; (2) Import duties — India charges 10% Basic Customs Duty + 4.35% AIDC (since 13 May 2026), adding about 14.35% to the landed cost (GST is extra at sale and not in MCX quotes); (3) Physical market premium — domestic demand (weddings, festivals, RBI buying) adds ₹200–600/10g above import parity. The sum of these factors means MCX gold typically trades at a 14–16% premium to the raw COMEX price converted to INR.' },
     },
     {
       '@type': 'Question',
       name: 'What is the MCX gold import parity formula?',
-      acceptedAnswer: { '@type': 'Answer', text: 'MCX Gold Import Parity = [COMEX ($/oz) ÷ 31.1035 × 10 × USD/INR] × (1 + 0.06 BCD + 0.03 AIDC) × (1 + 0.03 GST) + ₹200–600 premium. Example at COMEX $3,300/oz and USD/INR 84.5: Step 1: $3,300 ÷ 31.1035 × 10 = $1,061/10g. Step 2: $1,061 × 84.5 = ₹89,664. Step 3: × 1.09 (BCD+AIDC) = ₹97,734. Step 4: × 1.03 (GST) = ₹100,666. Step 5: + ₹400 premium = ₹1,01,066/10g MCX fair value.' },
+      acceptedAnswer: { '@type': 'Answer', text: 'MCX Gold Import Parity = [COMEX ($/oz) ÷ 31.1035 × 10 × USD/INR] × (1 + 0.10 BCD + 0.0435 AIDC) + ₹200–600 premium. GST is not included because MCX futures quotes exclude it. Example at COMEX $3,300/oz and USD/INR 84.5: Step 1: $3,300 ÷ 31.1035 × 10 = $1,061/10g. Step 2: $1,061 × 84.5 = ₹89,655. Step 3: × 1.1435 (BCD+AIDC) = ₹1,02,521. Step 4: + ₹400 premium = ₹1,02,921/10g MCX fair value.' },
     },
     {
       '@type': 'Question',
@@ -82,7 +82,7 @@ const FAQ_SCHEMA = {
     {
       '@type': 'Question',
       name: 'What happened to MCX gold when India cut import duty in 2024?',
-      acceptedAnswer: { '@type': 'Answer', text: 'In the Union Budget 2024 (July 2024), India cut the Basic Customs Duty (BCD) on gold from 15% to 6%. This was the single largest duty cut in decades. MCX gold fell ₹5,000–6,000/10g on the budget day as import parity repriced lower. The duty cut also narrowed the MCX-COMEX spread significantly — the old 15% BCD had kept MCX at a much larger premium to COMEX. This event illustrates how domestic policy (not just COMEX or INR) can independently move MCX gold prices.' },
+      acceptedAnswer: { '@type': 'Answer', text: 'In the Union Budget 2024 (July 2024), India cut total import duty on gold from 15% to 6%. This was the single largest duty cut in decades. MCX gold fell by several thousand rupees per 10g on the budget day as import parity repriced lower. The duty cut also narrowed the MCX-COMEX spread significantly — the old 15% duty had kept MCX at a much larger premium to COMEX. This event illustrates how domestic policy (not just COMEX or INR) can independently move MCX gold prices.' },
     },
   ],
 }
@@ -126,7 +126,7 @@ export default function Page() {
         </p>
 
         <div style={infoBox}>
-          <strong>The short answer:</strong> MCX gold trades at a premium to COMEX because of <strong>currency conversion (USD/INR)</strong>, <strong>import duties (~12%)</strong>, and a <strong>domestic physical premium</strong>. At COMEX $3,300/oz and USD/INR 84.5, MCX gold&apos;s theoretical fair value is approximately <strong>₹1,00,000–1,02,000 per 10g</strong>.
+          <strong>The short answer:</strong> MCX gold trades at a premium to COMEX because of <strong>currency conversion (USD/INR)</strong>, <strong>import duties (~14%)</strong>, and a <strong>domestic physical premium</strong>. At COMEX $3,300/oz and USD/INR 84.5, MCX gold&apos;s theoretical fair value is approximately <strong>₹1,02,500–1,03,000 per 10g</strong>.
         </div>
 
         <h2 style={h2}>The Import Parity Formula — Step by Step</h2>
@@ -147,10 +147,10 @@ export default function Page() {
               {[
                 { step: '1. COMEX to $/10g', calc: 'COMEX ($/oz) ÷ 31.1035 × 10', example: '$3,300 ÷ 31.1035 × 10 = $1,061.0/10g' },
                 { step: '2. Convert to INR', calc: '$/10g × USD/INR rate', example: '$1,061 × 84.5 = ₹89,655/10g' },
-                { step: '3. Add BCD (6%)', calc: '× 1.06', example: '₹89,655 × 1.06 = ₹95,034' },
-                { step: '4. Add AIDC (3%)', calc: '× 1.03 (on BCD-inclusive value)', example: '₹95,034 × 1.03 = ₹97,885' },
-                { step: '5. Add GST (3%)', calc: '× 1.03', example: '₹97,885 × 1.03 = ₹1,00,822' },
-                { step: '6. Add market premium', calc: '+ ₹200–600/10g (seasonal)', example: '₹1,00,822 + ₹400 = ₹1,01,222 MCX fair value' },
+                { step: '3. Add BCD (10%)', calc: '× 1.10', example: '₹89,655 × 1.10 = ₹98,621' },
+                { step: '4. Add AIDC (4.35%)', calc: '+ 4.35% of the base value', example: '₹89,655 × 4.35% = ₹3,900, so ₹98,621 + ₹3,900 = ₹1,02,521' },
+                { step: '5. GST (3%)', calc: 'not added: charged at sale, not in MCX quotes', example: 'Compare MCX with ₹1,02,521' },
+                { step: '6. Add market premium', calc: '+ ₹200–600/10g (seasonal)', example: '₹1,02,521 + ₹400 = ₹1,02,921 MCX fair value' },
               ].map((r, i) => (
                 <tr key={i} style={{ background: i % 2 === 0 ? 'white' : '#FAFAF7' }}>
                   <td style={{ ...td, fontWeight: 500 }}>{r.step}</td>
@@ -177,13 +177,13 @@ export default function Page() {
           India imposes layered duties on gold imports that create a structural premium in MCX prices vs the raw COMEX-to-INR conversion:
         </p>
         <ul style={{ fontSize: 15, color: '#48483A', lineHeight: 2, paddingLeft: 24, marginBottom: 24 }}>
-          <li><strong>Basic Customs Duty (BCD): 6%</strong> — reduced from 15% in Union Budget 2024 (July 2024)</li>
-          <li><strong>Agriculture Infrastructure Development Cess (AIDC): 3%</strong> — on the BCD-inclusive value</li>
-          <li><strong>GST: 3%</strong> — on the total landed cost</li>
-          <li><strong>Total duty effect: ~12–13%</strong> above the raw import value</li>
+          <li><strong>Basic Customs Duty (BCD): 10%</strong> — raised from 5% on 13 May 2026 (Customs Notification 17/2026); total gold duty had been cut from 15% to 6% in July 2024</li>
+          <li><strong>Agriculture Infrastructure Development Cess (AIDC): 4.35%</strong> — applied to the base import value (Customs Notification 16/2026)</li>
+          <li><strong>GST: 3%</strong> — charged at sale; not included in MCX futures quotes</li>
+          <li><strong>Total customs effect: ~14.35%</strong> above the raw import value</li>
         </ul>
         <div style={infoBox}>
-          When India cut BCD from 15% to 6% in July 2024, MCX gold fell ₹5,000–6,000/10g in a single session. Duty policy is a direct, immediate lever on MCX gold prices that has no analog in COMEX trading.
+          When India cut total gold import duty from 15% to 6% in July 2024, MCX gold fell by several thousand rupees per 10g in a single session. Duty policy is a direct, immediate lever on MCX gold prices that has no analog in COMEX trading.
         </div>
 
         <h3 style={h3}>3. Physical Market Premium: Seasonal and Demand-Driven</h3>
