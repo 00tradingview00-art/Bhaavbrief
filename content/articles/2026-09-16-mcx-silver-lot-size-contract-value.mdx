@@ -17,9 +17,9 @@ The MCX silver lot size contract value in India is built around a 30 kg lot quot
 
 MCX silver price discovery begins at COMEX in New York, where silver trades in US dollars per troy ounce. The conversion to Indian MCX prices follows an import parity formula:
 
-**MCX Silver (₹/kg) = (COMEX Silver $/troy oz ÷ 31.1035) × 1000 × USD/INR × 1.10**
+**MCX Silver (₹/kg) = (COMEX Silver $/troy oz ÷ 31.1035) × 1000 × USD/INR × 1.1435**
 
-The 31.1035 divisor converts troy ounces to grams, the ×1000 scales to kilograms, and the 1.10 factor approximates India's import duty and associated landing costs including GST on imports.
+The 31.1035 divisor converts troy ounces to grams, the ×1000 scales to kilograms, and the 1.1435 factor reflects India's customs duty on silver since 13 May 2026 (10% Basic Customs Duty plus 4.35% AIDC); GST is charged at sale and is not in MCX quotes.
 
 Step by step: COMEX prints a price in dollars → that price is divided by 31.1035 to get a per-gram dollar price → multiplied by 1000 to get a per-kilogram dollar price → multiplied by the live USD/INR rate to arrive at a base rupee price → the 10% duty-and-cost multiplier is applied → the result is the approximate fair value that MCX prices should trade around.
 
