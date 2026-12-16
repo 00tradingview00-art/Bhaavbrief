@@ -27,8 +27,12 @@ banner past 9:45 IST on a trading day), or `.github/workflows/watchdog.yml`'s 9:
      broken and is the priority fix.
 2. **If no `gate_run` entry exists at all today** — generation was never attempted:
    `gh run list --workflow=generate-brief.yml --created $(date +%Y-%m-%d)` to check whether the
-   scheduled run fired. If it didn't run: check GitHub Actions status
-   (status.github.com), then `gh workflow run generate-brief.yml` to trigger manually.
+   9:30 AM run (started by the Vercel cron `/api/cron/brief`, `workflow_dispatch` event) or the
+   10:00 AM recovery run (`/api/cron/brief-check`) fired; the workflow has no native schedule.
+   If neither ran: check the Vercel cron logs for those two routes (a 502 there means `GH_PAT`
+   expired or GitHub was down, and the owner alert email should have arrived), check GitHub
+   Actions status (status.github.com), then `gh workflow run generate-brief.yml` to trigger
+   manually.
    `watchdog.yml` already does this automatically for the missing-brief case — check whether
    its auto-recovery step ran and failed, vs. never fired.
 3. The site shows the delayed-edition banner automatically (`app/briefs/page.tsx`,

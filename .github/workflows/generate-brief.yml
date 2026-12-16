@@ -1,11 +1,18 @@
 name: Generate Daily Brief
 
+# Triggers: workflow_dispatch only. There is deliberately no `schedule:` here:
+# GitHub started this workflow's native 9:00 AM cron 5 to 23 hours late on 54 of
+# 55 weekdays (1 Oct - 16 Dec 2026), which is how a rejected or missed morning
+# brief ended up as an evening edition. The morning brief starts from
+#   - /api/cron/brief       (Vercel cron, 9:30 AM IST)
+#   - /api/cron/brief-check (Vercel cron, 10:00 AM IST, acts only if no brief yet)
+#   - scripts/kite-morning-auth.js (after the owner's Kite login)
+#   - watchdog.yml's auto-recovery, and manual runs
+# See docs/PIPELINE-CONSOLIDATION-PLAN-2026-12.md, section 7a.
 on:
-  schedule:
-    - cron: '30 3 * * 1-5'  # 9:00 AM IST Mon–Fri
   workflow_dispatch:
 
-# Only one brief per run — queue if keepalive also fires, never cancel in progress
+# Only one brief per run — queue if another trigger fires, never cancel in progress
 concurrency:
   group: generate-brief
   cancel-in-progress: false

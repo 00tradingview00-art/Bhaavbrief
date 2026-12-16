@@ -3,16 +3,17 @@ name: Keepalive
 # Two-tier rescue strategy:
 #
 #  Tier 1 — Pre-market (3:25 AM UTC = 8:55 AM IST):
-#    Triggers generate-brief, flash-brief, intelligence-engine just before
-#    market open — ensures the morning brief always goes out even if GitHub's
-#    cron scheduler drops those workflows' own schedules.
+#    Triggers intelligence-engine just before market open. It no longer
+#    triggers generate-brief: GitHub delivers this schedule hours late, so the
+#    dispatch only ever produced off-hours duplicates. The morning brief starts
+#    from the Vercel crons /api/cron/brief (9:30 AM IST) and /api/cron/brief-check
+#    (10:00 AM IST); see docs/PIPELINE-CONSOLIDATION-PLAN-2026-12.md, section 7a.
 #
 #  Tier 2 — Hourly during market hours (4:30–17:30 UTC = 10 AM–11 PM IST):
 #    Triggers intelligence-engine only if it hasn't started a run in the last
 #    75 minutes, so a dropped cron is rescued within the hour. The engine now
 #    runs hourly on its own schedule; dispatching it unconditionally here would
 #    double every run (and every commit/build) back to back.
-#    generate-brief has its own date dedup so it's safe to trigger hourly too.
 
 on:
   schedule:
@@ -29,24 +30,6 @@ jobs:
   keepalive:
     runs-on: ubuntu-latest
     steps:
-      # ── Pre-market only: kick off brief generation ─────────────────────────
-      - name: Trigger Generate Brief (pre-market)
-        if: github.event.schedule == '25 3 * * 1-5' || github.event_name == 'workflow_dispatch'
-        run: |
-          # GitHub has been delivering this schedule 10-15h late; a pre-market
-          # trigger that lands outside the morning only creates a duplicate.
-          HOUR=$(TZ=Asia/Kolkata date +%-H)
-          if [ "${{ github.event_name }}" = "schedule" ] && { [ "$HOUR" -lt 7 ] || [ "$HOUR" -ge 13 ]; }; then
-            echo "Pre-market trigger arrived at ${HOUR}h IST — too late/early, not dispatching generate-brief"
-            exit 0
-          fi
-          curl -s -X POST \
-            -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
-            -H "Accept: application/vnd.github.v3+json" \
-            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/generate-brief.yml/dispatches" \
-            -d '{"ref":"main"}'
-          echo "Generate Brief triggered"
-
       # ── Every run (pre-market + hourly): rescue Intelligence Engine ─────────
       # Skips the dispatch when the engine started a run within the last 75 min.
       # Any failure to read the last run's time falls through to dispatching.
