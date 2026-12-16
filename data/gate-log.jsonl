@@ -791,3 +791,4 @@
 {"type":"generation_call","call":"consistency_check","promptVersion":null,"model":"claude-haiku-4-5-20251001","inputTokens":750,"outputTokens":133,"latencyMs":2010,"payloadHash":"7829a93d6d2e1594","calledAt":"2026-12-16T04:01:45.234Z"}
 {"type":"generation_call","call":"arc_detection","promptVersion":null,"model":"claude-haiku-4-5-20251001","inputTokens":849,"outputTokens":205,"latencyMs":2601,"payloadHash":"3b6657a3a8cead76","calledAt":"2026-12-16T04:01:48.419Z"}
 {"type":"gate_run","edition":168,"briefPath":"content/briefs/edition-168.mdx","clean":false,"issueCount":5,"blockerCount":0,"warningCount":5,"hasInternalError":false,"durationMs":7130,"checkedAt":"2026-12-16T04:01:58.206Z"}
+{"type":"gate_run","edition":null,"briefPath":"content/articles/2026-12-16-mcx-close-16dec2026-crude-leads-metals-fade.mdx","clean":false,"issueCount":2,"blockerCount":0,"warningCount":2,"hasInternalError":false,"durationMs":3892,"checkedAt":"2026-12-16T22:43:50.462Z"}
