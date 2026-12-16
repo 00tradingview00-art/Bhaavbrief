@@ -3,6 +3,7 @@ import path from 'node:path'
 import Link from 'next/link'
 import { safeJsonLd } from '@/lib/seo'
 import { ogImageUrl } from '@/lib/ogUrl'
+import { loadDutyFactors } from '@/lib/importDuty'
 
 interface Prices { gold: number; usdinr: number; comexGold: number }
 
@@ -74,7 +75,7 @@ const FAQ_SCHEMA = {
     {
       '@type': 'Question',
       name: 'What is the MCX gold import parity formula?',
-      acceptedAnswer: { '@type': 'Answer', text: 'MCX gold theoretical price = (COMEX gold price in $/oz ÷ 31.1035 troy oz per kg) × 10 × USD/INR rate × import duty factor. Post-July 2024 budget duty factor is 1.12 (6% BCD + 3% AIDC + 3% GST). At reference levels of $3,200/oz COMEX and ₹85/USD: ($3,200 ÷ 31.1035) × 10 × ₹85 × 1.12 ≈ ₹98,000/10g as import parity. If MCX is trading above this level, it indicates domestic demand premium. Below this level indicates arbitrage opportunity or rupee is strengthening faster than international prices.' },
+      acceptedAnswer: { '@type': 'Answer', text: 'MCX gold theoretical price = (COMEX gold price in $/oz ÷ 31.1035 troy oz per kg) × 10 × USD/INR rate × import duty factor. Since 13 May 2026 the duty factor is about 1.1435 (10% basic customs duty + 4.35% AIDC; MCX quotes exclude GST). At reference levels of $3,200/oz COMEX and ₹85/USD: ($3,200 ÷ 31.1035) × 10 × ₹85 × 1.1435 ≈ ₹100,000/10g as import parity. If MCX is trading above this level, it indicates domestic demand premium. Below this level indicates arbitrage opportunity or rupee is strengthening faster than international prices.' },
     },
     {
       '@type': 'Question',
@@ -96,13 +97,14 @@ const FAQ_SCHEMA = {
 
 export default function Page() {
   const p = loadPrices()
+  const DUTY_FACTOR = loadDutyFactors().gold ?? 1.1435
 
   // Live worked example
-  const basePrice = Math.round((p.comexGold / 31.1035) * 10 * p.usdinr * 1.12)
-  const rupeeDown1 = Math.round((p.comexGold / 31.1035) * 10 * (p.usdinr * 1.01) * 1.12)
-  const rupeeUp1   = Math.round((p.comexGold / 31.1035) * 10 * (p.usdinr * 0.99) * 1.12)
-  const comexUp1   = Math.round(((p.comexGold * 1.01) / 31.1035) * 10 * p.usdinr * 1.12)
-  const bothDown   = Math.round(((p.comexGold * 0.99) / 31.1035) * 10 * (p.usdinr * 1.01) * 1.12)
+  const basePrice = Math.round((p.comexGold / 31.1035) * 10 * p.usdinr * DUTY_FACTOR)
+  const rupeeDown1 = Math.round((p.comexGold / 31.1035) * 10 * (p.usdinr * 1.01) * DUTY_FACTOR)
+  const rupeeUp1   = Math.round((p.comexGold / 31.1035) * 10 * (p.usdinr * 0.99) * DUTY_FACTOR)
+  const comexUp1   = Math.round(((p.comexGold * 1.01) / 31.1035) * 10 * p.usdinr * DUTY_FACTOR)
+  const bothDown   = Math.round(((p.comexGold * 0.99) / 31.1035) * 10 * (p.usdinr * 1.01) * DUTY_FACTOR)
 
   const h2: React.CSSProperties = { fontFamily: 'var(--font-serif)', fontSize: 22, fontWeight: 500, color: '#18180F', marginBottom: 12, marginTop: 40 }
   const h3: React.CSSProperties = { fontFamily: 'var(--font-serif)', fontSize: 17, fontWeight: 500, color: '#18180F', marginBottom: 8, marginTop: 24 }
@@ -147,13 +149,13 @@ export default function Page() {
         <ol style={{ fontSize: 15, color: '#48483A', lineHeight: 2, paddingLeft: 24, marginBottom: 20 }}>
           <li><strong>COMEX gold price</strong> (international benchmark, in $/troy ounce)</li>
           <li><strong>USD/INR exchange rate</strong> (how many rupees per dollar)</li>
-          <li><strong>Indian import duty + GST</strong> (currently 6% BCD + 3% AIDC + 3% GST, effective ~12%, post-July 2024 budget)</li>
+          <li><strong>Indian import duty + GST</strong> (since 13 May 2026: 10% basic customs duty + 4.35% AIDC, about 14.35%; GST is charged on top at sale and is not in MCX quotes)</li>
         </ol>
         <div style={{ background: '#18180F', color: '#F0EFE6', padding: '20px 24px', borderRadius: 6, marginBottom: 24, fontFamily: 'var(--font-sans)', fontSize: 14, lineHeight: 2 }}>
           <div style={{ color: '#C8720A', fontWeight: 700, marginBottom: 8, fontSize: 12, letterSpacing: 1 }}>FORMULA</div>
           <div>MCX Gold (₹/10g) =</div>
           <div style={{ marginLeft: 24 }}>(COMEX $/oz ÷ 31.1035) × 10 × USD/INR × (1 + duty factor)</div>
-          <div style={{ marginTop: 12, color: '#8A8A7A', fontSize: 13 }}>Where: 31.1035 = troy ounces per kg | duty factor ≈ 1.12 (6% BCD + 3% AIDC + 3% GST, post-July 2024 budget)</div>
+          <div style={{ marginTop: 12, color: '#8A8A7A', fontSize: 13 }}>Where: 31.1035 = troy ounces per kg | duty factor ≈ 1.1435 (10% BCD + 4.35% AIDC, since 13 May 2026)</div>
         </div>
 
         <h2 style={h2}>Live Example (Today&apos;s Prices)</h2>
