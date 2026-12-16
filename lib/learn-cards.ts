@@ -123,7 +123,7 @@ export const LEARN_CARDS: Record<string, CardDef> = {
     rows: [
       ['USD/INR rate',  'All metals',   'Rupee ↓2% → MCX gold ↑₹2,200/10g even if COMEX flat'],
       ['COMEX/NYMEX',  'All',           'MCX tracks global benchmarks — gap closes within minutes'],
-      ['Import duty',  'Gold/Silver',   '2% duty cut ≈ ₹2,000/10g fall in MCX gold — govt lever'],
+      ['Import duty',  'Gold/Silver',   '2-point duty cut ≈ ₹2,200/10g fall in MCX gold at recent prices — govt lever'],
       ['Geopolitics',  'Crude/Gold',    'Iran/OPEC news moves MCX crude within minutes of headline'],
       ['China PMI',    'Copper/Zinc',   'PMI >50 = metals rally. PMI <50 = sell. Data monthly.'],
     ],

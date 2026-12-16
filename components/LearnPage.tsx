@@ -219,12 +219,12 @@ function buildArticles(specs: ContractSpecs | null): Article[] {
           ]}
         />
         <InfoBox title="Understanding the MCX–COMEX basis">
-          MCX gold is not simply COMEX gold converted to rupees. The Indian price includes import duty, GST, and a local supply/demand premium. The theoretical MCX fair value is:
+          MCX gold is not simply COMEX gold converted to rupees. The Indian price includes import duty and a local supply/demand premium (GST is charged at sale and is not in MCX quotes). The theoretical MCX fair value is:
           <br /><br />
-          <strong>MCX Gold (₹/10g) = (COMEX $/oz ÷ 31.1035) × 10 × USD/INR × (1 + duty + GST)</strong>
+          <strong>MCX Gold (₹/10g) = (COMEX $/oz ÷ 31.1035) × 10 × USD/INR × (1 + duty)</strong>
           <br /><br />
-          Example: COMEX at $3,000/oz, USD/INR at ₹85, effective duty + GST ≈ 15%:<br />
-          = ($3,000 ÷ 31.1035) × 10 × 85 × 1.15 = $964.5 × 85 × 1.15 = <strong>₹94,095/10g</strong>
+          Example: COMEX at $3,000/oz, USD/INR at ₹85, effective import duty ≈ 14.35% (10% BCD + 4.35% AIDC, since 13 May 2026):<br />
+          = ($3,000 ÷ 31.1035) × 10 × 85 × 1.1435 = $964.5 × 85 × 1.1435 ≈ <strong>₹93,750/10g</strong>
           <br /><br />
           When actual MCX price is significantly <em>above</em> this theoretical level, it signals strong local demand or import tightness. When below, it signals weak local demand or excess supply.
         </InfoBox>
@@ -406,7 +406,7 @@ function buildArticles(specs: ContractSpecs | null): Article[] {
           rows={[
             ['USD/INR exchange rate',  'Gold, Silver, Crude, Copper', 'MCX prices are INR-denominated. Rupee weakens → MCX price rises even if global price is flat. Rupee strengthens → MCX falls.'],
             ['Global benchmark price', 'All commodities',            'MCX gold tracks COMEX gold (NY). MCX crude tracks WTI/Brent. A $10/bbl rise in WTI adds ~₹830 to MCX Crude (at USD/INR 83).'],
-            ['Import duty & GST',      'Gold, Silver',               'Government changes to import duty directly set the floor for MCX gold pricing. A 2% duty cut = ~₹2,000/10g fall in MCX gold.'],
+            ['Import duty & GST',      'Gold, Silver',               'Government changes to import duty directly set the floor for MCX gold pricing. A 2-percentage-point duty cut is roughly a ₹2,200/10g fall in MCX gold at recent prices.'],
             ['Geopolitical events',    'Crude, Gold',                'Wars, sanctions, and supply disruptions hit crude first, then gold (safe-haven demand). Iran-related events move MCX crude within minutes.'],
             ['Domestic demand/supply', 'Silver, Copper',             'Festival season, industrial activity, and monsoon affect local demand. Silver surges before Diwali and during solar panel procurement cycles.'],
           ]}
