@@ -15,6 +15,12 @@ permissions:
 
 jobs:
   generate:
+    # Emergency stop for everything that publishes content. `gh variable set
+    # PUBLISH_ENABLED --body false` skips this job (shown as skipped, not failed,
+    # so nothing alerts); delete the variable or set it to true to resume. An unset
+    # variable means ON, so a missing variable can never stop publishing.
+    # See docs/runbooks/incident-runbooks.md, R-06.
+    if: vars.PUBLISH_ENABLED != 'false'
     runs-on: ubuntu-latest
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"

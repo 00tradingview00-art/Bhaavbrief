@@ -124,6 +124,35 @@ instrument (>20% of strikes).
 
 ---
 
+## R-06 — Emergency stop: pause all publishing
+
+Use when published content is wrong or a pipeline is misbehaving and you want it to stop
+publishing *now*, before you have diagnosed it.
+
+```
+gh variable set PUBLISH_ENABLED --body false     # pause
+gh variable delete PUBLISH_ENABLED               # resume (unset means ON)
+```
+
+- It is a job-level check (`if: vars.PUBLISH_ENABLED != 'false'`) in four workflows:
+  `generate-brief.yml` (morning brief), `evening-close-brief.yml` (close brief),
+  `intelligence-engine.yml` and `keyword-article.yml`. While it is `false` their runs show as
+  **skipped**, not failed, so nothing alerts and nothing is committed.
+- Only the exact value `false` pauses. Unset, empty or `true` all mean ON, so a deleted or
+  mistyped variable cannot stop publishing by accident.
+- It does not stop the Vercel triggers, so `/api/cron/brief-check` will still email "no morning
+  brief by 10:00 AM: started a recovery run" each trading day while paused. That is expected;
+  the dispatched run is skipped.
+- It does not stop the separate workflows (`post-instagram.yml`, `send-newsletter.yml`, the
+  reel and carousel workflows) or anything already committed. The Instagram and newsletter
+  steps *inside* the brief workflow are skipped with it. Content already on `main` is
+  unaffected: to take a published brief down, fix it per R-05.
+- The watchdog and the synthetic monitor still check for a missing brief or a stale engine, so
+  expect their alerts while paused.
+- A manual `gh workflow run` while paused is also skipped. Resume first.
+
+---
+
 ## If a check should have caught this and didn't
 
 That's the priority fix, ahead of the immediate incident — file it as its own follow-up with a
