@@ -1,5 +1,23 @@
 [
   {
+    "type": "article",
+    "slug": "2026-12-16-mcx-crude-surges-2-23-energy-complex-rallies-on-supply-tight",
+    "href": "/articles/2026-12-16-mcx-crude-surges-2-23-energy-complex-rallies-on-supply-tight",
+    "title": "MCX Crude Surges 2.23% — Energy Complex Rallies on Supply Tightness",
+    "description": "MCX Crude hits ₹7207/bbl (+2.23%), natural gas +3.4%. Energy complex strength signals refinery demand or seasonal tightness into year-end.",
+    "excerpt": "WHAT HAPPENED MCX Crude surged ₹7207/bbl (+2.23%) in the evening session, mirroring NYMEX WTI's +2.94% move to $77.97/bbl. The simultaneous strength in Natural Gas (+3.40% to ₹364.80/mmBtu) while prec",
+    "date": "2026-12-16T20:06:00.000Z",
+    "edition": "flash",
+    "tags": [
+      "MCX Crude"
+    ],
+    "commodity": "MCX Crude",
+    "commodities": [
+      "MCX Crude"
+    ],
+    "priceAtPublish": 7207
+  },
+  {
     "type": "brief",
     "slug": "edition-168",
     "href": "/briefs/edition-168",
