@@ -19,10 +19,10 @@
       "hook": "MCX gold isn't priced by India at all — it's COMEX New York's dollar price run through a currency and duty formula.",
       "facts": [
         "MCX gold price = (COMEX $/oz ÷ 31.1035 × 10 × USD/INR) plus import duties plus a market premium",
-        "Import duties add roughly 12–13%: 6% Basic Customs Duty + 3% AIDC + 3% GST",
+        "Import duty adds about 14.35% since 13 May 2026: 10% Basic Customs Duty + 4.35% AIDC (GST is extra and not in MCX quotes)",
         "A domestic physical market premium of ₹200–600 per 10g is added on top of import parity",
         "Every ₹1 move in USD/INR shifts MCX gold by roughly ₹1,000–1,300 per 10 grams",
-        "India's July 2024 Budget cut gold BCD from 15% to 6%, and MCX gold fell ₹5,000–6,000/10g on that single day"
+        "India's July 2024 Budget cut total gold import duty from 15% to 6%, and MCX gold fell by several thousand rupees per 10g on that single day"
       ],
       "url": "https://bhaavbrief.in/learn/comex-vs-mcx-gold",
       "livePriceInstrument": null

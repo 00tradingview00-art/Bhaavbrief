@@ -164,7 +164,7 @@
       "keywords": ["import duty", "customs duty", "gold duty", "silver duty", "copper duty", "basic customs"],
       "primary_commodities": ["gold", "silver", "copper"],
       "mechanism": {
-        "gold": "India's basic customs duty on gold is currently 15% (6% basic + 5% AIDC + 4% IGST approximate). Each 1% BCD change = ~₹1,500–1,800/10g change in domestic MCX price relative to international parity. Duty cuts immediately reduce MCX gold vs COMEX spread.",
+        "gold": "India's customs duty on gold since 13 May 2026 is 10% basic + 4.35% AIDC (about 14.35%, GST extra and not in MCX quotes). Each 1 percentage point of duty is about ₹1,100/10g at recent prices relative to international parity. Duty cuts immediately reduce MCX gold vs COMEX spread.",
         "silver": "Similar duty structure. 1% duty change = ~₹2,000–2,500/kg impact on MCX silver.",
         "copper": "Lower duty for raw copper ore vs refined copper — changes affect domestic pricing of Hindalco's secondary copper."
       },
@@ -174,7 +174,7 @@
         "recycling": "Domestic gold recycling volumes rise when imports become expensive (high duty); fall when imports are cheap.",
         "importers": "MMTC, STC, authorised bank importers — duty changes affect their import economics directly."
       },
-      "historical_moves": "Jul 2024 BCD cut from 15% to 6%: MCX gold fell ₹4,000–5,000/10g same day (largest single-day drop in years). Jul 2022 BCD hike from 10.75% to 15%: MCX gold rose ₹1,500/10g above international parity.",
+      "historical_moves": "Jul 2024 total duty cut from 15% to 6%: MCX gold fell by several thousand rupees per 10g the same day (largest single-day drop in years). Jul 2022 BCD hike from 10.75% to 15%: MCX gold rose ₹1,500/10g above international parity.",
       "reversal_trigger": "Duty cuts are typically permanent until next budget. Hikes may be partially reversed if CAD widens."
     },
 
