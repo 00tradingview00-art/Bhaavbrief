@@ -17,6 +17,12 @@
  *          schema/plausible-range contract (scripts/lib/snapshotSchema.mjs)
  *          — the bad payload is saved to data/quarantine/ and the last good
  *          snapshot is left untouched.
+ * Exit 3 = Kite refused the access token (HTTP 403) in the window where that
+ *          is normal (after the token expires at ~03:30-04:40 IST, before the
+ *          owner's morning login; or on a non-trading day) and that is the
+ *          only reason the stale limit tripped. Still a stop — nothing stale
+ *          is published — but not a fault: workflows must not send a
+ *          "pipeline failed" alert for it. See scripts/lib/kiteSession.mjs.
  *
  * Stale handling (rule 3 of the spec):
  *   - If a live fetch fails, carry forward the last good value and mark stale:true.
@@ -39,9 +45,10 @@ import { resolveUsdinr } from './lib/resolveUsdinr.mjs'
 import { validateSnapshot } from './lib/snapshotSchema.mjs'
 import { appendDailySnapshot } from './lib/historicalStore.mjs'
 import { redisSetJSON } from './lib/redisClient.js'
-import { todayIST } from './lib/holidays.js'
+import { todayIST, isTradingHoliday } from './lib/holidays.js'
 import { tradingSessionDate } from './lib/mcxSession.js'
 import { getExpiredCoreInstruments } from './lib/instrumentExpiryCheck.mjs'
+import { decideStaleOutcome, isKiteAuthStatus } from './lib/kiteSession.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.join(__dirname, '..')
@@ -79,6 +86,11 @@ function loadJSON(file) {
   catch { return null }
 }
 
+// Set when either Kite quote call answers 401/403 (expired or invalid access
+// token), so the end of the run can tell "Kite session expired" from "a data
+// source is down" when the stale limit trips.
+let kiteAuthRejected = false
+
 // ── Kite live MCX quotes ──────────────────────────────────────────────────────
 
 async function fetchKiteMCX() {
@@ -102,7 +114,7 @@ async function fetchKiteMCX() {
       },
       signal: AbortSignal.timeout(8000),
     })
-    if (!res.ok) { console.warn(`  Kite ${res.status}`); return null }
+    if (!res.ok) { if (isKiteAuthStatus(res.status)) kiteAuthRejected = true; console.warn(`  Kite ${res.status}`); return null }
     const { data } = await res.json()
     const result = {}
     for (const key of keys) {
@@ -146,7 +158,7 @@ async function fetchKiteCurrencies() {
       headers: { 'X-Kite-Version': '3', Authorization: `token ${apiKey}:${accessToken}` },
       signal: AbortSignal.timeout(8000),
     })
-    if (!res.ok) { console.warn(`  Kite CDS ${res.status}`); return null }
+    if (!res.ok) { if (isKiteAuthStatus(res.status)) kiteAuthRejected = true; console.warn(`  Kite CDS ${res.status}`); return null }
     const { data } = await res.json()
     const result = {}
     for (const key of pairs) {
@@ -304,10 +316,11 @@ async function main() {
   console.log(`  USDINR source: ${kiteCDS?.usdinr?.price > 0 ? 'kite' : yahooMap.USDINR ? 'yahoo' : (typeof frankfurterUSDINR === 'number' ? 'frankfurter' : 'none')}`)
 
   let staleCount = 0
+  const staleKeys = []  // which instruments, so a Kite-only outage can be told apart from a Yahoo one
 
   function buildInstrument(key, data, unit) {
     if (data && data.price > 0) {
-      if (data.stale) staleCount++
+      if (data.stale) { staleCount++; staleKeys.push(key) }
       return {
         price:     roundTo(data.price, 2),
         prevClose: roundTo(data.prevClose, 2),
@@ -321,11 +334,13 @@ async function main() {
     if (prev && prev.price > 0) {
       console.warn(`  ${key}: stale — carrying last good value (${existing.generatedAtIST ?? existing.generatedAt})`)
       staleCount++
+      staleKeys.push(key)
       return { ...prev, unit, stale: true }
     }
     // No data at all
     console.warn(`  ${key}: no data, no fallback — writing zero`)
     staleCount += 2
+    staleKeys.push(key)
     return { price: 0, prevClose: 0, changePct: 0, unit, stale: true }
   }
 
@@ -516,9 +531,17 @@ async function main() {
     for (const w of warnings) console.warn(`    - [${w.type}] ${w.detail}`)
   }
 
-  if (staleCount > 3) {
-    console.error(`\nFATAL: ${staleCount} instruments stale — blocking pipeline. Check Yahoo Finance / Kite connectivity.`)
-    process.exit(1)
+  const outcome = decideStaleOutcome({
+    staleCount, staleKeys, kiteAuthRejected, now: new Date(),
+    isTradingDay: d => !isTradingHoliday(d),
+  })
+  if (outcome.exitCode === 3) {
+    console.error(`\nKITE_SESSION_EXPIRED: ${outcome.message}`)
+    process.exit(3)
+  }
+  if (outcome.exitCode !== 0) {
+    console.error(`\nFATAL: ${outcome.message}`)
+    process.exit(outcome.exitCode)
   }
 
   console.log('\nSnapshot OK.\n')

@@ -60,13 +60,26 @@ jobs:
       # generated and gated against hours-old prices (29 Sep: blocked as
       # STALE, 196 min). Failing here reaches the alert step below instead.
       - name: Fetch market snapshot
+        id: snapshot
         if: steps.window.outputs.ok == 'true'
         env:
           KITE_API_KEY:             ${{ secrets.KITE_API_KEY }}
           KITE_ACCESS_TOKEN:        ${{ secrets.KITE_ACCESS_TOKEN }}
           UPSTASH_REDIS_REST_URL:   ${{ secrets.UPSTASH_REDIS_REST_URL }}
           UPSTASH_REDIS_REST_TOKEN: ${{ secrets.UPSTASH_REDIS_REST_TOKEN }}
-        run: node scripts/fetch-snapshot.mjs
+        run: |
+          # Exit 3 = Kite session expired in the window where that is normal
+          # (see fetch-snapshot.mjs): still stops the run, but is not a fault and
+          # must not email "pipeline failed". Any other non-zero keeps alerting.
+          set +e
+          node scripts/fetch-snapshot.mjs
+          CODE=$?
+          set -e
+          echo "exit_code=$CODE" >> "$GITHUB_OUTPUT"
+          if [ "$CODE" -eq 3 ]; then
+            echo "::notice::Kite session expired - expected before the morning login. Nothing published, no alert."
+          fi
+          exit $CODE
 
       - name: Generate Evening Close Brief
         id: generate
@@ -155,8 +168,10 @@ jobs:
       - name: Alert on failure
         # Alert on infrastructure failures, or a gate-internal failure (validate
         # exit code 2) — not when validate exited 1 (a legitimate content
-        # rejection). See validate-brief.mjs's exit-code contract.
-        if: failure() && steps.validate.outputs.exit_code != '1'
+        # rejection), nor when the snapshot step exited 3 (Kite session expired
+        # before the morning login — expected, not a fault). See
+        # validate-brief.mjs's exit-code contract.
+        if: failure() && steps.validate.outputs.exit_code != '1' && steps.snapshot.outputs.exit_code != '3'
         run: |
           curl -s -X POST https://api.brevo.com/v3/smtp/email \
             -H "api-key: ${{ secrets.BREVO_API_KEY }}" \

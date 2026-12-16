@@ -61,13 +61,30 @@ jobs:
       # trying to tune cron timing against an unreliable scheduler, retry
       # once here by rolling instruments ourselves on a failure.
       - name: Fetch market snapshot
+        id: snapshot
         env:
           KITE_API_KEY:             ${{ secrets.KITE_API_KEY }}
           KITE_ACCESS_TOKEN:        ${{ secrets.KITE_ACCESS_TOKEN }}
           UPSTASH_REDIS_REST_URL:   ${{ secrets.UPSTASH_REDIS_REST_URL }}
           UPSTASH_REDIS_REST_TOKEN: ${{ secrets.UPSTASH_REDIS_REST_TOKEN }}
         run: |
-          if ! node scripts/fetch-snapshot.mjs; then
+          # Exit-code contract (see fetch-snapshot.mjs): 3 = Kite refused the
+          # access token in the window where that is normal (after it expires
+          # overnight, before the morning login). The run still stops — no stale
+          # prices are published — but rolling instrument tokens cannot fix an
+          # expired login, and "Alert on failure" must stay quiet for it. Any
+          # other non-zero (a data outage, an expired contract, or a 403 when
+          # the login is overdue) keeps the retry and the alert.
+          set +e
+          node scripts/fetch-snapshot.mjs
+          CODE=$?
+          set -e
+          if [ "$CODE" -eq 3 ]; then
+            echo "exit_code=3" >> "$GITHUB_OUTPUT"
+            echo "::notice::Kite session expired - expected before the morning login. Nothing published, no alert."
+            exit 3
+          fi
+          if [ "$CODE" -ne 0 ]; then
             echo "Snapshot fetch failed — rolling instrument tokens and retrying once..."
             node scripts/discover-instruments.mjs
             node scripts/fetch-contract-specs.js
@@ -78,7 +95,12 @@ jobs:
               git commit -m "chore: update MCX instrument tokens and contract specs $(date +'%d %b %Y')"
               git push origin main
             fi
+            set +e
             node scripts/fetch-snapshot.mjs
+            CODE=$?
+            set -e
+            echo "exit_code=$CODE" >> "$GITHUB_OUTPUT"
+            exit $CODE
           fi
 
       - name: Generate brief MDX
@@ -344,10 +366,12 @@ jobs:
         # Alert on generation/commit failure, or a gate-internal failure (validate
         # exit code 2 — see validate-brief.mjs's exit-code contract). Stay silent
         # only when validate exited 1 (a legitimate content rejection — quality
-        # control working as intended) or compliance-lint blocked a bad brief.
+        # control working as intended), compliance-lint blocked a bad brief, or
+        # the snapshot step exited 3 (Kite session expired before the morning
+        # login — expected, the 9:45 AM watchdog owns the real "login missing" alert).
         # steps.validate.outputs.exit_code is empty if the validate step never ran
         # (e.g. an earlier step failed), which correctly falls through to alerting.
-        if: failure() && steps.validate.outputs.exit_code != '1' && steps.compliance.outputs.exit_code != '1'
+        if: failure() && steps.validate.outputs.exit_code != '1' && steps.compliance.outputs.exit_code != '1' && steps.snapshot.outputs.exit_code != '3'
         run: |
           curl -s -X POST https://api.brevo.com/v3/smtp/email \
             -H "api-key: ${{ secrets.BREVO_API_KEY }}" \
