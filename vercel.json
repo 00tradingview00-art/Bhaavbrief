@@ -6,6 +6,10 @@
       "schedule": "0 4 * * 1-5"
     },
     {
+      "path": "/api/cron/brief-check",
+      "schedule": "30 4 * * 1-5"
+    },
+    {
       "path": "/api/cron/iv-snapshot",
       "schedule": "5 19 * * 1-5"
     },

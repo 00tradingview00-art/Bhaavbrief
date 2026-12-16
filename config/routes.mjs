@@ -20,6 +20,7 @@ export const ROUTES = [
   '/api/chart/[commodity]',
   '/api/cron/alerts',
   '/api/cron/brief',
+  '/api/cron/brief-check',
   '/api/cron/event-impact',
   '/api/cron/intelligence',
   '/api/cron/iv-snapshot',
