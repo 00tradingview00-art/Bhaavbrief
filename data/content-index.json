@@ -100,6 +100,28 @@
     "priceAtPublish": 7207
   },
   {
+    "type": "article",
+    "slug": "2026-12-17-mcx-close-17dec2026-copper-gold-rally",
+    "href": "/articles/2026-12-17-mcx-close-17dec2026-copper-gold-rally",
+    "title": "MCX Close 17Dec: Copper +2.22% Leads as Gold Rallies +2.19%",
+    "description": "MCX evening close 17 December 2026: Copper ₹1143.7/kg +2.22%, Gold ₹127126/10g +2.19%. COMEX extends gains overnight. NatGas -0.15% on EIA storage draw.",
+    "excerpt": "Copper dominated MCX today, closing at ₹1143.7/kg (+2.22%), signaling continued China demand optimism or fresh supply disruption concerns. Gold tracked the rally, finishing at ₹127126/10g (+2.19%), bo",
+    "date": "2026-12-16T18:30:00.000Z",
+    "edition": "evening-brief",
+    "tags": [
+      "MCX Close",
+      "Evening Brief",
+      "Copper",
+      "Gold",
+      "Overnight Watch"
+    ],
+    "commodity": "multi",
+    "commodities": [
+      "multi"
+    ],
+    "priceAtPublish": 0
+  },
+  {
     "type": "brief",
     "slug": "edition-168",
     "href": "/briefs/edition-168",
