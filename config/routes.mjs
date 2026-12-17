@@ -21,6 +21,7 @@ export const ROUTES = [
   '/api/cron/alerts',
   '/api/cron/brief',
   '/api/cron/brief-check',
+  '/api/cron/close',
   '/api/cron/event-impact',
   '/api/cron/intelligence',
   '/api/cron/iv-snapshot',
