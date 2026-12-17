@@ -1,5 +1,26 @@
 [
   {
+    "type": "hawk-scan",
+    "slug": "2026-12-17-mcx-nat-gas-plunges-6-74-on-massive-eia-storage-draw-signal",
+    "href": "/articles/2026-12-17-mcx-nat-gas-plunges-6-74-on-massive-eia-storage-draw-signal",
+    "title": "MCX Nat Gas plunges 6.74% on massive EIA storage draw signal",
+    "description": "MCX Nat Gas ₹336/mmBtu, -6.74% PLUNGING. EIA storage draw 549 Bcf (significant) vs Henry Hub -7.08% session.",
+    "excerpt": "TRIGGER MCX Natural Gas has collapsed 6.74% to ₹336.10/mmBtu as NYMEX Henry Hub sank 7.08% to $3.62/mmBtu — overshadowing a bullish EIA storage draw of 549 Bcf (>80 Bcf threshold met). PRICE ₹336.10 ·",
+    "date": "2026-12-17T16:46:35.564Z",
+    "edition": "hawk-scan",
+    "tags": [
+      "MCX Nat Gas",
+      "MCX Crude",
+      "EIA Storage",
+      "Henry Hub"
+    ],
+    "commodity": "MCX Nat Gas",
+    "commodities": [
+      "MCX Nat Gas"
+    ],
+    "priceAtPublish": 336
+  },
+  {
     "type": "article",
     "slug": "2026-12-17-mcx-silver-surges-2-55-on-dollar-weakness-industrial-rally",
     "href": "/articles/2026-12-17-mcx-silver-surges-2-55-on-dollar-weakness-industrial-rally",
