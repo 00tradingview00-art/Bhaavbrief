@@ -260,6 +260,9 @@ jobs:
           fi
           echo "Waiting 4 minutes for Vercel to deploy..."
           sleep 240
+          # Tell IndexNow only now: the brief passed the gate, is committed and is
+          # live. Never fails this step (the script always exits 0).
+          node scripts/ping-indexnow-brief.mjs "$BRIEF_PATH"
           node scripts/send-newsletter.js
 
       - name: Post to Instagram
