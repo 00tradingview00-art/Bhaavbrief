@@ -17,7 +17,7 @@ import { fileURLToPath } from 'url'
 import Anthropic from '@anthropic-ai/sdk'
 import { fetchKiteHistorical, computeTechnicalLevels } from './lib/technicals.js'
 import { tradingSessionDate } from './lib/mcxSession.js'
-import { closeBriefSlug, sessionDisplayDate, sessionAnchorISO, isInEveningWindow } from './lib/closeBriefDates.mjs'
+import { closeBriefSlug, sessionDisplayDate, sessionAnchorISO, isInEveningWindow, isCloseBriefFile } from './lib/closeBriefDates.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.join(__dirname, '..')
@@ -376,7 +376,7 @@ async function main() {
   // Prevent double-publish: check state AND file existence
   const state = loadState()
   const existingFile = fs.existsSync(ARTICLES_DIR)
-    ? fs.readdirSync(ARTICLES_DIR).find(f => f.startsWith(today) && f.includes('close'))
+    ? fs.readdirSync(ARTICLES_DIR).find(f => isCloseBriefFile(f, today))
     : null
   if (existingFile || state.lastEveningDate === today) {
     if (!existingFile && state.lastEveningDate === today) {

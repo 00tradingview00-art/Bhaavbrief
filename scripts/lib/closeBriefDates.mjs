@@ -28,6 +28,17 @@ export function closeBriefSlug(rawSlug, session) {
   return `${session}-${fixed}`.toLowerCase().replace(/[^a-z0-9-]/g, '-').replace(/-+/g, '-').slice(0, 80)
 }
 
+/**
+ * Whether a file name in content/articles counts as the close brief already
+ * published for `session` (generator's "already published" check, and the
+ * dry run's reset of the same check). Deliberately the same loose rule the
+ * generator always used: the session-date prefix and the word "close". That
+ * would also match a flash article whose slug says "close"; none does today.
+ */
+export function isCloseBriefFile(file, session) {
+  return file.startsWith(session) && file.includes('close')
+}
+
 /** Human date for the prompt, e.g. "Tuesday, 29 September 2026". */
 export function sessionDisplayDate(session) {
   return new Date(`${session}T12:00:00+05:30`).toLocaleDateString('en-IN', {
