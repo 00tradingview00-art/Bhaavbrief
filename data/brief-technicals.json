@@ -1,45 +1,45 @@
 {
   "MCX_GOLD": {
-    "dayHigh": 144343,
-    "dayLow": 143321,
-    "dayOpen": 143867
+    "dayHigh": 127164,
+    "dayLow": 125629,
+    "dayOpen": 126358,
+    "weekHigh": 128500,
+    "weekLow": 124277,
+    "monthHigh": 131420,
+    "monthLow": 120074,
+    "sma20": 127233,
+    "support1": 126050,
+    "support2": 125717,
+    "resistance1": 127164,
+    "resistance2": 127339
   },
   "MCX_SILVER": {
-    "dayHigh": 196550,
-    "dayLow": 194000,
-    "dayOpen": 196010
+    "dayHigh": 153650,
+    "dayLow": 150400,
+    "dayOpen": 151419
   },
   "MCX_CRUDE": {
-    "dayHigh": 9873,
-    "dayLow": 9617,
-    "dayOpen": 9634,
-    "weekHigh": 9873,
-    "weekLow": 9307,
-    "monthHigh": 9873,
-    "monthLow": 8341,
-    "sma20": 9201,
-    "support1": 9617,
-    "support2": 9562,
-    "resistance1": 9796,
-    "resistance2": 9827
+    "dayHigh": 7570,
+    "dayLow": 7280,
+    "dayOpen": 7280
   },
   "MCX_COPPER": {
-    "dayHigh": 1401.6,
-    "dayLow": 1395.5,
-    "dayOpen": 1396.15
+    "dayHigh": 1147.9,
+    "dayLow": 1133.55,
+    "dayOpen": 1136,
+    "weekHigh": 1158,
+    "weekLow": 1112,
+    "monthHigh": 1197,
+    "monthLow": 1107,
+    "sma20": 1154,
+    "support1": 1137,
+    "support2": 1134,
+    "resistance1": 1147,
+    "resistance2": 1148
   },
   "MCX_NATGAS": {
-    "dayHigh": 296.2,
-    "dayLow": 291.1,
-    "dayOpen": 292.7,
-    "weekHigh": 308,
-    "weekLow": 284,
-    "monthHigh": 349,
-    "monthLow": 284,
-    "sma20": 321,
-    "support1": 291,
-    "support2": 290,
-    "resistance1": 293,
-    "resistance2": 294
+    "dayHigh": 367.9,
+    "dayLow": 332.1,
+    "dayOpen": 367.7
   }
 }
