@@ -1,0 +1,140 @@
+name: Close brief dry run (publishes nothing)
+
+# Phase 3 of the pipeline consolidation: run the UNCHANGED evening close
+# generator and the UNCHANGED publish gate on time (21:05 IST, started by the
+# Vercel cron /api/cron/close) and report what would have happened, without
+# publishing. Phase 4 decides from these reports whether the close goes live
+# on that on-time trigger.
+#
+# Why this can not publish or change anything live:
+#   - `contents: read` and `persist-credentials: false`: the job physically
+#     can not push, and there is no commit step.
+#   - No Redis, mail or Telegram credentials are passed. fetch-snapshot.mjs
+#     writes `market-snapshot:latest` to Redis when it has them; here it logs a
+#     non-fatal warning and skips the write.
+#   - Everything the generator writes (the draft, the close state file, the
+#     technicals file, the gate log) lands in this runner's workspace and is
+#     discarded with it.
+#   - There is deliberately no failure alert: a shadow job must not raise a
+#     false "pipeline failed" email. Each run's outcome is its job summary.
+#
+# The draft itself is never printed; the summary carries counts, the gate's
+# issue lines and the readability numbers only (scripts/lib/closeDryRun.mjs).
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: close-dryrun
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  dryrun:
+    # Same emergency stop as every publishing workflow: a paused pipeline is
+    # also not billed for dry-run model calls. Unset means ON.
+    if: vars.PUBLISH_ENABLED != 'false'
+    runs-on: ubuntu-latest
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      # The same window and session test the live workflow uses.
+      - name: Check evening window and session
+        id: window
+        run: |
+          echo "started=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+          OK=$(node --input-type=module -e "import { isInEveningWindow } from './scripts/lib/closeBriefDates.mjs'; import { tradingSessionDate } from './scripts/lib/mcxSession.js'; console.log(isInEveningWindow() && !!tradingSessionDate() ? 'true' : 'false')")
+          echo "ok=${OK}" >> "$GITHUB_OUTPUT"
+
+      # Same script as the live close. Exit code recorded, never fatal: the
+      # report says "Kite session expired" or "snapshot failed" instead.
+      - name: Fetch market snapshot
+        id: snapshot
+        if: steps.window.outputs.ok == 'true'
+        env:
+          KITE_API_KEY:      ${{ secrets.KITE_API_KEY }}
+          KITE_ACCESS_TOKEN: ${{ secrets.KITE_ACCESS_TOKEN }}
+        run: |
+          set +e
+          node scripts/fetch-snapshot.mjs
+          CODE=$?
+          set -e
+          echo "exit_code=$CODE" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      # Removes today's already published close and resets the close state IN
+      # THIS WORKSPACE, so the generator drafts its own. Refuses to run outside
+      # an Actions runner marked by CLOSE_DRYRUN_SCRATCH.
+      - name: Prepare scratch workspace
+        id: prepare
+        if: steps.window.outputs.ok == 'true' && steps.snapshot.outputs.exit_code == '0'
+        env:
+          CLOSE_DRYRUN_SCRATCH: "1"
+        run: node scripts/close-dryrun.mjs prepare
+
+      - name: Generate close brief (draft only)
+        id: generate
+        if: steps.prepare.outcome == 'success' && steps.prepare.outputs.session != ''
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          KITE_API_KEY:      ${{ secrets.KITE_API_KEY }}
+          KITE_ACCESS_TOKEN: ${{ secrets.KITE_ACCESS_TOKEN }}
+        run: |
+          set +e
+          OUTPUT=$(node scripts/evening-close-brief.js 2>&1)
+          CODE=$?
+          set -e
+          echo "$OUTPUT"
+          BRIEF_FILE=$(echo "$OUTPUT" | grep '^BRIEF_FILE=' | cut -d= -f2-)
+          echo "brief_file=${BRIEF_FILE}" >> "$GITHUB_OUTPUT"
+          echo "exit_code=$CODE" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      # The unchanged publish gate, close mode. Its exit code is the verdict
+      # (0 pass, 1 content rejection, 2 gate itself broke).
+      - name: Run the publish gate on the draft
+        id: gate
+        if: steps.generate.outputs.brief_file != ''
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BRIEF_FILE:        ${{ steps.generate.outputs.brief_file }}
+        run: |
+          set +e
+          node scripts/validate-brief.mjs data/market-snapshot.json "$BRIEF_FILE" evening-close > "$RUNNER_TEMP/gate.log" 2>&1
+          CODE=$?
+          set -e
+          cat "$RUNNER_TEMP/gate.log"
+          echo "exit_code=$CODE" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Write the run summary
+        if: always()
+        env:
+          SESSION:       ${{ steps.prepare.outputs.session }}
+          STARTED_AT:    ${{ steps.window.outputs.started }}
+          WINDOW_OK:     ${{ steps.window.outputs.ok }}
+          SNAPSHOT_EXIT: ${{ steps.snapshot.outputs.exit_code }}
+          DRAFT:         ${{ steps.generate.outputs.brief_file }}
+          GATE_EXIT:     ${{ steps.gate.outputs.exit_code }}
+          GATE_LOG:      ${{ runner.temp }}/gate.log
+        run: node scripts/close-dryrun.mjs report
