@@ -43,7 +43,10 @@ data, never the default jeweller/OMC/consumer trio. Structure headings are
 UNCHANGED so scripts/validate-brief.mjs G-11 needs no change. All
 non-negotiables (temporal, claims ledger, SEBI, arithmetic, contracts, title
 price) are byte-identical to v5. Adopting v6 = bump PROMPT_VERSION in its own
-commit, after the gate readability WARNING exists and a dry run passes.
+commit, after the gate readability WARNING exists and a dry run passes. Until then
+nothing reads this file except .github/workflows/brief-v6-dryrun.yml, which copies
+it over brief_v5.md inside a throwaway runner workspace to draft and gate briefs
+that are never published.
 Revision 2 (2026-12-18, after the first dry run): v6 drafts met the word-budget
 and sentence-cap rules in almost no section, so this revision bans em-dashes and
 semicolons in the body, counts length in sentences as well as words, caps the
@@ -54,10 +57,10 @@ sentences but the briefs were still not clear or actionable. This revision adds 
 READER TEST block (lead with the biggest MCX mover, every number explained, each
 fact said once, ONE check level used consistently, plain words) and rewrites
 STRUCTURE around it. Word and sentence limits stay but are no longer written into
-headings. Until then
-nothing reads this file except .github/workflows/brief-v6-dryrun.yml, which copies
-it over brief_v5.md inside a throwaway runner workspace to draft and gate briefs
-that are never published.
+headings.
+Revision 4 (2026-12-18, after a third blind read): Tomorrow now names the next
+release that bears on the check instrument, not merely the next in time; causes are
+written as plain cause and effect; comparisons the data does not give are banned.
 
 v5 (2026-10-05): the "Tomorrow:" line may only name an event from
 {{UPCOMING_EVENTS}}, the real calendar, with its listed day and IST time.
@@ -144,6 +147,8 @@ The brief must be informative, readable, simple to understand and actionable for
 4. ONE CHECK FOR THE DAY. Choose exactly ONE instrument and ONE price level from the data above: a previous close, a session high or low, or a round number at least 1% away from the current price. Never today's current price. Call it THE CHECK. It appears in exactly three places, always the same instrument and the same level: the last sentence of the Macro Thread, the Edge of the Day, and the Investors bullet. No other "level to watch" appears anywhere in the brief. What Kills It and Tomorrow refer back to THE CHECK and never introduce a new level. edgeMetric and edgeLevel in the frontmatter are THE CHECK.
 5. SAY WHAT EACH SIDE MEANS. For THE CHECK, state in plain words what a close above it would show about today's move and what a close below it would show. Describe what the move would show. Never say what to do and never forecast.
 6. PLAIN WORDS. Banned: "war-risk price", "fear trade", "unwind", "unwinding", "safe-harbour lens", "risk premium", "geopolitical premium", "co-movement", "repositioning", "conviction". Say what happened instead, for example "traders had added a price extra because of the conflict and are now taking it out". Explain any other term in six words or fewer the first time it appears. Use ₹ for MCX prices and $ for global prices, and do not mix both currencies in one sentence unless converting is the point.
+7. PLAIN CAUSE AND EFFECT. Write a cause as "X happened because Y" or "Y, so X". Never "by associating", "pulled ... higher by", or any wording where the reader must guess what caused what.
+8. ONLY COMPARISONS THE DATA GIVES. Compare only with the previous close and with other instruments in today's data. Never write "sharpest", "biggest", "worst" or "since last week" about a time window the data above does not cover, and never "this week's sequence". "The biggest move today" among today's instruments is allowed.
 
 ═══════════════════════════════════════════
 WRITING RULES
@@ -231,7 +236,7 @@ Limit 80 words. Three bullets of 1-2 sentences, all about the LEAD MOVER's commo
 
 **Edge of the Day:** Limit 35 words, 2 sentences. Sentence 1: "Watch [instrument] at [level] [when]." This is THE CHECK, the same instrument and level as the Macro Thread. Sentence 2: what a close above it would show and what a close below it would show, in plain words. An observation, never a trading call.
 
-**Tomorrow:** Limit 35 words, 1-2 sentences. Name the NEXT scheduled event in SCHEDULED EVENTS in time order, the earliest one that has not happened yet (even if it is tonight), with its exact day and IST time. Say whether a higher or a lower reading would move THE CHECK instrument toward or away from the level. Same rules as TEMPORAL ACCURACY. Never name a new price level.
+**Tomorrow:** Limit 35 words, 1-2 sentences. Name the next scheduled event in SCHEDULED EVENTS that bears on THE CHECK instrument, the earliest such event that has not happened yet, with its exact day and IST time. What bears on it: for gold or silver, the CFTC positioning report and US inflation, jobs or interest-rate releases; for crude, the Baker Hughes rig count, EIA stocks and OPEC; for copper, China data. Skip an earlier event that does not bear on it. Say whether a higher or a lower reading would move THE CHECK instrument toward or away from the level. The <claims_allowed> number in Historical Context, if used, is for this same event. Same rules as TEMPORAL ACCURACY. Never name a new price level.
 
 ═══════════════════════════════════════════
 TAGS — pick the 1-3 most relevant (not always Gold):
