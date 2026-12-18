@@ -1,11 +1,13 @@
 name: Brief prompt dry run (publishes nothing)
 
-# Drafts morning briefs on today's live data with the candidate prompt
-# (prompts/brief_v6.md, not active) and with the live one (brief_v5) as a
-# control, runs every draft through the UNCHANGED publish gate and compliance
-# lint, and reports what the gate said and how the drafts read. The decision to
-# switch PROMPT_VERSION is made from this report plus a person reading the
-# drafts, never from this job.
+# Drafts morning briefs on today's live data with the live prompt
+# (prompts/brief_v6.md, active since 18 Dec 2026) and with the previous one
+# (brief_v5) as a control, runs every draft through the UNCHANGED publish gate
+# and compliance lint, and reports what the gate said and how the drafts read.
+# Use it to check the live prompt still behaves, or to compare a future prompt:
+# the run refuses unless PROMPT_VERSION is 'brief_v6', so a later switch has to
+# update scripts/brief-dryrun.mjs first. A decision to switch PROMPT_VERSION is
+# made from this report plus a person reading the drafts, never from this job.
 #
 # Why this can not publish or change anything live:
 #   - `contents: read` and `persist-credentials: false`: the job physically
@@ -80,7 +82,7 @@ jobs:
           echo "exit_code=$CODE" >> "$GITHUB_OUTPUT"
           exit 0
 
-      # One control draft (brief_v5) and three candidate drafts (brief_v6), each
+      # One control draft (brief_v5) and three live-prompt drafts (brief_v6), each
       # through the publish gate and the compliance lint. Removes today's already
       # published brief from THIS workspace so the generator drafts its own.
       - name: Draft and gate the briefs

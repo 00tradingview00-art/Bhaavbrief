@@ -4,8 +4,8 @@
  * .github/workflows/brief-v6-dryrun.yml, on a throwaway GitHub runner:
  *
  *   node scripts/brief-dryrun.mjs run
- *       Drafts one brief with the live prompt (brief_v5, the control) and three
- *       with the candidate (brief_v6) on today's live data, and runs every draft
+ *       Drafts one brief with the previous prompt (brief_v5, the control) and three
+ *       with the live prompt (brief_v6) on today's live data, and runs every draft
  *       through the UNCHANGED publish gate and compliance lint. Each draft is
  *       kept under .brief-dryrun/drafts/ (the workflow uploads that folder as a
  *       run artifact) and then discarded from the working tree, so every draft
@@ -19,10 +19,12 @@
  *       exits 0: a dry run reports, it never fails a build.
  *
  * How the candidate prompt reaches the generator without a code change:
- * scripts/generate-brief.js loads prompts/<PROMPT_VERSION>.md, and
- * PROMPT_VERSION stays 'brief_v5'. For the v6 drafts this script writes the v6
- * text into prompts/brief_v5.md IN THE RUNNER'S WORKSPACE, and puts v5 back
- * afterwards. The rules live in scripts/lib/briefDryRun.mjs (unit-tested); this
+ * scripts/generate-brief.js loads prompts/<PROMPT_VERSION>.md and PROMPT_VERSION
+ * is 'brief_v6' since 18 Dec 2026. For the control draft this script writes the
+ * v5 text over prompts/brief_v6.md IN THE RUNNER'S WORKSPACE, and puts v6 back
+ * afterwards. If PROMPT_VERSION is anything other than 'brief_v6' the run
+ * refuses (see liveVersionOk), so this can never again compare a prompt with
+ * itself without saying so. The rules live in scripts/lib/briefDryRun.mjs (unit-tested); this
  * file only does the file, process and environment plumbing.
  */
 
@@ -34,13 +36,15 @@ import { fileURLToPath } from 'node:url'
 import { todayIST } from './lib/holidays.js'
 import { assertScratchWorkspace, parseGateIssues } from './lib/closeDryRun.mjs'
 import {
-  BRIEF_SCRATCH_FLAG, V6_BUDGETS, briefMetrics, referenceFromMetrics, draftVerdict, renderSummary,
+  BRIEF_SCRATCH_FLAG, V6_BUDGETS, briefMetrics, referenceFromMetrics, draftVerdict, renderSummary, liveVersionOk,
 } from './lib/briefDryRun.mjs'
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 const BRIEFS_DIR = path.join(ROOT, 'content/briefs')
-const V5_PATH = path.join(ROOT, 'prompts/brief_v5.md')
-const V6_PATH = path.join(ROOT, 'prompts/brief_v6.md')
+const V5_PATH = path.join(ROOT, 'prompts/brief_v5.md')   // the previous prompt, kept unchanged: the control
+const V6_PATH = path.join(ROOT, 'prompts/brief_v6.md')   // the live prompt: the file the generator reads
+const GENERATOR = path.join(ROOT, 'scripts/generate-brief.js')
+const EXPECTED_LIVE_VERSION = 'brief_v6'
 const SCRATCH = path.join(ROOT, '.brief-dryrun')
 const DRAFTS_DIR = path.join(SCRATCH, 'drafts')
 const RESULTS_FILE = path.join(SCRATCH, 'results.json')
@@ -92,6 +96,11 @@ function runDrafts() {
     console.error(`brief-dryrun run refused: ${guard.reason}. Nothing was changed.`)
     process.exit(1)
   }
+  const live = liveVersionOk(read(GENERATOR), EXPECTED_LIVE_VERSION)
+  if (!live.ok) {
+    console.error(`brief-dryrun run refused: ${live.reason}. Nothing was changed.`)
+    process.exit(1)
+  }
   fs.mkdirSync(DRAFTS_DIR, { recursive: true })
 
   const today = todayIST()
@@ -132,7 +141,7 @@ function runDrafts() {
   try {
     for (const spec of PLAN) {
       console.log(`\n=== ${spec.label} (prompt ${spec.prompt}) ===\n`)
-      fs.writeFileSync(V5_PATH, spec.prompt === 'v6' ? v6Text : v5Text)
+      fs.writeFileSync(V6_PATH, spec.prompt === 'v6' ? v6Text : v5Text)
       // FORCE skips the morning-window and already-published guards only; holidays still skip.
       const gen = sh('node', ['scripts/generate-brief.js'], { EDITION: String(edition), FORCE: '1' }, 8)
       const rec = { ...spec, generateExit: gen.status, draftPath: null, gateExit: null, lintExit: null, gateIssues: [], lintIssues: [] }
@@ -162,7 +171,7 @@ function runDrafts() {
     results.fatal = e.message
     console.error(`brief-dryrun stopped early: ${e.message}`)
   } finally {
-    fs.writeFileSync(V5_PATH, v5Text)
+    fs.writeFileSync(V6_PATH, v6Text)
     fs.writeFileSync(RESULTS_FILE, JSON.stringify(results, null, 2))
   }
 }

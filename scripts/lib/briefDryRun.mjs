@@ -308,3 +308,16 @@ export function renderSummary(p) {
   }
   return L.join('\n')
 }
+
+/**
+ * The dry run swaps the control prompt into the file the generator reads, so it is only correct
+ * for one live version. Refuses to run when scripts/generate-brief.js points at another one.
+ */
+export function liveVersionOk(generatorSource, expected) {
+  const m = generatorSource.match(/const PROMPT_VERSION = '([^']+)'/)
+  if (!m) return { ok: false, reason: 'could not read PROMPT_VERSION from scripts/generate-brief.js' }
+  if (m[1] !== expected) {
+    return { ok: false, reason: `PROMPT_VERSION is '${m[1]}', not '${expected}'; update scripts/brief-dryrun.mjs before running a dry run` }
+  }
+  return { ok: true }
+}

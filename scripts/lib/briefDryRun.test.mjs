@@ -1,7 +1,10 @@
 import { describe, it, expect } from 'vitest'
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import {
   narrativeOf, sectionsOf, edgeCheck, briefMetrics, referenceFromMetrics,
-  draftVerdict, headline, renderSummary, V6_BUDGETS, EXPECTED_SECTIONS, BRIEF_SCRATCH_FLAG,
+  draftVerdict, headline, renderSummary, V6_BUDGETS, EXPECTED_SECTIONS, BRIEF_SCRATCH_FLAG, liveVersionOk,
 } from './briefDryRun.mjs'
 
 const SNAPSHOT = { instruments: { WTI: { price: 80 }, COMEX_GOLD: { price: 3700 } } }
@@ -259,5 +262,24 @@ describe('renderSummary', () => {
 describe('scratch flag', () => {
   it('is the variable only the dry-run workflow sets', () => {
     expect(BRIEF_SCRATCH_FLAG).toBe('BRIEF_DRYRUN_SCRATCH')
+  })
+})
+
+describe('liveVersionOk', () => {
+  it('accepts the expected live version', () => {
+    expect(liveVersionOk("const PROMPT_VERSION = 'brief_v6'\n", 'brief_v6')).toEqual({ ok: true })
+  })
+  it('refuses a different live version and names both', () => {
+    const r = liveVersionOk("const PROMPT_VERSION = 'brief_v7'\n", 'brief_v6')
+    expect(r.ok).toBe(false)
+    expect(r.reason).toContain('brief_v7')
+    expect(r.reason).toContain('brief_v6')
+  })
+  it('refuses when the constant cannot be found', () => {
+    expect(liveVersionOk('nothing here', 'brief_v6').ok).toBe(false)
+  })
+  it('matches the real generator today', () => {
+    const src = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'generate-brief.js'), 'utf8')
+    expect(liveVersionOk(src, 'brief_v6')).toEqual({ ok: true })
   })
 })
