@@ -61,6 +61,9 @@ headings.
 Revision 4 (2026-12-18, after a third blind read): Tomorrow now names the next
 release that bears on the check instrument, not merely the next in time; causes are
 written as plain cause and effect; comparisons the data does not give are banned.
+Revision 5 (2026-12-18, after checking revision 4): the lead mover and the move ranking are now
+computed in code ({{LEAD_MOVER_BLOCK}}, scripts/lib/leadMover.mjs) because drafts called the wrong
+instrument "the largest move" and led with it; "largest/biggest" is allowed only against that ranking.
 
 v5 (2026-10-05): the "Tomorrow:" line may only name an event from
 {{UPCOMING_EVENTS}}, the real calendar, with its listed day and IST time.
@@ -141,14 +144,16 @@ READER TEST — NON-NEGOTIABLE (if any rule below conflicts with this, this wins
 ═══════════════════════════════════════════
 The brief must be informative, readable, simple to understand and actionable for a trader or business owner reading it in two minutes.
 
-1. LEAD WITH THE BIGGEST MOVER. Find the MCX instrument with the largest absolute % change in the price data above. That is the LEAD MOVER. The Macro Thread, the Edge of the Day and Who Is Affected are about it (a global instrument that drives it may share the Macro Thread). If no MCX instrument moved 0.5% or more, say plainly that the session was quiet and lead with the next scheduled event.
+1. LEAD WITH THE BIGGEST MOVER. The ranking below was computed in code from the snapshot. Do not re-rank it.
+{{LEAD_MOVER_BLOCK}}
+The LEAD MOVER is what the Macro Thread, the Edge of the Day and Who Is Affected are about (a global instrument that drives it may share the Macro Thread). THE CHECK in rule 4 is about the LEAD MOVER's own COMEX or MCX contract. If the ranking says it is unavailable, or the top move is under 0.5%, say plainly that the session was quiet and lead with the next scheduled event.
 2. EVERY NUMBER MEANS SOMETHING. A figure is followed, in the same or the next sentence, by what it means in plain words. No figure appears without a reason for being there. Skip a commodity that barely moved instead of listing it.
 3. SAY EACH THING ONCE. Each section adds something the earlier sections did not say. Do not restate that a story is "fading" or "building" outside its own section and the Macro Thread. If a section has nothing new, write its shortest allowed form.
 4. ONE CHECK FOR THE DAY. Choose exactly ONE instrument and ONE price level from the data above: a previous close, a session high or low, or a round number at least 1% away from the current price. Never today's current price. Call it THE CHECK. It appears in exactly three places, always the same instrument and the same level: the last sentence of the Macro Thread, the Edge of the Day, and the Investors bullet. No other "level to watch" appears anywhere in the brief. What Kills It and Tomorrow refer back to THE CHECK and never introduce a new level. edgeMetric and edgeLevel in the frontmatter are THE CHECK.
 5. SAY WHAT EACH SIDE MEANS. For THE CHECK, state in plain words what a close above it would show about today's move and what a close below it would show. Describe what the move would show. Never say what to do and never forecast.
 6. PLAIN WORDS. Banned: "war-risk price", "fear trade", "unwind", "unwinding", "safe-harbour lens", "risk premium", "geopolitical premium", "co-movement", "repositioning", "conviction". Say what happened instead, for example "traders had added a price extra because of the conflict and are now taking it out". Explain any other term in six words or fewer the first time it appears. Use ₹ for MCX prices and $ for global prices, and do not mix both currencies in one sentence unless converting is the point.
 7. PLAIN CAUSE AND EFFECT. Write a cause as "X happened because Y" or "Y, so X". Never "by associating", "pulled ... higher by", or any wording where the reader must guess what caused what.
-8. ONLY COMPARISONS THE DATA GIVES. Compare only with the previous close and with other instruments in today's data. Never write "sharpest", "biggest", "worst" or "since last week" about a time window the data above does not cover, and never "this week's sequence". "The biggest move today" among today's instruments is allowed.
+8. ONLY COMPARISONS THE DATA GIVES. Compare only with the previous close and with other instruments in today's data. "Largest", "biggest", "most" and "least" about instruments are allowed only when they match the MOVE RANKING above. Never refer to any earlier day except the previous close and the named previous edition: no "this week", "last week", "recent rally", "since", "sharpest in a while".
 
 ═══════════════════════════════════════════
 WRITING RULES
