@@ -16,11 +16,12 @@ const IST_OFFSET_MS = 5.5 * 3600 * 1000
  * tree, which on a developer machine would destroy a real published close.
  * It only runs on a GitHub Actions runner that the dry-run workflow marked.
  * @param {Record<string, string|undefined>} env
+ * @param {string} [flag] the variable only the dry-run workflow sets
  * @returns {{ ok: boolean, reason?: string }}
  */
-export function assertScratchWorkspace(env) {
+export function assertScratchWorkspace(env, flag = 'CLOSE_DRYRUN_SCRATCH') {
   if (env.GITHUB_ACTIONS !== 'true') return { ok: false, reason: 'not running on a GitHub Actions runner' }
-  if (env.CLOSE_DRYRUN_SCRATCH !== '1') return { ok: false, reason: 'CLOSE_DRYRUN_SCRATCH=1 is not set (only close-dryrun.yml sets it)' }
+  if (env[flag] !== '1') return { ok: false, reason: `${flag}=1 is not set (only the dry-run workflow sets it)` }
   return { ok: true }
 }
 
@@ -37,6 +38,27 @@ const median = (values) => {
   return s.length % 2 ? s[mid] : Math.round(((s[mid - 1] + s[mid]) / 2) * 10) / 10
 }
 
+/** The readable text of an MDX body: images, link targets, tags, heading marks, bullets and emphasis removed. */
+export function proseOf(body) {
+  return body
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/^#{1,6}\s+/gm, '')
+    .replace(/^\s*[-+]\s+/gm, '')
+    .replace(/[*_`>|]/g, '')
+}
+
+/** Paragraphs and sentences of prose from proseOf(). Decimals and rupee amounts do not split a sentence. */
+export function splitProse(prose) {
+  const paragraphs = prose.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
+  const sentences = paragraphs
+    .flatMap((p) => p.split(/(?<=[.!?])\s+(?=[A-Z₹$"'(\d])/))
+    .map((s) => s.trim())
+    .filter(Boolean)
+  return { paragraphs, sentences }
+}
+
 /**
  * Plain, objective readability numbers for a draft. Not a score: words, how long
  * the sentences run, and how many figures the reader has to hold.
@@ -46,18 +68,8 @@ export function summarizeDraft(mdx) {
   const fm = mdx.match(/^---\n([\s\S]*?)\n---\n?/)
   const title = fm?.[1].match(/^title:\s*"(.+)"\s*$/m)?.[1] ?? null
   const body = fm ? mdx.slice(fm[0].length) : mdx
-  const prose = body
-    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
-    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/^#{1,6}\s+/gm, '')
-    .replace(/^\s*[-+]\s+/gm, '')
-    .replace(/[*_`>|]/g, '')
-  const paragraphs = prose.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
-  const sentences = paragraphs
-    .flatMap((p) => p.split(/(?<=[.!?])\s+(?=[A-Z₹$"'(\d])/))
-    .map((s) => s.trim())
-    .filter(Boolean)
+  const prose = proseOf(body)
+  const { paragraphs, sentences } = splitProse(prose)
   const wordCounts = sentences.map((s) => s.split(/\s+/).filter(Boolean).length)
   const words = wordCounts.reduce((a, b) => a + b, 0)
   const figures = (prose.match(/[₹$]\s?\d[\d,]*(?:\.\d+)?|\d+(?:\.\d+)?\s?%/g) ?? []).length

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import {
   assertScratchWorkspace, hoursAfterSlot, summarizeDraft, referenceFrom,
-  parseGateIssues, outcomeOf, renderSummary,
+  parseGateIssues, outcomeOf, renderSummary, proseOf, splitProse,
 } from './closeDryRun.mjs'
 
 const DRAFT = `---
@@ -32,6 +32,28 @@ describe('assertScratchWorkspace', () => {
     const r = assertScratchWorkspace({ GITHUB_ACTIONS: 'true' })
     expect(r.ok).toBe(false)
     expect(r.reason).toMatch(/CLOSE_DRYRUN_SCRATCH/)
+  })
+})
+
+describe('assertScratchWorkspace with a different flag', () => {
+  it('checks the flag it is given, not the close dry-run flag', () => {
+    expect(assertScratchWorkspace({ GITHUB_ACTIONS: 'true', BRIEF_DRYRUN_SCRATCH: '1' }, 'BRIEF_DRYRUN_SCRATCH')).toEqual({ ok: true })
+    const r = assertScratchWorkspace({ GITHUB_ACTIONS: 'true', CLOSE_DRYRUN_SCRATCH: '1' }, 'BRIEF_DRYRUN_SCRATCH')
+    expect(r.ok).toBe(false)
+    expect(r.reason).toMatch(/BRIEF_DRYRUN_SCRATCH/)
+  })
+})
+
+describe('proseOf and splitProse', () => {
+  it('keeps link text, drops targets, tags, heading marks, bullets and emphasis', () => {
+    const p = proseOf('## Head\n\n- **Bold** [link](https://x.y) <b>tag</b> text.')
+    expect(p).toMatch(/^Head\s+Bold link\s+tag\s+text\.$/)
+    expect(p).not.toMatch(/##|\*\*|https|<b>|\]\(/)
+  })
+  it('splits sentences but not on decimals or rupee amounts', () => {
+    const { paragraphs, sentences } = splitProse('Gold fell 0.4% to ₹125,830. Silver rose. \n\nNext para here.')
+    expect(paragraphs).toHaveLength(2)
+    expect(sentences).toEqual(['Gold fell 0.4% to ₹125,830.', 'Silver rose.', 'Next para here.'])
   })
 })
 
