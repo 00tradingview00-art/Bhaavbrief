@@ -16,9 +16,9 @@
     "expiry": "2027-03-05"
   },
   "crude": {
-    "token": 147523591,
-    "symbol": "CRUDEOIL26DECFUT",
-    "expiry": "2026-12-18"
+    "token": 148576519,
+    "symbol": "CRUDEOIL27JANFUT",
+    "expiry": "2027-01-19"
   },
   "copper": {
     "token": 148918791,
@@ -55,7 +55,7 @@
     "symbol": "ELECDMBL26DECFUT",
     "expiry": "2026-12-30"
   },
-  "updatedAt": "2026-12-17T09:52:38.194Z",
+  "updatedAt": "2026-12-18T04:01:04.405Z",
   "currencies": {
     "usdinr": {
       "token": 321283,
