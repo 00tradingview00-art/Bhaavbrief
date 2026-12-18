@@ -11,8 +11,9 @@
  *
  *   node scripts/close-dryrun.mjs report
  *       Writes the run summary (outcome, readability against the live close,
- *       gate issues) to $GITHUB_STEP_SUMMARY, or to stdout. Never prints the
- *       draft's body. Always exits 0: a dry run reports, it never fails a build.
+ *       gate issues) to stdout (the job log) and, when set, to
+ *       $GITHUB_STEP_SUMMARY. Never prints the draft's body. Always exits 0: a
+ *       dry run reports, it never fails a build.
  *
  * The rules live in scripts/lib/closeDryRun.mjs (unit-tested); this file only
  * does the file and environment plumbing.
@@ -108,8 +109,10 @@ function report() {
     gateIssues: parseGateIssues(gateText),
   })
 
+  // Always in the job log as well as the job summary: the summary page only
+  // renders for a signed-in viewer, while the log is readable with `gh run view --log`.
+  console.log(md)
   if (env.GITHUB_STEP_SUMMARY) fs.appendFileSync(env.GITHUB_STEP_SUMMARY, md + '\n')
-  else console.log(md)
 }
 
 const cmd = process.argv[2]
