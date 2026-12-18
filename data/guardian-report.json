@@ -1,9 +1,15 @@
 {
-  "generatedAt": "2026-12-17T04:41:11.179Z",
+  "generatedAt": "2026-12-18T03:57:23.267Z",
   "overallStatus": "yellow",
   "health": {
-    "status": "green",
-    "issues": []
+    "status": "yellow",
+    "issues": [
+      {
+        "level": "yellow",
+        "component": "market-snapshot.json",
+        "message": "Stale: 372 min old"
+      }
+    ]
   },
   "audit": {
     "learnIssues": [],
