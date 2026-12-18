@@ -11,6 +11,7 @@ import { appendGateLogEntry, hashPayload } from './lib/gateLog.mjs'
 import { SEO_TITLE_MAX } from './lib/seo-title.js'
 import { upcomingEvents, formatUpcomingEventsBlock } from './lib/upcomingEvents.mjs'
 import { mcxNotYetTraded } from './lib/mcxPreOpen.mjs'
+import { buildLeadMoverBlock } from './lib/leadMover.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -484,6 +485,21 @@ PRE-CALCULATED CHANGE FROM LAST CLOSE (₹/$, already computed — use these exa
     .filter(([, pct]) => pct != null)
     .sort((a, b) => Math.abs(parseFloat(b[1])) - Math.abs(parseFloat(a[1])))
 
+  // Only brief_v6 uses this ({{LEAD_MOVER_BLOCK}}); brief_v5 never mentions it.
+  const globalPct = (key) => {
+    const v = snapshot?.instruments?.[key]?.changePct
+    return v == null ? null : Number(v).toFixed(2)
+  }
+  const leadMoverBlock = buildLeadMoverBlock({
+    mcx: movers,
+    global: [
+      ['COMEX Gold', globalPct('COMEX_GOLD')], ['COMEX Silver', globalPct('COMEX_SILVER')],
+      ['WTI', globalPct('WTI')], ['Brent', globalPct('BRENT')],
+      ['COMEX Copper', globalPct('COMEX_COPPER')], ['Henry Hub', globalPct('HENRY_HUB')],
+    ],
+    preOpen,
+  })
+
   const diversificationBlock = (leadStreak >= 3 && leadTag)
     ? `
 STREAK ALERT: The last ${leadStreak} editions in a row have led with ${leadTag}. Today's movers ranked by size of move: ${movers.map(([label, pct]) => `${label} ${parseFloat(pct) >= 0 ? '+' : ''}${pct}%`).join(', ')}.
@@ -504,6 +520,7 @@ Unless ${leadTag} has a genuinely NEW catalyst today (not merely a continuation 
     NEWS_BLOCK: newsBlock,
     HISTORY_BLOCK: historyBlock,
     DIVERSIFICATION_BLOCK: diversificationBlock,
+    LEAD_MOVER_BLOCK: leadMoverBlock,
     TODAY_ISO: today.toISOString(),
   })
 
