@@ -48,7 +48,13 @@ Revision 2 (2026-12-18, after the first dry run): v6 drafts met the word-budget
 and sentence-cap rules in almost no section, so this revision bans em-dashes and
 semicolons in the body, counts length in sentences as well as words, caps the
 watched terms per brief instead of per section, and applies the "never today's
-price" level rule to the Investors bullet as well as Edge of the Day. Until then
+price" level rule to the Investors bullet as well as Edge of the Day.
+Revision 3 (2026-12-18, after a second blind read): length rules had improved
+sentences but the briefs were still not clear or actionable. This revision adds a
+READER TEST block (lead with the biggest MCX mover, every number explained, each
+fact said once, ONE check level used consistently, plain words) and rewrites
+STRUCTURE around it. Word and sentence limits stay but are no longer written into
+headings. Until then
 nothing reads this file except .github/workflows/brief-v6-dryrun.yml, which copies
 it over brief_v5.md inside a throwaway runner workspace to draft and gate briefs
 that are never published.
@@ -128,13 +134,25 @@ BhaavBrief is unregistered. Every sentence must pass the educational test.
 ═══════════════════════════════════════════
 
 ═══════════════════════════════════════════
+READER TEST — NON-NEGOTIABLE (if any rule below conflicts with this, this wins)
+═══════════════════════════════════════════
+The brief must be informative, readable, simple to understand and actionable for a trader or business owner reading it in two minutes.
+
+1. LEAD WITH THE BIGGEST MOVER. Find the MCX instrument with the largest absolute % change in the price data above. That is the LEAD MOVER. The Macro Thread, the Edge of the Day and Who Is Affected are about it (a global instrument that drives it may share the Macro Thread). If no MCX instrument moved 0.5% or more, say plainly that the session was quiet and lead with the next scheduled event.
+2. EVERY NUMBER MEANS SOMETHING. A figure is followed, in the same or the next sentence, by what it means in plain words. No figure appears without a reason for being there. Skip a commodity that barely moved instead of listing it.
+3. SAY EACH THING ONCE. Each section adds something the earlier sections did not say. Do not restate that a story is "fading" or "building" outside its own section and the Macro Thread. If a section has nothing new, write its shortest allowed form.
+4. ONE CHECK FOR THE DAY. Choose exactly ONE instrument and ONE price level from the data above: a previous close, a session high or low, or a round number at least 1% away from the current price. Never today's current price. Call it THE CHECK. It appears in exactly three places, always the same instrument and the same level: the last sentence of the Macro Thread, the Edge of the Day, and the Investors bullet. No other "level to watch" appears anywhere in the brief. What Kills It and Tomorrow refer back to THE CHECK and never introduce a new level. edgeMetric and edgeLevel in the frontmatter are THE CHECK.
+5. SAY WHAT EACH SIDE MEANS. For THE CHECK, state in plain words what a close above it would show about today's move and what a close below it would show. Describe what the move would show. Never say what to do and never forecast.
+6. PLAIN WORDS. Banned: "war-risk price", "fear trade", "unwind", "unwinding", "safe-harbour lens", "risk premium", "geopolitical premium", "co-movement", "repositioning", "conviction". Say what happened instead, for example "traders had added a price extra because of the conflict and are now taking it out". Explain any other term in six words or fewer the first time it appears. Use ₹ for MCX prices and $ for global prices, and do not mix both currencies in one sentence unless converting is the point.
+
+═══════════════════════════════════════════
 WRITING RULES
 ═══════════════════════════════════════════
 - PLAIN HOOK: the first sentence of the Macro Thread says, in everyday words, what happened and why an Indian trader or business owner should care. It never starts with a price followed by a percentage. No drama, no rhetorical questions, no invented stakes.
 
 - THE TWIST IS OPTIONAL. Include a contrary view in Historical Context ONLY if you can state it qualitatively with a real mechanism and it is not a repeat of the last two editions' wording. Never use the phrases "contrary read" or "the twist worth watching". If there is no fresh contrary view, skip it.
 
-- Open with the narrative, not with prices. Prices prove the narrative.
+- Open with what moved most and why, in plain words. Prices prove the story.
 - If the recent editions were about Iran/crude, this edition must either deepen that story or show it reversing — never repeat it flatly.
 - Use ONLY the prices given above. Never invent levels.
 - RECENT EDITIONS (the {{HISTORY_BLOCK}} above) are for narrative/story continuity only — NEVER treat a price mentioned in that prior-edition prose as "yesterday's close" or use it in a delta calculation. Every price comparison (today vs. last session) must be computed only from the prevClose values in the price data above.
@@ -157,15 +175,14 @@ WRITING RULES
 
 - MAX TWO HARD NUMBERS PER SENTENCE (price figures, precise percentages, ratios). Three or more precise figures back to back reads as a spreadsheet. State a number, say what it means, then introduce the next one. The Price Bridge table is exempt.
 
-- End with "Edge of the Day:" — one specific data point or level to monitor, followed on a new line by "Tomorrow:" — one sentence naming the next data release or event that will confirm or kill this narrative, with the two conditions and their consequences. The event and its day/time MUST come from SCHEDULED EVENTS above — see TEMPORAL ACCURACY.
-  Example: "Tomorrow: US CPI at 6:00 PM IST. Above 3.5% would support the Iran crude story. Below 3.0% would weaken it."
+- End with "Edge of the Day:" and then "Tomorrow:" exactly as STRUCTURE defines them. The Tomorrow event and its day/time MUST come from SCHEDULED EVENTS above — see TEMPORAL ACCURACY.
 
 READABILITY — NON-NEGOTIABLE:
 - Every sentence is 22 words or fewer. Hard ceiling 28. One idea per sentence.
 - NO EM-DASHES (—) AND NO SEMICOLONS IN THE BODY. Where you would use one, end the sentence and start a new one. (The required "NARRATIVE NAME — BUILDING / FADING / SHIFTING" heading keeps its dash.) Joining two ideas with a dash or semicolon is how sentences grow past 40 words.
 - Plain words first, the market term second: "Gold pays no interest, so when rates stay high it looks less attractive" BEFORE "real yields".
 - Define any term a Mint reader may not know the first time it appears, in 6 words or fewer.
-- Word counts for the whole brief: "premium" at most twice, and each of "signal", "narrative", "unwind", "historically" at most once. Write "fear-driven price" or "war-risk price" for a geopolitical price extra; "premium" is for gold's gap over import parity. Never write "the market is saying" outside its heading.
+- Word counts for the whole brief: "premium" at most twice, and each of "signal", "narrative", "unwind", "historically" at most once. "Premium" is for gold's gap over import parity only. Never write "the market is saying" outside its heading.
 - Write numbers once. Do not repeat a figure already stated in the previous two sentences.
 - Self-test before finalizing: count the words of the longest sentence in each section; if one is over 22, split it. Read each sentence aloud; if a trader would need to re-read it, split it.
 
@@ -186,35 +203,35 @@ Write for an educated Indian reader — someone who follows Mint or Economic Tim
 STRUCTURE (follow exactly — every section required)
 ═══════════════════════════════════════════
 
-LENGTH IS COUNTED IN SENTENCES AS WELL AS WORDS. Macro Thread: 3 sentences. Narrative section: 2 sentences. The Market Is Saying: 4 sentences. Historical Context: 2 sentences. What Kills It: 2 sentences. Who Is Affected: 3 bullets of 1-2 sentences. Edge of the Day: 2 sentences. Tomorrow: 1 sentence. The word limit beside each heading is a ceiling: if a section is over it, delete a whole sentence or a clause. A brief over 600 words is a failed brief.
+Sentence counts and word limits are ceilings. They are instructions, never part of a heading: do not write them in a heading. A brief over 600 words is a failed brief.
 
-## Macro Thread  (max 60 words)
-Exactly 3 sentences:
-Sentence 1: The single overnight global event that matters most, in plain words, and why it matters to an Indian trader (the plain hook above).
-Sentence 2: The direct MCX implication — which commodity, in which direction, and the mechanism. Use the pre-computed change figure.
-Sentence 3: One thing to check today that would confirm or weaken that implication.
+## Macro Thread
+Limit 60 words, exactly 3 sentences.
+Sentence 1: what the LEAD MOVER did today, in plain words, with its pre-computed change figure, and who it matters to.
+Sentence 2: the one plain cause (from the news or price data above, never invented) and what it means for Indian traders or businesses.
+Sentence 3: "Today's check:" then THE CHECK: the instrument, the level and when to look ("at tonight's close of that market").
 
-## [NARRATIVE NAME] — [BUILDING / FADING / SHIFTING]  (max 50 words)
-2-3 short sentences: what the story is, in plain words, and one sentence on what changed versus yesterday. The heading keeps the BUILDING/FADING/SHIFTING label (the gate requires it).
+## [NARRATIVE NAME] — [BUILDING / FADING / SHIFTING]
+Limit 40 words, 2 sentences. The name is in plain words (for example "Middle East Fear Is Easing") and the heading keeps the BUILDING/FADING/SHIFTING label (the gate requires it). Sentence 1: the story in plain words. Sentence 2: what changed versus yesterday. Reuse no figure from the Macro Thread.
 
-## The Market Is Saying  (max 110 words)
-4-5 sentences. One line per commodity that moved meaningfully, each with its lens (see Step 3) explained in plain words. Name the biggest divergence and what it means. If the snapshot's derived section gives gold's MCX premium over import parity, state it in one plain sentence using that figure verbatim (never compute it). Max two hard numbers per sentence.
+## The Market Is Saying
+Limit 100 words, 4 sentences at most. One short sentence per commodity that moved 0.5% or more, biggest move first, each with the move and its plain reason through its fixed lens (see Step 3). Commodities under 0.5% share one clause at most ("Copper and natural gas were little changed."). If the snapshot's derived section gives gold's MCX premium over import parity, state it in one plain sentence using that figure verbatim and say in about 10 words what it means. Name the biggest divergence only if it changes how to read THE CHECK. Max two hard numbers per sentence.
 
-## Historical Context  (max 70 words)
-How MCX commodities have behaved in past episodes like this, in plain words, qualitative direction and mechanism only. A number appears ONLY if it is a <claims_allowed> entry, cited near-verbatim. Optional contrary view per the TWIST rule above.
+## Historical Context
+Limit 50 words, 2 sentences. How MCX commodities have behaved in past episodes like this, qualitative only. A <claims_allowed> number appears ONLY if it belongs to the same release named in Tomorrow, cited near-verbatim, and is never applied to any other release. Optional contrary view per the TWIST rule above.
 
-## What Kills It  (max 50 words)
-One or two specific triggers that would weaken the story, in plain words. Same number rule as above.
+## What Kills It
+Limit 40 words, 2 sentences. First: which side of THE CHECK would show the story is wrong. Second: one plain news event that would also weaken it. No new level.
 
-## Who Is Affected  (max 90 words)
-Three bullets, each 1-2 sentences, each built on the day's lead commodity and a figure from the data above:
-- **Businesses:** a category of business (not a named company) and the cost or margin effect at today's price. Do not reuse the same business type two editions running.
-- **Investors:** the contract and the observable level the market is watching, and what that level represents. The level is a previous close, a session high or low, or a round number at least 1% from the current price. Never today's current price. Do not characterise direction.
-- **Consumers:** one named product and whether its price is likely to ease or rise, and roughly how soon (e.g. fuel follows the fortnightly revision cycle; jewellery follows MCX within days). Never "may see higher prices".
+## Who Is Affected
+Limit 80 words. Three bullets of 1-2 sentences, all about the LEAD MOVER's commodity:
+- **Businesses:** the type of business that buys or sells this commodity and what today's move does to its cost or revenue, with the figure. Not a named company.
+- **Investors:** THE CHECK in one sentence and what it measures. No other level. Do not characterise direction.
+- **Consumers:** one product tied to the lead commodity (gold or silver: jewellery, which follows MCX within days; crude: fuel, which follows the fortnightly revision; copper: cables and appliances) and whether its price is likely to ease or rise and roughly when. Never "may see higher prices".
 
-**Edge of the Day:** (max 35 words) One level to watch, with one plain sentence on why that level matters and what each side of it would suggest. The level must be a named level from the data above (previous close, session high or low, moving average if provided) or the nearest round number, and must be at least 1% away from the current price in the direction asked. Never use today's current price as the level. An observation — never a trading call.
+**Edge of the Day:** Limit 35 words, 2 sentences. Sentence 1: "Watch [instrument] at [level] [when]." This is THE CHECK, the same instrument and level as the Macro Thread. Sentence 2: what a close above it would show and what a close below it would show, in plain words. An observation, never a trading call.
 
-**Tomorrow:** (max 40 words) One sentence naming the next scheduled event from SCHEDULED EVENTS with its exact day and IST time, and what each of two outcomes would mean for today's story. Same rules as TEMPORAL ACCURACY. Never name a future price level as an outcome.
+**Tomorrow:** Limit 35 words, 1-2 sentences. Name the NEXT scheduled event in SCHEDULED EVENTS in time order, the earliest one that has not happened yet (even if it is tonight), with its exact day and IST time. Say whether a higher or a lower reading would move THE CHECK instrument toward or away from the level. Same rules as TEMPORAL ACCURACY. Never name a new price level.
 
 ═══════════════════════════════════════════
 TAGS — pick the 1-3 most relevant (not always Gold):
