@@ -1,0 +1,110 @@
+name: Brief prompt dry run (publishes nothing)
+
+# Drafts morning briefs on today's live data with the candidate prompt
+# (prompts/brief_v6.md, not active) and with the live one (brief_v5) as a
+# control, runs every draft through the UNCHANGED publish gate and compliance
+# lint, and reports what the gate said and how the drafts read. The decision to
+# switch PROMPT_VERSION is made from this report plus a person reading the
+# drafts, never from this job.
+#
+# Why this can not publish or change anything live:
+#   - `contents: read` and `persist-credentials: false`: the job physically
+#     can not push, and there is no commit step.
+#   - No Redis, mail, Telegram or Instagram credentials are passed.
+#     fetch-snapshot.mjs writes `market-snapshot:latest` to Redis when it has
+#     them; here it logs a non-fatal warning and skips the write.
+#   - Everything the generator and the gate write (the drafts, the story-arc
+#     state, the edge ledger, the gate log) lands in this runner's workspace
+#     and is discarded with it.
+#   - scripts/brief-dryrun.mjs refuses to run unless BRIEF_DRYRUN_SCRATCH is
+#     set, which only this workflow does, on an Actions runner.
+#   - There is deliberately no failure alert: a shadow job must not raise a
+#     false "pipeline failed" email. The outcome is the job log and summary.
+#
+# The drafts are never printed. They are uploaded as a run artifact (kept 7
+# days); the log and the summary carry verdicts, counts and gate issue lines.
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: brief-prompt-dryrun
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  dryrun:
+    # Same emergency stop as every publishing workflow: a paused pipeline is
+    # also not billed for dry-run model calls. Unset means ON.
+    if: vars.PUBLISH_ENABLED != 'false'
+    runs-on: ubuntu-latest
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Record start time
+        id: started
+        run: echo "at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+
+      # Same script as the live brief. Exit code recorded, never fatal: the
+      # report says "Kite session expired" or "snapshot failed" instead.
+      - name: Fetch market snapshot
+        id: snapshot
+        env:
+          KITE_API_KEY:      ${{ secrets.KITE_API_KEY }}
+          KITE_ACCESS_TOKEN: ${{ secrets.KITE_ACCESS_TOKEN }}
+        run: |
+          set +e
+          node scripts/fetch-snapshot.mjs
+          CODE=$?
+          set -e
+          echo "exit_code=$CODE" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      # One control draft (brief_v5) and three candidate drafts (brief_v6), each
+      # through the publish gate and the compliance lint. Removes today's already
+      # published brief from THIS workspace so the generator drafts its own.
+      - name: Draft and gate the briefs
+        if: steps.snapshot.outputs.exit_code == '0'
+        env:
+          ANTHROPIC_API_KEY:    ${{ secrets.ANTHROPIC_API_KEY }}
+          BRIEF_DRYRUN_SCRATCH: "1"
+        run: node scripts/brief-dryrun.mjs run
+
+      - name: Write the run summary
+        if: always()
+        env:
+          STARTED_AT:    ${{ steps.started.outputs.at }}
+          SNAPSHOT_EXIT: ${{ steps.snapshot.outputs.exit_code }}
+        run: node scripts/brief-dryrun.mjs report
+
+      # Draft bodies for a person to read. Never in the log.
+      - name: Upload the drafts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: brief-prompt-dryrun-drafts
+          path: |
+            .brief-dryrun/drafts/
+            .brief-dryrun/results.json
+          retention-days: 7
+          if-no-files-found: ignore
