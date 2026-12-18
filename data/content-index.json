@@ -20,6 +20,26 @@
     "commodity": ""
   },
   {
+    "type": "article",
+    "slug": "2026-12-18-turmeric-price-drivers-india-export",
+    "href": "/articles/2026-12-18-turmeric-price-drivers-india-export",
+    "title": "What Drives Turmeric Prices in India — Supply, Export and Seasonal Demand",
+    "description": "Understand turmeric price drivers on NCDEX MCX India — how export demand, monsoon, crop cycles, and policy shifts move futures prices.",
+    "excerpt": "Turmeric price drivers on NCDEX MCX India span export demand cycles, monsoon-linked crop output, and domestic consumption patterns that interact in ways distinct from most other agri-commodities. Unde",
+    "date": "2026-12-18",
+    "edition": "keyword-brief",
+    "tags": [
+      "agri",
+      "mcx",
+      "india"
+    ],
+    "commodity": "agri",
+    "commodities": [
+      "agri"
+    ],
+    "priceAtPublish": 0
+  },
+  {
     "type": "hawk-scan",
     "slug": "2026-12-17-mcx-nat-gas-plunges-6-74-on-massive-eia-storage-draw-signal",
     "href": "/articles/2026-12-17-mcx-nat-gas-plunges-6-74-on-massive-eia-storage-draw-signal",
