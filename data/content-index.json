@@ -40,6 +40,27 @@
     "priceAtPublish": 0
   },
   {
+    "type": "article",
+    "slug": "2026-12-18-mcx-close-18dec2026-natgas-selloff",
+    "href": "/articles/2026-12-18-mcx-close-18dec2026-natgas-selloff",
+    "title": "MCX Close 18Dec: NatGas Leads Selloff as COMEX Fades",
+    "description": "MCX close 18 Dec 2026: NatGas down 1.0%, Gold -1.0%. COMEX Gold fading -1.68%. Overnight US session signals weakness ahead of MCX open.",
+    "excerpt": "NatGas led MCX's directional move today, closing at ₹330.6/mmBtu, down 1.02% — the session's weakest performer. Gold followed closely, retreating 1.00% to ₹125800/10g. Precious metals mirrored COMEX w",
+    "date": "2026-12-17T18:30:00.000Z",
+    "edition": "evening-brief",
+    "tags": [
+      "MCX Close",
+      "Evening Brief",
+      "Day Recap",
+      "Overnight Watch"
+    ],
+    "commodity": "multi",
+    "commodities": [
+      "multi"
+    ],
+    "priceAtPublish": 0
+  },
+  {
     "type": "hawk-scan",
     "slug": "2026-12-17-mcx-nat-gas-plunges-6-74-on-massive-eia-storage-draw-signal",
     "href": "/articles/2026-12-17-mcx-nat-gas-plunges-6-74-on-massive-eia-storage-draw-signal",
