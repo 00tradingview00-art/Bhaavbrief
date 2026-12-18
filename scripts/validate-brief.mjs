@@ -22,6 +22,7 @@ import { appendGateLogEntry } from "./lib/gateLog.mjs";
 import { classifySemanticIssue } from "./lib/semanticDemote.mjs";
 import { checkStaleInstruments } from "./lib/staleInstrumentCheck.mjs";
 import { briefExcerptForSemanticCheck } from "./lib/briefExcerpt.mjs";
+import { readabilityWarnings } from "./lib/readabilityCheck.mjs";
 
 const [, , snapshotPath, briefPath, briefTypeArg] = process.argv;
 if (!snapshotPath || !briefPath) {
@@ -257,6 +258,19 @@ try {
   }
 } catch (e) {
   pushInternalError(`parity warning check threw: ${e.message}`);
+}
+
+// 3d. Readability advisory (morning brief only; the evening close is a different, shorter
+//     format). Non-blocking: READABILITY-WARN is in NON_BLOCKING_PREFIXES below, and a
+//     failure inside the check is logged and ignored, never raised as GATE_INTERNAL_ERROR,
+//     because an advisory check must not be able to hold up or page about a publication.
+//     Limits and rationale: scripts/lib/readabilityCheck.mjs.
+if (!isEveningClose) {
+  try {
+    for (const w of readabilityWarnings(fullFile)) issues.push(w);
+  } catch (e) {
+    console.error(`readability advisory skipped: ${e.message}`);
+  }
 }
 
 // 4. Slug guard: catches the "27-ay2026" class of bug before it mints a bad URL.
@@ -678,7 +692,7 @@ await semanticCheck();
 }
 
 // ---------------------------------------------------------------------------
-// Verdict — SEMANTIC-WARN and PARITY-WARN print but don't block; everything
+// Verdict — the *-WARN issues (SEMANTIC, PARITY, BOUND, READABILITY) print but don't block; everything
 // else blocks.
 //
 // Exit code contract (the calling workflow branches on this — see
@@ -691,7 +705,7 @@ await semanticCheck();
 //       it means validation was skipped or degraded, not that content failed it
 // ---------------------------------------------------------------------------
 
-const NON_BLOCKING_PREFIXES = ["SEMANTIC-WARN", "PARITY-WARN", "BOUND-WARN"];
+const NON_BLOCKING_PREFIXES = ["SEMANTIC-WARN", "PARITY-WARN", "BOUND-WARN", "READABILITY-WARN"];
 const blockers = issues.filter((i) => !NON_BLOCKING_PREFIXES.some((p) => i.startsWith(p)));
 const hasInternalError = issues.some((i) => i.startsWith("GATE_INTERNAL_ERROR:"));
 
