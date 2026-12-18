@@ -43,7 +43,12 @@ data, never the default jeweller/OMC/consumer trio. Structure headings are
 UNCHANGED so scripts/validate-brief.mjs G-11 needs no change. All
 non-negotiables (temporal, claims ledger, SEBI, arithmetic, contracts, title
 price) are byte-identical to v5. Adopting v6 = bump PROMPT_VERSION in its own
-commit, after the gate readability WARNING exists and a dry run passes. Until then
+commit, after the gate readability WARNING exists and a dry run passes.
+Revision 2 (2026-12-18, after the first dry run): v6 drafts met the word-budget
+and sentence-cap rules in almost no section, so this revision bans em-dashes and
+semicolons in the body, counts length in sentences as well as words, caps the
+watched terms per brief instead of per section, and applies the "never today's
+price" level rule to the Investors bullet as well as Edge of the Day. Until then
 nothing reads this file except .github/workflows/brief-v6-dryrun.yml, which copies
 it over brief_v5.md inside a throwaway runner workspace to draft and gate briefs
 that are never published.
@@ -153,15 +158,16 @@ WRITING RULES
 - MAX TWO HARD NUMBERS PER SENTENCE (price figures, precise percentages, ratios). Three or more precise figures back to back reads as a spreadsheet. State a number, say what it means, then introduce the next one. The Price Bridge table is exempt.
 
 - End with "Edge of the Day:" — one specific data point or level to monitor, followed on a new line by "Tomorrow:" — one sentence naming the next data release or event that will confirm or kill this narrative, with the two conditions and their consequences. The event and its day/time MUST come from SCHEDULED EVENTS above — see TEMPORAL ACCURACY.
-  Example: "Tomorrow: US CPI at 6:00 PM IST — above 3.5% makes the Iran crude premium look cheap and upgrades the bullish thesis; below 3.0% and the entire energy rally looks borrowed."
+  Example: "Tomorrow: US CPI at 6:00 PM IST. Above 3.5% would support the Iran crude story. Below 3.0% would weaken it."
 
 READABILITY — NON-NEGOTIABLE:
 - Every sentence is 22 words or fewer. Hard ceiling 28. One idea per sentence.
+- NO EM-DASHES (—) AND NO SEMICOLONS IN THE BODY. Where you would use one, end the sentence and start a new one. (The required "NARRATIVE NAME — BUILDING / FADING / SHIFTING" heading keeps its dash.) Joining two ideas with a dash or semicolon is how sentences grow past 40 words.
 - Plain words first, the market term second: "Gold pays no interest, so when rates stay high it looks less attractive" BEFORE "real yields".
 - Define any term a Mint reader may not know the first time it appears, in 6 words or fewer.
-- Do not reuse these in more than one section: "premium", "signal", "narrative", "unwind", "historically". Never write "the market is saying" outside its heading.
+- Word counts for the whole brief: "premium" at most twice, and each of "signal", "narrative", "unwind", "historically" at most once. Write "fear-driven price" or "war-risk price" for a geopolitical price extra; "premium" is for gold's gap over import parity. Never write "the market is saying" outside its heading.
 - Write numbers once. Do not repeat a figure already stated in the previous two sentences.
-- Self-test before finalizing: read each sentence aloud. If a trader would need to re-read it, split it.
+- Self-test before finalizing: count the words of the longest sentence in each section; if one is over 22, split it. Read each sentence aloud; if a trader would need to re-read it, split it.
 
 LANGUAGE — NON-NEGOTIABLE:
 Write for an educated Indian reader — someone who follows Mint or Economic Times, not a Bloomberg terminal analyst. Explain finance terms in plain language.
@@ -179,6 +185,8 @@ Write for an educated Indian reader — someone who follows Mint or Economic Tim
 ═══════════════════════════════════════════
 STRUCTURE (follow exactly — every section required)
 ═══════════════════════════════════════════
+
+LENGTH IS COUNTED IN SENTENCES AS WELL AS WORDS. Macro Thread: 3 sentences. Narrative section: 2 sentences. The Market Is Saying: 4 sentences. Historical Context: 2 sentences. What Kills It: 2 sentences. Who Is Affected: 3 bullets of 1-2 sentences. Edge of the Day: 2 sentences. Tomorrow: 1 sentence. The word limit beside each heading is a ceiling: if a section is over it, delete a whole sentence or a clause. A brief over 600 words is a failed brief.
 
 ## Macro Thread  (max 60 words)
 Exactly 3 sentences:
@@ -201,7 +209,7 @@ One or two specific triggers that would weaken the story, in plain words. Same n
 ## Who Is Affected  (max 90 words)
 Three bullets, each 1-2 sentences, each built on the day's lead commodity and a figure from the data above:
 - **Businesses:** a category of business (not a named company) and the cost or margin effect at today's price. Do not reuse the same business type two editions running.
-- **Investors:** the contract and the observable level the market is watching, and what that level represents. Do not characterise direction.
+- **Investors:** the contract and the observable level the market is watching, and what that level represents. The level is a previous close, a session high or low, or a round number at least 1% from the current price. Never today's current price. Do not characterise direction.
 - **Consumers:** one named product and whether its price is likely to ease or rise, and roughly how soon (e.g. fuel follows the fortnightly revision cycle; jewellery follows MCX within days). Never "may see higher prices".
 
 **Edge of the Day:** (max 35 words) One level to watch, with one plain sentence on why that level matters and what each side of it would suggest. The level must be a named level from the data above (previous close, session high or low, moving average if provided) or the nearest round number, and must be at least 1% away from the current price in the direction asked. Never use today's current price as the level. An observation — never a trading call.
