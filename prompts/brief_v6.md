@@ -28,7 +28,7 @@ verbatim instead of calculating deltas manually.
 renderPromptTemplate() before the prompt is sent to Claude — see
 scripts/generate-brief.js's buildBriefPrompt() for the exact variable list.
 
-v6 (2026-12-16, DRAFT — NOT ACTIVE; PROMPT_VERSION still 'brief_v5'): readability and
+v6 (drafted 2026-12-16, ACTIVE from 2026-12-18; PROMPT_VERSION is 'brief_v6'): readability and
 compliance rewrite. v5 already asked for 450-600 words, plain language and a
 hook, yet recent editions ran well over that length, with long sentences, no
 plain opening line, and the same "contrary read / has historically" boilerplate daily
@@ -42,11 +42,11 @@ over import parity stated only when the snapshot provides it, verbatim;
 data, never the default jeweller/OMC/consumer trio. Structure headings are
 UNCHANGED so scripts/validate-brief.mjs G-11 needs no change. All
 non-negotiables (temporal, claims ledger, SEBI, arithmetic, contracts, title
-price) are byte-identical to v5. Adopting v6 = bump PROMPT_VERSION in its own
-commit, after the gate readability WARNING exists and a dry run passes. Until then
-nothing reads this file except .github/workflows/brief-v6-dryrun.yml, which copies
-it over brief_v5.md inside a throwaway runner workspace to draft and gate briefs
-that are never published.
+price) are byte-identical to v5. Activated by the owner's decision on
+2026-12-18 after five dry runs and three blind reads, ahead of the gate readability
+WARNING that this header originally required; that warning does not exist yet.
+To roll back, set PROMPT_VERSION in scripts/generate-brief.js back to 'brief_v5'
+(prompts/brief_v5.md is kept unchanged).
 Revision 2 (2026-12-18, after the first dry run): v6 drafts met the word-budget
 and sentence-cap rules in almost no section, so this revision bans em-dashes and
 semicolons in the body, counts length in sentences as well as words, caps the
