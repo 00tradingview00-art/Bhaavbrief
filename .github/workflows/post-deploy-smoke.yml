@@ -71,28 +71,23 @@ jobs:
           NUM=$(gh issue list --repo "${{ github.repository }}" --label monitor-incident --state open --json number --jq '.[0].number // empty')
           echo "number=$NUM" >> "$GITHUB_OUTPUT"
 
-      - name: Skip repeat comment when the failing checks haven't changed
+      - name: Skip repeat comment when the failing checks were already reported
         id: repeat
         if: steps.monitor.outputs.exit_code != '0' && steps.existing.outputs.number != ''
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          # Every comment on the open incident emails the repo owner. When the
-          # same checks are still failing for the same reason (e.g. engine
-          # staleness while GitHub's scheduler is down, or the 2027 holiday
-          # list before MCX publishes it), a new comment adds nothing. Compare
-          # a signature of the failing checks (numbers stripped) with the one
-          # stored in the last bot comment and only comment when it changed.
-          SIG=$(jq -r '[(.issues // [])[] | split(" — ")[0] | gsub("[0-9]+(\\.[0-9]+)?"; "#")] | unique | join(" | ")' /tmp/smoke-report.json)
-          LAST=$(gh issue view "${{ steps.existing.outputs.number }}" --repo "${{ github.repository }}" --json comments \
-            --jq '[.comments[] | select(.body | contains("monitor-signature:"))] | last | .body // ""' \
-            | grep -o 'monitor-signature: .* -->' | sed -e 's/^monitor-signature: //' -e 's/ -->$//' || true)
-          echo "signature=$SIG"
-          echo "last=$LAST"
-          { echo "signature<<SIGEOF"; echo "$SIG"; echo "SIGEOF"; } >> "$GITHUB_OUTPUT"
-          if [ -n "$SIG" ] && [ "$SIG" = "$LAST" ]; then
-            echo "unchanged=true" >> "$GITHUB_OUTPUT"
-            echo "Same failing checks as the last comment on #${{ steps.existing.outputs.number }} — not commenting again."
+          # Every comment on the open incident emails the repo owner. Stay
+          # quiet when every failing check was already reported on this issue
+          # in the last 24 hours (the failing set flaps between a few shapes,
+          # so comparing only with the last comment never matched). A check
+          # that is still failing is re-reported once a day. Logic and tests:
+          # scripts/lib/monitorDedupe.mjs. The helper never exits non-zero; if
+          # it prints nothing, the next step comments as before.
+          gh issue view "${{ steps.existing.outputs.number }}" --repo "${{ github.repository }}" --json comments > /tmp/incident-comments.json || echo '{}' > /tmp/incident-comments.json
+          node scripts/monitor-dedupe.mjs /tmp/smoke-report.json /tmp/incident-comments.json | tee -a "$GITHUB_OUTPUT"
+          if grep -q '^unchanged=true' "$GITHUB_OUTPUT"; then
+            echo "Every failing check was already reported on #${{ steps.existing.outputs.number }} in the last 24 h — not commenting again."
           fi
 
       - name: Open or update incident issue on smoke-test failure
