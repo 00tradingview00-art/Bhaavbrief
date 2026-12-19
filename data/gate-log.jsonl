@@ -802,3 +802,4 @@
 {"type":"generation_call","call":"consistency_check","promptVersion":null,"model":"claude-haiku-4-5-20251001","inputTokens":738,"outputTokens":185,"latencyMs":2467,"payloadHash":"111b7b086bdc9b4f","calledAt":"2026-12-18T04:01:46.833Z"}
 {"type":"gate_run","edition":170,"briefPath":"content/briefs/edition-170.mdx","clean":false,"issueCount":6,"blockerCount":0,"warningCount":6,"hasInternalError":false,"durationMs":7658,"checkedAt":"2026-12-18T04:01:56.999Z"}
 {"type":"gate_run","edition":null,"briefPath":"content/articles/2026-12-18-mcx-close-18dec2026-natgas-selloff.mdx","clean":false,"issueCount":3,"blockerCount":0,"warningCount":3,"hasInternalError":false,"durationMs":4121,"checkedAt":"2026-12-18T19:57:30.075Z"}
+{"type":"research_gate_run","researchPath":"content/research/2026-12-19-weekly-catalyst.mdx","clean":true,"issueCount":0,"blockerCount":0,"warningCount":0,"hasInternalError":false,"durationMs":815,"checkedAt":"2026-12-19T09:58:44.353Z"}

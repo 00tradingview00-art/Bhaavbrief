@@ -1,5 +1,27 @@
 [
   {
+    "type": "research",
+    "slug": "2026-12-19-weekly-catalyst",
+    "href": "/research/2026-12-19-weekly-catalyst",
+    "title": "Rupee-Landed Crude: Indian Basket at $89.24 Tops Brent as USDINR Hits 92.52",
+    "description": "India's crude basket printed $89.24 on 17 Dec, above spot Brent at $88.12, and with USDINR at 92.52 the rupee landed-cost channel now dominates MCX energy pricing.",
+    "excerpt": "The single most consequential number in this week's dataset is not on a screen most traders watch: the Indian basket crude price printed $89.24/bbl for 17 December, up 4.11% from $85.72. That print si",
+    "date": "2026-12-19",
+    "edition": "weekly-catalyst",
+    "tags": [
+      "weekly-catalyst",
+      "macro",
+      "gold",
+      "silver"
+    ],
+    "commodity": "gold",
+    "commodities": [
+      "gold",
+      "silver"
+    ],
+    "premium": true
+  },
+  {
     "type": "brief",
     "slug": "edition-170",
     "href": "/briefs/edition-170",
