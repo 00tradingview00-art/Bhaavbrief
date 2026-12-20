@@ -97,6 +97,7 @@ const COLUMNS: [string, string][] = [
 const h2 = { fontFamily: 'var(--font-serif)', fontSize: '1.05rem', fontWeight: 700, color: 'var(--ink)', margin: '0 0 0.5rem' } as const
 const body = { fontSize: '0.9rem', color: 'var(--ink-2)', margin: 0 } as const
 const link = { color: 'var(--gold)', fontWeight: 600 } as const
+const MCX_BHAVCOPY_URL = 'https://www.mcxindia.com/market-data/bhavcopy'
 
 export default function MCXBhavCopyPage() {
   return (
@@ -106,9 +107,17 @@ export default function MCXBhavCopyPage() {
       <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.4rem', fontWeight: 700, color: 'var(--ink)', margin: '0 0 0.25rem' }}>
         MCX Bhavcopy
       </h1>
-      <p style={{ fontSize: '0.9rem', color: 'var(--ink-3)', margin: '0 0 1.25rem' }}>
-        Download the day&apos;s file from MCX, then drop it below to see futures, open interest, put-call ratio and max pain by commodity.
+      <p style={{ fontSize: '0.9rem', color: 'var(--ink-2)', margin: '0 0 0.75rem' }}>
+        See futures, open interest, put-call ratio and max pain by commodity from one day&apos;s MCX bhavcopy file.
       </p>
+      <div style={{ margin: '0 0 1.25rem' }}>
+        <a href={MCX_BHAVCOPY_URL} target="_blank" rel="noopener noreferrer" style={{ ...link, color: 'var(--gold-dark)', fontSize: '0.95rem', textDecoration: 'underline', display: 'inline-flex', alignItems: 'center', gap: '0.25rem', minHeight: 44 }}>
+          Get the Bhavcopy file from MCX <span aria-hidden="true">↗</span>
+        </a>
+        <p style={{ fontSize: '0.85rem', color: 'var(--ink-2)', margin: '0.15rem 0 0' }}>
+          Select Date Wise, choose a trading date, download the file and drop it below to analyse it.
+        </p>
+      </div>
 
       <BhavcopyViewer />
 
@@ -117,7 +126,7 @@ export default function MCXBhavCopyPage() {
         <ol style={{ ...body, paddingLeft: '1.2rem' }}>
           <li>
             Open the Bhavcopy page on the{' '}
-            <a href="https://www.mcxindia.com/market-data/bhavcopy" target="_blank" rel="noopener noreferrer" style={link}>MCX website</a>
+            <a href={MCX_BHAVCOPY_URL} target="_blank" rel="noopener noreferrer" style={link}>MCX website</a>
             {' '}(Market Data, then Bhavcopy).
           </li>
           <li>Choose the date, and the date-wise or commodity-wise view. MCX says data is available from November 2003.</li>
