@@ -1,109 +1,119 @@
 {
-  "generatedAt": "2026-12-21T22:43:59.913Z",
-  "generatedAtIST": "2026-12-22 04:13 IST",
-  "source": "kite+yahoo",
+  "generatedAt": "2026-12-21T23:59:39.707Z",
+  "generatedAtIST": "2026-12-22 05:29 IST",
+  "source": "stale-cache+yahoo",
   "instruments": {
     "MCX_GOLD": {
-      "price": 124605,
+      "price": 125243,
       "prevClose": 125721,
-      "changePct": -0.8877,
-      "unit": "INR/10g"
+      "changePct": -0.3802,
+      "unit": "INR/10g",
+      "stale": true
     },
     "MCX_SILVER": {
-      "price": 149044,
+      "price": 150343,
       "prevClose": 151417,
-      "changePct": -1.5672,
-      "unit": "INR/kg"
+      "changePct": -0.7093,
+      "unit": "INR/kg",
+      "stale": true
     },
     "MCX_CRUDE": {
-      "price": 7538,
+      "price": 7513,
       "prevClose": 7529,
-      "changePct": 0.1195,
-      "unit": "INR/bbl"
+      "changePct": -0.2125,
+      "unit": "INR/bbl",
+      "stale": true
     },
     "MCX_COPPER": {
-      "price": 1149.2,
+      "price": 1153.3,
       "prevClose": 1144.5,
-      "changePct": 0.4107,
-      "unit": "INR/kg"
+      "changePct": 0.7689,
+      "unit": "INR/kg",
+      "stale": true
     },
     "MCX_NATGAS": {
-      "price": 324.9,
+      "price": 325.7,
       "prevClose": 330.6,
-      "changePct": -1.7241,
-      "unit": "INR/mmBtu"
+      "changePct": -1.4822,
+      "unit": "INR/mmBtu",
+      "stale": true
     },
     "USDINR": {
-      "price": 92.53,
-      "prevClose": 92.52,
-      "changePct": 0.0162,
+      "price": 92.36,
+      "prevClose": 92.3,
+      "changePct": 0.0703,
       "unit": "INR"
     },
     "COMEX_GOLD": {
-      "price": 3634.6,
-      "prevClose": 3677.9,
-      "changePct": -1.1773,
+      "price": 3643.4,
+      "prevClose": 3635.9,
+      "changePct": 0.2063,
       "unit": "USD/oz"
     },
     "COMEX_SILVER": {
-      "price": 42.29,
-      "prevClose": 43.14,
-      "changePct": -1.9796,
+      "price": 42.43,
+      "prevClose": 42.31,
+      "changePct": 0.2931,
       "unit": "USD/oz"
     },
     "WTI": {
-      "price": 81.81,
-      "prevClose": 80.69,
-      "changePct": 1.388,
+      "price": 81.85,
+      "prevClose": 81.67,
+      "changePct": 0.2204,
       "unit": "USD/bbl"
     },
     "BRENT": {
-      "price": 88.73,
-      "prevClose": 87.8,
-      "changePct": 1.0592,
+      "price": 88.71,
+      "prevClose": 88.59,
+      "changePct": 0.1355,
       "unit": "USD/bbl"
     },
     "HENRY_HUB": {
-      "price": 3.48,
-      "prevClose": 3.57,
-      "changePct": -2.4363,
+      "price": 3.49,
+      "prevClose": 3.5,
+      "changePct": -0.2286,
       "unit": "USD/mmBtu"
     },
     "COMEX_COPPER": {
-      "price": 5.5,
-      "prevClose": 5.45,
-      "changePct": 0.8807,
+      "price": 5.49,
+      "prevClose": 5.48,
+      "changePct": 0.2189,
       "unit": "USD/lb"
     },
     "MCX_ZINC": {
       "price": 355.8,
       "prevClose": 353.75,
       "changePct": 0.5795,
-      "unit": "INR/kg"
+      "unit": "INR/kg",
+      "stale": true
     },
     "MCX_LEAD": {
       "price": 192.45,
       "prevClose": 191.5,
       "changePct": 0.4961,
-      "unit": "INR/kg"
+      "unit": "INR/kg",
+      "stale": true
     },
     "MCX_ALUMINIUM": {
       "price": 294.25,
       "prevClose": 295.85,
       "changePct": -0.5408,
-      "unit": "INR/kg"
+      "unit": "INR/kg",
+      "stale": true
     },
     "MCX_NICKEL": {
       "price": 1423.4,
       "prevClose": 1426.6,
       "changePct": -0.2243,
-      "unit": "INR/kg"
+      "unit": "INR/kg",
+      "stale": true
     },
     "MCX_ELECTRICITY": {
       "price": 6060,
       "prevClose": 5971,
       "changePct": 1.4905,
-      "unit": "INR/MWh"
+      "unit": "INR/MWh",
+      "stale": true
     },
     "INDIAN_BASKET_CRUDE": {
       "price": 89.35,
@@ -116,35 +126,38 @@
       "price": 99.0225,
       "prevClose": 99.2075,
       "changePct": -0.1865,
-      "unit": "INR"
+      "unit": "INR",
+      "stale": true
     },
     "GBPINR": {
       "price": 118.23,
       "prevClose": 118.3125,
       "changePct": -0.0697,
-      "unit": "INR"
+      "unit": "INR",
+      "stale": true
     },
     "JPYINR": {
       "price": 57.1975,
       "prevClose": 57.1975,
       "changePct": 0,
-      "unit": "INR"
+      "unit": "INR",
+      "stale": true
     }
   },
   "derived": {
-    "importParityGoldINR": 108126,
-    "mcxComexGoldSpreadPct": 15.24,
-    "importParitySilverINR": 125809,
-    "mcxComexSilverSpreadPct": 18.47,
+    "importParityGoldINR": 108189,
+    "mcxComexGoldSpreadPct": 15.76,
+    "importParitySilverINR": 125993,
+    "mcxComexSilverSpreadPct": 19.33,
     "goldSilverRatio": 85.9
   },
   "warnings": [
     {
       "type": "PARITY_WEDGE_DIVERGENCE",
-      "detail": "Gold import-parity spread 15.24% vs silver 18.47% — 3.23pt gap exceeds 2pt tolerance. One metal's price feed (MCX or COMEX side) is likely stale or wrong.",
-      "goldSpreadPct": 15.24,
-      "silverSpreadPct": 18.47,
-      "deltaPts": 3.23
+      "detail": "Gold import-parity spread 15.76% vs silver 19.33% — 3.57pt gap exceeds 2pt tolerance. One metal's price feed (MCX or COMEX side) is likely stale or wrong.",
+      "goldSpreadPct": 15.76,
+      "silverSpreadPct": 19.33,
+      "deltaPts": 3.57
     }
   ]
 }
