@@ -59,6 +59,28 @@
     "priceAtPublish": 0
   },
   {
+    "type": "article",
+    "slug": "2026-12-21-mcx-close-21dec2026-natgas-selloff",
+    "href": "/articles/2026-12-21-mcx-close-21dec2026-natgas-selloff",
+    "title": "MCX Close 21Dec: NatGas Leads Selloff as Winter Demand Fades",
+    "description": "MCX Natural Gas slides 1.72% to ₹324.9/mmBtu amid Henry Hub weakness. Silver down 1.57%. COMEX fading confirms bearish overnight tone for Tuesday open.",
+    "excerpt": "Natural Gas led today's MCX selloff, closing ₹324.9/mmBtu, down 1.72% on the back of Henry Hub weakness as mild US weather eroded heating demand. Silver followed closely, closing ₹149,044/kg, down 1.5",
+    "date": "2026-12-20T18:30:00.000Z",
+    "edition": "evening-brief",
+    "tags": [
+      "MCX Close",
+      "Evening Brief",
+      "Natural Gas",
+      "Silver",
+      "Overnight Watch"
+    ],
+    "commodity": "multi",
+    "commodities": [
+      "multi"
+    ],
+    "priceAtPublish": 0
+  },
+  {
     "type": "research",
     "slug": "2026-12-19-weekly-catalyst",
     "href": "/research/2026-12-19-weekly-catalyst",
