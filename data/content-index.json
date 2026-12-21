@@ -20,6 +20,27 @@
     "commodity": ""
   },
   {
+    "type": "article",
+    "slug": "2026-12-21-mcx-stop-loss-strategy-sl-vs-slm",
+    "href": "/articles/2026-12-21-mcx-stop-loss-strategy-sl-vs-slm",
+    "title": "MCX Stop-Loss Strategy — Why SL-M Beats a Plain SL Order",
+    "description": "Master your MCX stop loss strategy: understand SL vs SL-M order mechanics in India and why market orders protect you when gaps attack your position.",
+    "excerpt": "Every trader refining an MCX stop loss strategy — SL vs SL-M order India — eventually learns the difference the hard way, through a gap-open that skipped their limit price entirely. SL orders carry a ",
+    "date": "2026-12-21",
+    "edition": "keyword-brief",
+    "tags": [
+      "macro",
+      "mcx",
+      "india",
+      "metals"
+    ],
+    "commodity": "macro",
+    "commodities": [
+      "macro"
+    ],
+    "priceAtPublish": 0
+  },
+  {
     "type": "research",
     "slug": "2026-12-19-weekly-catalyst",
     "href": "/research/2026-12-19-weekly-catalyst",
