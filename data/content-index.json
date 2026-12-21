@@ -1,5 +1,23 @@
 [
   {
+    "type": "article",
+    "slug": "2026-12-21-mcx-nat-gas-slides-2-11-as-winter-demand-fades",
+    "href": "/articles/2026-12-21-mcx-nat-gas-slides-2-11-as-winter-demand-fades",
+    "title": "MCX Nat Gas Slides 2.11% as Winter Demand Fades",
+    "description": "MCX Natural Gas ₹325/mmBtu, -2.11%. Henry Hub weakness amid mild US weather erodes heating demand. Watch ₹318 support into week close.",
+    "excerpt": "WHAT HAPPENED MCX Natural Gas has surrendered ₹7/mmBtu to close at ₹325.20, the session's sharpest loser at -2.11%, while NYMEX Henry Hub mirrors the decline at -1.63% to $3.52/mmBtu. The trigger is m",
+    "date": "2026-12-21T10:53:28.315Z",
+    "edition": "flash",
+    "tags": [
+      "MCX Nat Gas"
+    ],
+    "commodity": "MCX Nat Gas",
+    "commodities": [
+      "MCX Nat Gas"
+    ],
+    "priceAtPublish": 325
+  },
+  {
     "type": "brief",
     "slug": "edition-171",
     "href": "/briefs/edition-171",
