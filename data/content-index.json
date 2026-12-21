@@ -1,5 +1,25 @@
 [
   {
+    "type": "brief",
+    "slug": "edition-171",
+    "href": "/briefs/edition-171",
+    "title": "NatGas Drops 1.75% as Winter Warmth Chips Away at Demand Story",
+    "description": "Henry Hub and MCX NatGas both fell sharply as milder weather forecasts reduced heating demand expectations heading into the holiday week.",
+    "excerpt": "MCX Gold ₹125672 | Crude ₹7545 | USDINR ₹92.46 — Gold -0.04% | Crude +0.21% | Silver +0.38% Yesterday's Edge — Result: Edition #170 watched whether WTI would close above 80.67. Confirmed ✓, now at 81.",
+    "date": "2026-12-21T04:01:10.059Z",
+    "edition": "171",
+    "tags": [
+      "MCX NatGas",
+      "MCX Crude",
+      "Macro"
+    ],
+    "commodities": [
+      "MCX NatGas",
+      "MCX Crude"
+    ],
+    "commodity": ""
+  },
+  {
     "type": "research",
     "slug": "2026-12-19-weekly-catalyst",
     "href": "/research/2026-12-19-weekly-catalyst",
