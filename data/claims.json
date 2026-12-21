@@ -11,7 +11,7 @@
       "sample_period": "trailing 24 occurrences as of 2026-12-21",
       "n": 24,
       "source": "Computed from MCX Kite historical daily candles — reaction-day close vs. prior trading day close, absolute % move (scripts/compute-event-impact.mjs)",
-      "last_verified": "2026-12-21T11:13:21.160Z"
+      "last_verified": "2026-12-21T11:22:09.838Z"
     },
     {
       "claim_id": "eia_petroleum_status_report__crude",
@@ -24,7 +24,7 @@
       "sample_period": "trailing 24 occurrences as of 2026-12-21",
       "n": 24,
       "source": "Computed from MCX Kite historical daily candles — reaction-day close vs. prior trading day close, absolute % move (scripts/compute-event-impact.mjs)",
-      "last_verified": "2026-12-21T11:13:21.160Z"
+      "last_verified": "2026-12-21T11:22:09.838Z"
     },
     {
       "claim_id": "api_crude_inventories__crude",
@@ -37,7 +37,7 @@
       "sample_period": "trailing 24 occurrences as of 2026-12-21",
       "n": 24,
       "source": "Computed from MCX Kite historical daily candles — reaction-day close vs. prior trading day close, absolute % move (scripts/compute-event-impact.mjs)",
-      "last_verified": "2026-12-21T11:13:21.160Z"
+      "last_verified": "2026-12-21T11:22:09.838Z"
     },
     {
       "claim_id": "baker_hughes_rig_count__crude",
@@ -50,7 +50,7 @@
       "sample_period": "trailing 24 occurrences as of 2026-12-21",
       "n": 24,
       "source": "Computed from MCX Kite historical daily candles — reaction-day close vs. prior trading day close, absolute % move (scripts/compute-event-impact.mjs)",
-      "last_verified": "2026-12-21T11:13:21.160Z"
+      "last_verified": "2026-12-21T11:22:09.838Z"
     },
     {
       "claim_id": "baker_hughes_rig_count__natgas",
@@ -63,7 +63,7 @@
       "sample_period": "trailing 24 occurrences as of 2026-12-21",
       "n": 24,
       "source": "Computed from MCX Kite historical daily candles — reaction-day close vs. prior trading day close, absolute % move (scripts/compute-event-impact.mjs)",
-      "last_verified": "2026-12-21T11:13:21.160Z"
+      "last_verified": "2026-12-21T11:22:09.838Z"
     },
     {
       "claim_id": "cftc_cot_report__gold",
@@ -76,7 +76,7 @@
       "sample_period": "trailing 24 occurrences as of 2026-12-21",
       "n": 24,
       "source": "Computed from MCX Kite historical daily candles — reaction-day close vs. prior trading day close, absolute % move (scripts/compute-event-impact.mjs)",
-      "last_verified": "2026-12-21T11:13:21.160Z"
+      "last_verified": "2026-12-21T11:22:09.838Z"
     },
     {
       "claim_id": "cftc_cot_report__silver",
@@ -89,7 +89,7 @@
       "sample_period": "trailing 24 occurrences as of 2026-12-21",
       "n": 24,
       "source": "Computed from MCX Kite historical daily candles — reaction-day close vs. prior trading day close, absolute % move (scripts/compute-event-impact.mjs)",
-      "last_verified": "2026-12-21T11:13:21.160Z"
+      "last_verified": "2026-12-21T11:22:09.838Z"
     },
     {
       "claim_id": "cftc_cot_report__crude",
@@ -102,7 +102,7 @@
       "sample_period": "trailing 24 occurrences as of 2026-12-21",
       "n": 24,
       "source": "Computed from MCX Kite historical daily candles — reaction-day close vs. prior trading day close, absolute % move (scripts/compute-event-impact.mjs)",
-      "last_verified": "2026-12-21T11:13:21.160Z"
+      "last_verified": "2026-12-21T11:22:09.838Z"
     },
     {
       "claim_id": "cftc_cot_report__copper",
@@ -115,7 +115,7 @@
       "sample_period": "trailing 24 occurrences as of 2026-12-21",
       "n": 24,
       "source": "Computed from MCX Kite historical daily candles — reaction-day close vs. prior trading day close, absolute % move (scripts/compute-event-impact.mjs)",
-      "last_verified": "2026-12-21T11:13:21.160Z"
+      "last_verified": "2026-12-21T11:22:09.838Z"
     },
     {
       "claim_id": "cftc_cot_report__natgas",
@@ -128,7 +128,7 @@
       "sample_period": "trailing 24 occurrences as of 2026-12-21",
       "n": 24,
       "source": "Computed from MCX Kite historical daily candles — reaction-day close vs. prior trading day close, absolute % move (scripts/compute-event-impact.mjs)",
-      "last_verified": "2026-12-21T11:13:21.160Z"
+      "last_verified": "2026-12-21T11:22:09.838Z"
     },
     {
       "claim_id": "cftc_cot_report__zinc",
@@ -141,7 +141,7 @@
       "sample_period": "trailing 24 occurrences as of 2026-12-21",
       "n": 24,
       "source": "Computed from MCX Kite historical daily candles — reaction-day close vs. prior trading day close, absolute % move (scripts/compute-event-impact.mjs)",
-      "last_verified": "2026-12-21T11:13:21.160Z"
+      "last_verified": "2026-12-21T11:22:09.838Z"
     },
     {
       "claim_id": "cftc_cot_report__aluminium",
@@ -154,7 +154,7 @@
       "sample_period": "trailing 24 occurrences as of 2026-12-21",
       "n": 24,
       "source": "Computed from MCX Kite historical daily candles — reaction-day close vs. prior trading day close, absolute % move (scripts/compute-event-impact.mjs)",
-      "last_verified": "2026-12-21T11:13:21.160Z"
+      "last_verified": "2026-12-21T11:22:09.838Z"
     },
     {
       "claim_id": "cftc_cot_report__lead",
@@ -167,21 +167,8 @@
       "sample_period": "trailing 24 occurrences as of 2026-12-21",
       "n": 24,
       "source": "Computed from MCX Kite historical daily candles — reaction-day close vs. prior trading day close, absolute % move (scripts/compute-event-impact.mjs)",
-      "last_verified": "2026-12-21T11:13:21.160Z"
-    },
-    {
-      "claim_id": "cftc_cot_report__nickel",
-      "statement_template": "CFTC Commitment of Traders (COT) Report releases have historically moved MCX Nickel by an average of {avgAbsMovePct}% (max {maxAbsMovePct}%) in the following session, based on the last {n} occurrences.",
-      "values": {
-        "avgAbsMovePct": 1,
-        "maxAbsMovePct": 2.85,
-        "n": 24
-      },
-      "sample_period": "trailing 24 occurrences as of 2026-12-21",
-      "n": 24,
-      "source": "Computed from MCX Kite historical daily candles — reaction-day close vs. prior trading day close, absolute % move (scripts/compute-event-impact.mjs)",
-      "last_verified": "2026-12-21T11:13:21.160Z"
+      "last_verified": "2026-12-21T11:22:09.838Z"
     }
   ],
-  "generatedAt": "2026-12-21T11:13:25.863Z"
+  "generatedAt": "2026-12-21T11:22:17.348Z"
 }
