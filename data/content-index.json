@@ -21,6 +21,27 @@
   },
   {
     "type": "article",
+    "slug": "2026-12-22-mcx-historical-data-backtesting-india",
+    "href": "/articles/2026-12-22-mcx-historical-data-backtesting-india",
+    "title": "Where to Get MCX Historical Price Data for Backtesting in India",
+    "description": "Learn where to find MCX historical price data download for backtesting India strategies, with sources, formats, and data quality checks explained.",
+    "excerpt": "MCX historical price data download for backtesting India strategies is available through multiple official and third-party sources, each carrying different depth, granularity, and licensing terms. Und",
+    "date": "2026-12-22",
+    "edition": "keyword-brief",
+    "tags": [
+      "macro",
+      "mcx",
+      "india",
+      "metals"
+    ],
+    "commodity": "macro",
+    "commodities": [
+      "macro"
+    ],
+    "priceAtPublish": 0
+  },
+  {
+    "type": "article",
     "slug": "2026-12-21-mcx-nat-gas-slides-2-11-as-winter-demand-fades",
     "href": "/articles/2026-12-21-mcx-nat-gas-slides-2-11-as-winter-demand-fades",
     "title": "MCX Nat Gas Slides 2.11% as Winter Demand Fades",
