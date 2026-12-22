@@ -1,6 +1,27 @@
 [
   {
     "type": "hawk-scan",
+    "slug": "2026-12-22-mcx-silver-crashes-8-79-to-145885-kg-below-20-sma",
+    "href": "/articles/2026-12-22-mcx-silver-crashes-8-79-to-145885-kg-below-20-sma",
+    "title": "MCX Silver crashes 8.79% to ₹145885/kg—below 20-SMA",
+    "description": "MCX Silver ₹145885/kg, -8.79%. Gold -4.75%. COMEX Silver -1.97% session; GSR widens to ~87x.",
+    "excerpt": "TRIGGER MCX Silver has fallen 8.79% to ₹145,885/kg, breaching the 20-day simple moving average of ₹154,433 for the first time in this month-long cycle, while COMEX Silver declined 1.97% to $41.15/oz i",
+    "date": "2026-12-22T17:25:00.000Z",
+    "edition": "hawk-scan",
+    "tags": [
+      "MCX Silver",
+      "MCX Gold",
+      "MCX Copper",
+      "COMEX Silver"
+    ],
+    "commodity": "MCX Silver",
+    "commodities": [
+      "MCX Silver"
+    ],
+    "priceAtPublish": 145885
+  },
+  {
+    "type": "hawk-scan",
     "slug": "2026-12-22-mcx-silver-crashes-8-52-to-146-323-kg-breaks-week-support",
     "href": "/articles/2026-12-22-mcx-silver-crashes-8-52-to-146-323-kg-breaks-week-support",
     "title": "MCX Silver crashes 8.52% to ₹146,323/kg—breaks week support",
