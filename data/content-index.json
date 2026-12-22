@@ -105,6 +105,28 @@
   },
   {
     "type": "article",
+    "slug": "2026-12-22-mcx-close-22dec2026-silver-selloff",
+    "href": "/articles/2026-12-22-mcx-close-22dec2026-silver-selloff",
+    "title": "MCX Close 22Dec: Silver Leads Selloff, Crude Defies Gravity",
+    "description": "MCX Silver crashed 1.53% to ₹146,538/kg on structural demand weakness. Gold -0.50%. WTI crude surged 3.09% overnight. COMEX fading into US close.",
+    "excerpt": "Silver dominated the downside, closing ₹146,538/kg, down 1.53% — the session's largest decliner. Gold retreated 0.50% to ₹123,970/10g. COMEX Silver weakness (-0.93% currently) and structural demand he",
+    "date": "2026-12-21T18:30:00.000Z",
+    "edition": "evening-brief",
+    "tags": [
+      "MCX Close",
+      "Evening Brief",
+      "Silver",
+      "Gold",
+      "Crude Oil"
+    ],
+    "commodity": "multi",
+    "commodities": [
+      "multi"
+    ],
+    "priceAtPublish": 0
+  },
+  {
+    "type": "article",
     "slug": "2026-12-21-mcx-nat-gas-slides-2-11-as-winter-demand-fades",
     "href": "/articles/2026-12-21-mcx-nat-gas-slides-2-11-as-winter-demand-fades",
     "title": "MCX Nat Gas Slides 2.11% as Winter Demand Fades",
