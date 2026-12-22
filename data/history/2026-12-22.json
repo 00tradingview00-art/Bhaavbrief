@@ -1,36 +1,36 @@
 {
-  "generatedAt": "2026-12-22T18:05:22.458Z",
-  "generatedAtIST": "2026-12-22 23:35 IST",
+  "generatedAt": "2026-12-22T19:31:41.528Z",
+  "generatedAtIST": "2026-12-23 01:01 IST",
   "source": "kite+yahoo",
   "instruments": {
     "MCX_GOLD": {
-      "price": 123950,
+      "price": 123970,
       "prevClose": 124587,
-      "changePct": -0.5113,
+      "changePct": -0.4952,
       "unit": "INR/10g"
     },
     "MCX_SILVER": {
-      "price": 146194,
+      "price": 146538,
       "prevClose": 148818,
-      "changePct": -1.7632,
+      "changePct": -1.5321,
       "unit": "INR/kg"
     },
     "MCX_CRUDE": {
-      "price": 7834,
-      "prevClose": 7541,
-      "changePct": 3.8854,
+      "price": 7853,
+      "prevClose": 7848,
+      "changePct": 0.0637,
       "unit": "INR/bbl"
     },
     "MCX_COPPER": {
-      "price": 1146.15,
+      "price": 1148,
       "prevClose": 1149.4,
-      "changePct": -0.2828,
+      "changePct": -0.1218,
       "unit": "INR/kg"
     },
     "MCX_NATGAS": {
-      "price": 331.5,
-      "prevClose": 324.8,
-      "changePct": 2.0628,
+      "price": 332.4,
+      "prevClose": 332,
+      "changePct": 0.1205,
       "unit": "INR/mmBtu"
     },
     "USDINR": {
@@ -40,45 +40,45 @@
       "unit": "INR"
     },
     "COMEX_GOLD": {
-      "price": 3604.5,
+      "price": 3611.2,
       "prevClose": 3635.9,
-      "changePct": -0.8636,
+      "changePct": -0.6793,
       "unit": "USD/oz"
     },
     "COMEX_SILVER": {
-      "price": 41.26,
+      "price": 41.52,
       "prevClose": 41.93,
-      "changePct": -1.5981,
+      "changePct": -0.966,
       "unit": "USD/oz"
     },
     "WTI": {
-      "price": 84.28,
+      "price": 84.14,
       "prevClose": 81.94,
-      "changePct": 2.8557,
+      "changePct": 2.6849,
       "unit": "USD/bbl"
     },
     "BRENT": {
-      "price": 91.08,
+      "price": 91.1,
       "prevClose": 90.61,
-      "changePct": 0.5187,
+      "changePct": 0.5408,
       "unit": "USD/bbl"
     },
     "HENRY_HUB": {
       "price": 3.58,
       "prevClose": 3.5,
-      "changePct": 2.2578,
+      "changePct": 2.4293,
       "unit": "USD/mmBtu"
     },
     "COMEX_COPPER": {
-      "price": 5.45,
+      "price": 5.47,
       "prevClose": 5.42,
-      "changePct": 0.6832,
+      "changePct": 0.9878,
       "unit": "USD/lb"
     },
     "MCX_ZINC": {
-      "price": 354.6,
+      "price": 355.5,
       "prevClose": 355.55,
-      "changePct": -0.2672,
+      "changePct": -0.0141,
       "unit": "INR/kg"
     },
     "MCX_LEAD": {
@@ -88,9 +88,9 @@
       "unit": "INR/kg"
     },
     "MCX_ALUMINIUM": {
-      "price": 292.1,
+      "price": 291.95,
       "prevClose": 294.7,
-      "changePct": -0.8823,
+      "changePct": -0.9332,
       "unit": "INR/kg"
     },
     "MCX_NICKEL": {
@@ -100,9 +100,9 @@
       "unit": "INR/kg"
     },
     "MCX_ELECTRICITY": {
-      "price": 6055,
+      "price": 6057,
       "prevClose": 6052,
-      "changePct": 0.0496,
+      "changePct": 0.0826,
       "unit": "INR/MWh"
     },
     "INDIAN_BASKET_CRUDE": {
@@ -132,19 +132,19 @@
     }
   },
   "derived": {
-    "importParityGoldINR": 107671,
-    "mcxComexGoldSpreadPct": 15.12,
-    "importParitySilverINR": 123249,
-    "mcxComexSilverSpreadPct": 18.62,
-    "goldSilverRatio": 87.4
+    "importParityGoldINR": 107871,
+    "mcxComexGoldSpreadPct": 14.92,
+    "importParitySilverINR": 124025,
+    "mcxComexSilverSpreadPct": 18.15,
+    "goldSilverRatio": 87
   },
   "warnings": [
     {
       "type": "PARITY_WEDGE_DIVERGENCE",
-      "detail": "Gold import-parity spread 15.12% vs silver 18.62% — 3.5pt gap exceeds 2pt tolerance. One metal's price feed (MCX or COMEX side) is likely stale or wrong.",
-      "goldSpreadPct": 15.12,
-      "silverSpreadPct": 18.62,
-      "deltaPts": 3.5
+      "detail": "Gold import-parity spread 14.92% vs silver 18.15% — 3.23pt gap exceeds 2pt tolerance. One metal's price feed (MCX or COMEX side) is likely stale or wrong.",
+      "goldSpreadPct": 14.92,
+      "silverSpreadPct": 18.15,
+      "deltaPts": 3.23
     }
   ]
 }
