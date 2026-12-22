@@ -1,5 +1,26 @@
 [
   {
+    "type": "hawk-scan",
+    "slug": "2026-12-22-mcx-silver-crashes-8-52-to-146-323-kg-breaks-week-support",
+    "href": "/articles/2026-12-22-mcx-silver-crashes-8-52-to-146-323-kg-breaks-week-support",
+    "title": "MCX Silver crashes 8.52% to ₹146,323/kg—breaks week support",
+    "description": "MCX Silver ₹146,323/kg · −8.52% · PLUNGING. Gold −4.73%. Structural demand weakness in solar.",
+    "excerpt": "TRIGGER MCX Silver has fallen 8.52% to ₹146,323/kg, the sharpest single-day move in the past 20 days, as photovoltaic (PV) demand forecasts for 2026 contracted 19% to roughly 151 million oz—the Silver",
+    "date": "2026-12-22T10:35:00.520Z",
+    "edition": "hawk-scan",
+    "tags": [
+      "MCX Silver",
+      "MCX Gold",
+      "MCX Nat Gas",
+      "MCX Copper"
+    ],
+    "commodity": "MCX Silver",
+    "commodities": [
+      "MCX Silver"
+    ],
+    "priceAtPublish": 146323
+  },
+  {
     "type": "brief",
     "slug": "edition-172",
     "href": "/briefs/edition-172",
