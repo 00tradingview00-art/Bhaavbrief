@@ -812,3 +812,4 @@
 {"type":"generation_call","call":"consistency_check","promptVersion":null,"model":"claude-haiku-4-5-20251001","inputTokens":739,"outputTokens":194,"latencyMs":2343,"payloadHash":"16d189fb54cb761e","calledAt":"2026-12-22T04:01:31.586Z"}
 {"type":"generation_call","call":"arc_detection","promptVersion":null,"model":"claude-haiku-4-5-20251001","inputTokens":844,"outputTokens":177,"latencyMs":2285,"payloadHash":"dfbeb7bbb9262a26","calledAt":"2026-12-22T04:01:33.932Z"}
 {"type":"gate_run","edition":172,"briefPath":"content/briefs/edition-172.mdx","clean":false,"issueCount":3,"blockerCount":0,"warningCount":3,"hasInternalError":false,"durationMs":6744,"checkedAt":"2026-12-22T04:01:42.995Z"}
+{"type":"gate_run","edition":null,"briefPath":"content/articles/2026-12-22-mcx-close-22dec2026-silver-selloff.mdx","clean":false,"issueCount":1,"blockerCount":0,"warningCount":1,"hasInternalError":false,"durationMs":809,"checkedAt":"2026-12-22T20:59:00.606Z"}
