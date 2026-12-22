@@ -1,5 +1,25 @@
 [
   {
+    "type": "brief",
+    "slug": "edition-172",
+    "href": "/briefs/edition-172",
+    "title": "Silver Slides as Crude Inflation Fear Dims the Safe-Haven Case",
+    "description": "Silver fell as rising oil prices renewed inflation worries, denting demand for the metal's safe-harbour role.",
+    "excerpt": "MCX Gold ₹124313 | Crude ₹7551 | USDINR ₹92.58 — Gold -0.22% | Crude +0.13% | Silver -0.72% Yesterday's Edge — Result: Edition #171 watched whether MCX NATGAS would close above 330.6. Rejected ✗, now ",
+    "date": "2026-12-22T04:01:06.134Z",
+    "edition": "172",
+    "tags": [
+      "MCX Silver",
+      "MCX NatGas",
+      "Macro"
+    ],
+    "commodities": [
+      "MCX Silver",
+      "MCX NatGas"
+    ],
+    "commodity": ""
+  },
+  {
     "type": "article",
     "slug": "2026-12-21-mcx-nat-gas-slides-2-11-as-winter-demand-fades",
     "href": "/articles/2026-12-21-mcx-nat-gas-slides-2-11-as-winter-demand-fades",
