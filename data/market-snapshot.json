@@ -1,36 +1,36 @@
 {
-  "generatedAt": "2026-12-22T11:55:38.433Z",
-  "generatedAtIST": "2026-12-22 17:25 IST",
+  "generatedAt": "2026-12-22T18:05:22.458Z",
+  "generatedAtIST": "2026-12-22 23:35 IST",
   "source": "kite+yahoo",
   "instruments": {
     "MCX_GOLD": {
-      "price": 123801,
+      "price": 123950,
       "prevClose": 124587,
-      "changePct": -0.6309,
+      "changePct": -0.5113,
       "unit": "INR/10g"
     },
     "MCX_SILVER": {
-      "price": 145881,
+      "price": 146194,
       "prevClose": 148818,
-      "changePct": -1.9736,
+      "changePct": -1.7632,
       "unit": "INR/kg"
     },
     "MCX_CRUDE": {
-      "price": 7708,
+      "price": 7834,
       "prevClose": 7541,
-      "changePct": 2.2146,
+      "changePct": 3.8854,
       "unit": "INR/bbl"
     },
     "MCX_COPPER": {
-      "price": 1142.85,
+      "price": 1146.15,
       "prevClose": 1149.4,
-      "changePct": -0.5699,
+      "changePct": -0.2828,
       "unit": "INR/kg"
     },
     "MCX_NATGAS": {
-      "price": 336.5,
+      "price": 331.5,
       "prevClose": 324.8,
-      "changePct": 3.6022,
+      "changePct": 2.0628,
       "unit": "INR/mmBtu"
     },
     "USDINR": {
@@ -40,69 +40,69 @@
       "unit": "INR"
     },
     "COMEX_GOLD": {
-      "price": 3602.2,
+      "price": 3604.5,
       "prevClose": 3635.9,
-      "changePct": -0.9269,
+      "changePct": -0.8636,
       "unit": "USD/oz"
     },
     "COMEX_SILVER": {
-      "price": 41.15,
+      "price": 41.26,
       "prevClose": 41.93,
-      "changePct": -1.8485,
+      "changePct": -1.5981,
       "unit": "USD/oz"
     },
     "WTI": {
-      "price": 82.79,
+      "price": 84.28,
       "prevClose": 81.94,
-      "changePct": 1.0373,
+      "changePct": 2.8557,
       "unit": "USD/bbl"
     },
     "BRENT": {
-      "price": 89.79,
+      "price": 91.08,
       "prevClose": 90.61,
-      "changePct": -0.905,
+      "changePct": 0.5187,
       "unit": "USD/bbl"
     },
     "HENRY_HUB": {
-      "price": 3.63,
+      "price": 3.58,
       "prevClose": 3.5,
-      "changePct": 3.6582,
+      "changePct": 2.2578,
       "unit": "USD/mmBtu"
     },
     "COMEX_COPPER": {
-      "price": 5.44,
+      "price": 5.45,
       "prevClose": 5.42,
-      "changePct": 0.36,
+      "changePct": 0.6832,
       "unit": "USD/lb"
     },
     "MCX_ZINC": {
-      "price": 354.95,
+      "price": 354.6,
       "prevClose": 355.55,
-      "changePct": -0.1688,
+      "changePct": -0.2672,
       "unit": "INR/kg"
     },
     "MCX_LEAD": {
-      "price": 192.3,
+      "price": 192,
       "prevClose": 192.45,
-      "changePct": -0.0779,
+      "changePct": -0.2338,
       "unit": "INR/kg"
     },
     "MCX_ALUMINIUM": {
-      "price": 294.6,
+      "price": 292.1,
       "prevClose": 294.7,
-      "changePct": -0.0339,
+      "changePct": -0.8823,
       "unit": "INR/kg"
     },
     "MCX_NICKEL": {
-      "price": 1421,
+      "price": 1420,
       "prevClose": 1424.6,
-      "changePct": -0.2527,
+      "changePct": -0.3229,
       "unit": "INR/kg"
     },
     "MCX_ELECTRICITY": {
-      "price": 6050,
+      "price": 6055,
       "prevClose": 6052,
-      "changePct": -0.033,
+      "changePct": 0.0496,
       "unit": "INR/MWh"
     },
     "INDIAN_BASKET_CRUDE": {
@@ -132,19 +132,19 @@
     }
   },
   "derived": {
-    "importParityGoldINR": 107602,
-    "mcxComexGoldSpreadPct": 15.05,
-    "importParitySilverINR": 122920,
-    "mcxComexSilverSpreadPct": 18.68,
-    "goldSilverRatio": 87.5
+    "importParityGoldINR": 107671,
+    "mcxComexGoldSpreadPct": 15.12,
+    "importParitySilverINR": 123249,
+    "mcxComexSilverSpreadPct": 18.62,
+    "goldSilverRatio": 87.4
   },
   "warnings": [
     {
       "type": "PARITY_WEDGE_DIVERGENCE",
-      "detail": "Gold import-parity spread 15.05% vs silver 18.68% — 3.63pt gap exceeds 2pt tolerance. One metal's price feed (MCX or COMEX side) is likely stale or wrong.",
-      "goldSpreadPct": 15.05,
-      "silverSpreadPct": 18.68,
-      "deltaPts": 3.63
+      "detail": "Gold import-parity spread 15.12% vs silver 18.62% — 3.5pt gap exceeds 2pt tolerance. One metal's price feed (MCX or COMEX side) is likely stale or wrong.",
+      "goldSpreadPct": 15.12,
+      "silverSpreadPct": 18.62,
+      "deltaPts": 3.5
     }
   ]
 }
