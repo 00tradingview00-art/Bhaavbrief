@@ -104,7 +104,7 @@ export default function Page() {
         </p>
 
         <div style={infoBox}>
-          <strong>Short answer:</strong> The best time to trade MCX gold, silver, and crude oil is <strong>7:00 PM IST to the MCX close</strong>, which is 11:30 PM IST (11:55 PM from early November to mid-March). This is when the US market is open, COMEX and NYMEX volumes are at their highest, and Indian MCX prices have the tightest spreads and maximum liquidity. Base metals (Copper, Zinc, Lead) peak earlier: <strong>3:30 PM – 6:30 PM IST</strong> when LME Ring closes and US copper market opens.
+          <strong>Short answer:</strong> The best time to trade MCX gold, silver, and crude oil is <strong>7:00 PM IST to the MCX close</strong>, which is 11:30 PM IST (11:55 PM from early November to mid-March). This is when the US market is open, COMEX and NYMEX volumes are at their highest, and Indian MCX prices have the tightest spreads and maximum liquidity. Base metals (Copper, Zinc, Lead) peak earlier: <strong>4:00 PM – 7:00 PM IST</strong>, when the LME Ring sets its Official Prices in London and the US day begins.
         </div>
 
         <h2 style={h2}>The Two MCX Sessions</h2>
@@ -128,14 +128,14 @@ export default function Page() {
                 <td style={td}><strong>Morning</strong></td>
                 <td style={{ ...td, fontFamily: 'var(--font-sans)', fontSize: 13 }}>9:00 AM – 1:30 PM</td>
                 <td style={td}>Low–Medium</td>
-                <td style={td}>London open (1:30 PM), Asian carry-over</td>
+                <td style={td}>London open (12:30 PM; 1:30 PM late Oct–late Mar), Asian carry-over</td>
                 <td style={td}>Beginners, range trading, low-risk exposure</td>
               </tr>
               <tr style={{ background: '#FAFAF7' }}>
                 <td style={td}><strong>Afternoon</strong></td>
                 <td style={{ ...td, fontFamily: 'var(--font-sans)', fontSize: 13 }}>1:30 PM – 6:30 PM</td>
                 <td style={td}>Medium</td>
-                <td style={td}>London session, LME metals close (3:15 PM), base metal settlements</td>
+                <td style={td}>London session, LME Ring from 4:10 PM (5:10 PM late Oct–late Mar), base metal settlements</td>
                 <td style={td}>Copper, Zinc, Aluminium, Lead trades</td>
               </tr>
               <tr>
@@ -174,7 +174,7 @@ export default function Page() {
 
         <h3 style={h3}>MCX Base Metals (Copper, Zinc, Lead, Aluminium)</h3>
         <p style={prose}>
-          Peak window: <strong>3:15 PM – 6:30 PM IST</strong>. The London Metal Exchange (LME) ring closes at 3:15 PM IST — this is when official LME prices are set, which MCX base metal contracts directly reference. The second window is the US day, from about 7:30 PM IST (8:30 PM from early November to mid-March), when COMEX copper is busiest.
+          Peak window: <strong>4:00 PM – 7:00 PM IST</strong>. The London Metal Exchange (LME) sets its Official Prices, which MCX base metal prices follow, in the Ring at about 5:00–6:00 PM IST (6:00–7:00 PM from late October to late March). The second window is the US day, from about 7:30 PM IST (8:30 PM from early November to mid-March), when COMEX copper is busiest.
         </p>
 
         <h3 style={h3}>MCX Natural Gas</h3>

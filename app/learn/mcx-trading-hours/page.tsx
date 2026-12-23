@@ -81,7 +81,7 @@ function faqSchema(closeLabel: string, finalWindowStart: string, eiaWindow: stri
       {
         '@type': 'Question',
         name: 'What time does LME session affect MCX copper and zinc?',
-        acceptedAnswer: { '@type': 'Answer', text: 'The London Metal Exchange (LME) has two key sessions: Ring session (official price) at 12:00–5:00 PM London time = 4:30–9:30 PM IST; LME Select electronic session runs around the clock. The LME afternoon pricing session (roughly 3:00 PM London = 8:30 PM IST) sets official LME closing prices that MCX copper and zinc reference. Most LME-driven action on MCX copper and zinc happens in the 2:00–6:00 PM IST window (European morning) and again 8:00–9:30 PM IST (LME close).' },
+        acceptedAnswer: { '@type': 'Answer', text: 'The London Metal Exchange (LME) Ring trades from 11:40 AM to 5:00 PM London time, which is 4:10–9:30 PM IST (5:10–10:30 PM from late October to late March, when UK clocks are back). Official Prices come from the second Ring, at about 5:00–6:00 PM IST (6:00–7:00 PM in that winter period). Closing prices, which MCX copper and zinc traders watch, are set electronically between about 8:20 and 9:30 PM IST (9:20–10:30 PM in winter). LMEselect, the electronic market, runs from 5:30 AM to 11:30 PM IST (6:30 AM to 12:30 AM in winter).' },
       },
       {
         '@type': 'Question',
@@ -127,7 +127,7 @@ export default function Page() {
     { time: '9:00–9:15 AM', label: 'MCX Open', activity: 'Volatile open — orders from overnight accumulate. Spreads wide.', quality: 'Avoid', qColor: '#C0392B' },
     { time: '9:15–11:00 AM', label: 'Morning Active', activity: 'Indian macro data, SEBI/RBI news, early trade. Active for all contracts.', quality: 'Good', qColor: '#2E6E3B' },
     { time: '11:00 AM–2:00 PM', label: 'Morning Quiet', activity: 'Low volume. European markets not fully active. Wider spreads.', quality: 'Moderate', qColor: '#7A6000' },
-    { time: '2:00–6:00 PM', label: 'LME Session', activity: 'Best window for Copper, Zinc, Nickel, Lead. LME afternoon pricing at ~8:30 PM IST.', quality: 'Good (metals)', qColor: '#2E6E3B' },
+    { time: '2:00–6:00 PM', label: 'LME Session', activity: 'Best window for Copper, Zinc, Nickel, Lead. LME Official Prices ~5:00–6:00 PM IST (an hour later in UK winter).', quality: 'Good (metals)', qColor: '#2E6E3B' },
     { time: '4:30–7:00 PM', label: 'Pre-US Quiet', activity: 'European morning active, US not open. Moderate volume on gold.', quality: 'Moderate', qColor: '#7A6000' },
     { time: `7:00–${closeLabel}`, label: 'COMEX/NYMEX Session ★', activity: `PEAK WINDOW. COMEX gold + silver + NYMEX crude all active. EIA data ~${eiaWindow} Wed. Best liquidity, tightest spreads.`, quality: 'Best', qColor: '#C8720A' },
     { time: `${finalWindowStart}–${closeLabel}`, label: 'MCX Close', activity: 'Final 30 min. Volume drops. Settlement approaching. Square off open positions.', quality: 'Caution', qColor: '#7A6000' },
@@ -138,7 +138,7 @@ export default function Page() {
     { commodity: 'MCX Silver Micro / Mini', best: `7:00–${closeLabel} IST`, driver: 'COMEX New York', note: 'More volatile than gold — especially 8–10 PM' },
     { commodity: 'MCX Crude Oil Mini', best: '7:30–9:30 PM IST', driver: 'NYMEX WTI open', note: `EIA inventory: every Wednesday ${eiaWindow}` },
     { commodity: 'MCX Natural Gas Mini', best: '7:30–9:00 PM IST', driver: 'NYMEX Natural Gas', note: `EIA storage: every Thursday ${eiaWindow}` },
-    { commodity: 'MCX Copper Mini', best: '2:00–6:00 PM + 8–9:30 PM IST', driver: 'LME London', note: 'LME official close ~8:30 PM IST' },
+    { commodity: 'MCX Copper Mini', best: '2:00–6:00 PM + 8:20–9:30 PM IST', driver: 'LME London', note: 'LME closing prices set 8:20–9:30 PM; an hour later late Oct–late Mar' },
     { commodity: 'MCX Zinc / Lead / Nickel', best: '2:00–6:00 PM IST', driver: 'LME London', note: 'European morning session peak' },
     { commodity: 'MCX Aluminium', best: '2:00–5:30 PM IST', driver: 'LME London', note: 'China production data also key driver' },
   ]

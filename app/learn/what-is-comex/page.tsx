@@ -208,7 +208,7 @@ export default function Page() {
             <tbody>
               {[
                 { session: 'Overnight and Asia', time: 'After settlement – 9:00 AM IST', what: 'Lower COMEX volume. China and Japan trading affects metals lightly. Daily break 2:30–3:30 AM IST (3:30–4:30 AM Nov to mid-Mar).', impact: 'Moves while MCX is shut show up in the MCX open' },
-                { session: 'London open', time: '1:30 PM – 5:30 PM IST', what: 'European banks enter. LME metals trade. Volume rises on gold.', impact: 'MCX base metals (copper, zinc) move most' },
+                { session: 'London open', time: '12:30 PM – 5:30 PM IST (1:30 – 6:30 PM late Oct to late Mar)', what: 'European banks enter. LME Ring trading starts at 4:10 PM IST (5:10 PM in UK winter). Volume rises on gold.', impact: 'MCX base metals (copper, zinc) move most' },
                 { session: 'US trading hours', time: '6:00 PM – 11:00 PM IST (7:00 PM – 12:00 AM Nov to mid-Mar)', what: 'US morning. Major data released, volume at its highest.', impact: 'MCX gold and silver peak volatility. Major moves happen here.' },
                 { session: 'COMEX daily settlement', time: '11:00 PM IST (12:00 AM Nov to mid-Mar)', what: 'Official gold settlement price is set at 1:30 PM US Eastern. Electronic trading continues.', impact: 'MCX closes at 11:30 PM IST, after this settlement. From early November to mid-March it closes at 11:55 PM, just before it' },
               ].map((r, i) => (
