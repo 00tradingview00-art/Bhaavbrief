@@ -19,6 +19,7 @@ import path from 'path'
 import { execFileSync } from 'child_process'
 import { fileURLToPath } from 'url'
 import { escapeBareLessThan } from './lib/mdxSafe.mjs'
+import { checkDutyFacts, loadDutyConstants } from './lib/dutyFactsCheck.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT      = path.join(__dirname, '..')
@@ -304,6 +305,16 @@ async function main() {
   const commodityContext = getCommodityContext(chosen.commodity)
   console.log(`  Calling Claude Sonnet for "${chosen.targetTitle}"...`)
   const { description, body } = await generateArticle(chosen, commodityContext)
+
+  // Duty facts gate. These articles are committed without CI (test.yml skips
+  // content-only pushes), so a stale gold/silver duty rate has to be stopped
+  // here. Nothing is written on failure, so the keyword stays uncovered and is
+  // tried again on a later run.
+  const dutyIssues = checkDutyFacts([chosen.targetTitle, description, body].join('\n'), loadDutyConstants(ROOT))
+  if (dutyIssues.length) {
+    for (const issue of dutyIssues) console.error(`  ${issue}`)
+    throw new Error(`${dutyIssues.length} stale duty statement(s) — article not saved`)
+  }
 
   // Save
   saveArticle(chosen, description, body)
