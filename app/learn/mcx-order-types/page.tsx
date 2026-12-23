@@ -86,7 +86,7 @@ const FAQ_SCHEMA = {
     {
       '@type': 'Question',
       name: 'Can I place MCX orders after market hours?',
-      acceptedAnswer: { '@type': 'Answer', text: 'Most brokers allow After Market Orders (AMO) on MCX — orders placed between 11:45 PM and 8:45 AM that execute at MCX open (9:00 AM). AMOs are useful if you know you want to trade the morning open but cannot be at your terminal at 9 AM. However, AMO prices can be significantly different from the previous night\'s close if global markets moved overnight (COMEX, NYMEX). Always set a limit AMO (not a market AMO) to avoid paying the wrong price at open.' },
+      acceptedAnswer: { '@type': 'Answer', text: 'Most brokers allow After Market Orders (AMO) on MCX — orders placed between the MCX close (11:30 PM IST, or 11:55 PM from early November to mid-March) and the next open, that execute at MCX open (9:00 AM). Each broker sets its own AMO window. AMOs are useful if you know you want to trade the morning open but cannot be at your terminal at 9 AM. However, AMO prices can be significantly different from the previous night\'s close if global markets moved overnight (COMEX, NYMEX). Always set a limit AMO (not a market AMO) to avoid paying the wrong price at open.' },
     },
   ],
 }
