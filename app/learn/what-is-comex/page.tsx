@@ -210,7 +210,7 @@ export default function Page() {
                 { session: 'Asian overnight', time: '11:00 PM – 9:00 AM IST', what: 'Low COMEX volume. China, Japan trading affects metals but lightly.', impact: 'Thin MCX overnight session (if open)' },
                 { session: 'London open', time: '1:30 PM – 5:30 PM IST', what: 'European banks enter. LME metals trade. Volume rises on gold.', impact: 'MCX base metals (copper, zinc) move most' },
                 { session: 'COMEX open (main)', time: '7:00 PM – 11:30 PM IST', what: 'US regular session opens. Maximum volume. US data released here.', impact: 'MCX gold and silver peak volatility. Major moves happen here.' },
-                { session: 'COMEX close', time: '11:30 PM IST', what: 'COMEX regular session closes. Electronic continues but thin.', impact: 'MCX closes at 11:30 PM IST (same window)' },
+                { session: 'COMEX close', time: '11:30 PM IST', what: 'COMEX regular session closes. Electronic continues but thin.', impact: 'MCX closes at 11:30 PM IST (11:55 PM from early November to mid-March)' },
               ].map((r, i) => (
                 <tr key={i} style={{ background: i === 2 ? '#FFFBF5' : i % 2 === 0 ? 'white' : '#FAFAF7' }}>
                   <td style={{ ...td, fontWeight: i === 2 ? 600 : 400 }}>{r.session}</td>
@@ -223,7 +223,7 @@ export default function Page() {
           </table>
         </div>
         <div style={infoBox}>
-          <strong>Key insight:</strong> MCX closes at 11:30 PM IST and reopens at 9:00 AM IST the next morning. During those 9.5 hours, COMEX is still trading. Whatever happens on COMEX overnight — US data, Fed speeches, geopolitical events — is fully priced in by the time MCX opens. That is why the MCX opening price is rarely the same as the previous closing price.
+          <strong>Key insight:</strong> MCX closes at 11:30 PM IST (11:55 PM from early November to mid-March) and reopens at 9:00 AM IST the next morning. During that gap of more than nine hours, COMEX is still trading. Whatever happens on COMEX overnight — US data, Fed speeches, geopolitical events — is fully priced in by the time MCX opens. That is why the MCX opening price is rarely the same as the previous closing price.
         </div>
 
         <h2 style={h2}>What Moves COMEX Gold?</h2>

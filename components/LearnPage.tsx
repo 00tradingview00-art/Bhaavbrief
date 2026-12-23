@@ -67,7 +67,7 @@ function buildArticles(specs: ContractSpecs | null): Article[] {
           Multi Commodity Exchange of India (MCX) is India&apos;s largest commodity derivatives exchange. Founded in 2003 and regulated by SEBI since 2015, it lets traders, hedgers, and investors trade standardised futures contracts on commodities — from gold and crude oil to copper and natural gas.
         </p>
         <InfoBox title="Scale">
-          MCX handles over 98% of India&apos;s commodity futures volume, with daily turnover routinely crossing ₹50,000 crore. It runs from 9 AM to 11:30 PM IST — giving Indian traders access to US and European commodity market moves in real time.
+          MCX handles over 98% of India&apos;s commodity futures volume, with daily turnover routinely crossing ₹50,000 crore. It runs from 9 AM to 11:30 PM IST (11:55 PM from early November to mid-March) — giving Indian traders access to US and European commodity market moves in real time.
         </InfoBox>
         <p style={{ fontSize: 15, color: 'var(--ink-2)', lineHeight: 1.8, marginBottom: 20 }}>
           Unlike buying shares of a company, on MCX you trade a <em>futures contract</em> — a legally binding agreement to buy or sell a fixed quantity of a commodity at a pre-agreed price on a future date. The quantity per contract is called the <strong>lot size</strong>. Most retail traders never take physical delivery; they square off their position before expiry.
@@ -477,7 +477,7 @@ function buildArticles(specs: ContractSpecs | null): Article[] {
             ['Regulator',         'SEBI',                            'SEBI'],
             ['Market share',      '~98% of Indian commodity volume', 'New — building liquidity'],
             ['Lot size',          '1 kg (Gold), 100g (Gold Mini)',   '1 kg (standard)'],
-            ['Trading hours',     '9 AM – 11:30 PM IST',            '9 AM – 5 PM IST (equity hours)'],
+            ['Trading hours',     '9 AM – 11:30 PM IST (11:55 PM early Nov to mid-Mar)', '9 AM – 5 PM IST (equity hours)'],
             ['Margin',            'Higher (MCX SPAN framework)',     'Lower — competitive launch pricing'],
             ['Settlement',        'INR cash or physical delivery',   'INR cash settlement'],
             ['Existing account',  'Need separate commodity account', 'Works with existing equity demat'],

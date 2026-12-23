@@ -266,7 +266,7 @@ export default function Page() {
           </table>
         </div>
         <p style={{ fontSize: 13, color: '#8A8A7A', marginBottom: 28 }}>
-          Note: CO and BO availability varies by broker. Both are intraday-only and are auto-squared off before MCX close (usually 20–30 minutes before 11:30 PM). Not available in the last 20–30 minutes of the MCX session.
+          Note: CO and BO availability varies by broker. Both are intraday-only and are auto-squared off before MCX close (usually 20–30 minutes before the 11:30 PM IST close, or before 11:55 PM from early November to mid-March). Not available in the last 20–30 minutes of the MCX session.
         </p>
 
         <h2 style={h2}>Frequently Asked Questions</h2>

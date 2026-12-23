@@ -47,7 +47,7 @@ const FAQ_SCHEMA = {
     {
       '@type': 'Question',
       name: 'What is the best time to trade MCX gold in India?',
-      acceptedAnswer: { '@type': 'Answer', text: 'The best time to trade MCX gold is between 7:00 PM and 11:30 PM IST. This is when the US market is open, US economic data is released, and COMEX (the global gold benchmark) sees its highest volume. MCX gold volume jumps sharply after 7 PM — spreads tighten, liquidity is maximum, and price discovery is most accurate. During the morning session (9 AM–1 PM), MCX gold volume is lower and prices often drift without direction until the London fixing at ~1:30 PM IST.' },
+      acceptedAnswer: { '@type': 'Answer', text: 'The best time to trade MCX gold is between 7:00 PM IST and the MCX close, which is 11:30 PM IST (11:55 PM from early November to mid-March). This is when the US market is open, US economic data is released, and COMEX (the global gold benchmark) sees its highest volume. MCX gold volume jumps sharply after 7 PM — spreads tighten, liquidity is maximum, and price discovery is most accurate. During the morning session (9 AM–1 PM), MCX gold volume is lower and prices often drift without direction until the London fixing at ~1:30 PM IST.' },
     },
     {
       '@type': 'Question',
@@ -67,7 +67,7 @@ const FAQ_SCHEMA = {
     {
       '@type': 'Question',
       name: 'What time does MCX close?',
-      acceptedAnswer: { '@type': 'Answer', text: 'MCX closes at 11:30 PM IST during Indian Standard Time (November to March when US is on standard time, MCX extends to 11:55 PM to maintain the overlap with COMEX closing). Agricultural commodities close at 5:00 PM IST. Non-agricultural commodities (gold, silver, crude, copper, etc.) trade until 11:30 PM or 11:55 PM. MCX opens at 9:00 AM IST every weekday (Monday–Friday).' },
+      acceptedAnswer: { '@type': 'Answer', text: 'Non-agricultural commodities (gold, silver, crude, copper, etc.) close at 11:30 PM IST while US daylight saving is on (mid-March to early November) and at 11:55 PM IST for the rest of the year. Agricultural commodities close at 5:00 PM IST. MCX opens at 9:00 AM IST every weekday (Monday–Friday).' },
     },
   ],
 }
@@ -104,12 +104,12 @@ export default function Page() {
         </p>
 
         <div style={infoBox}>
-          <strong>Short answer:</strong> The best time to trade MCX gold, silver, and crude oil is <strong>7:00 PM – 11:30 PM IST</strong>. This is when the US market is open, COMEX and NYMEX volumes are at their highest, and Indian MCX prices have the tightest spreads and maximum liquidity. Base metals (Copper, Zinc, Lead) peak earlier: <strong>3:30 PM – 6:30 PM IST</strong> when LME Ring closes and US copper market opens.
+          <strong>Short answer:</strong> The best time to trade MCX gold, silver, and crude oil is <strong>7:00 PM IST to the MCX close</strong>, which is 11:30 PM IST (11:55 PM from early November to mid-March). This is when the US market is open, COMEX and NYMEX volumes are at their highest, and Indian MCX prices have the tightest spreads and maximum liquidity. Base metals (Copper, Zinc, Lead) peak earlier: <strong>3:30 PM – 6:30 PM IST</strong> when LME Ring closes and US copper market opens.
         </div>
 
         <h2 style={h2}>The Two MCX Sessions</h2>
         <p style={prose}>
-          MCX trades from <strong>9:00 AM to 11:30 PM IST</strong> — a 14.5-hour window for non-agricultural commodities. But not all hours are equal. The session splits into two distinct phases with very different characteristics.
+          MCX trades from <strong>9:00 AM to 11:30 PM IST</strong> (11:55 PM from early November to mid-March) — a window of about 14.5 to 15 hours for non-agricultural commodities. But not all hours are equal. The session splits into two distinct phases with very different characteristics.
         </p>
 
         <div style={{ overflowX: 'auto', marginBottom: 28 }}>
@@ -140,7 +140,7 @@ export default function Page() {
               </tr>
               <tr>
                 <td style={td}><strong>Evening (Power Session)</strong></td>
-                <td style={{ ...td, fontFamily: 'var(--font-sans)', fontSize: 13 }}>6:30 PM – 11:30 PM</td>
+                <td style={{ ...td, fontFamily: 'var(--font-sans)', fontSize: 13 }}>6:30 PM – MCX close</td>
                 <td style={td}><strong>High</strong></td>
                 <td style={td}>COMEX/NYMEX open, US data, Fed commentary</td>
                 <td style={td}>Gold, Silver, Crude — maximum liquidity and movement</td>
@@ -218,7 +218,7 @@ export default function Page() {
         <div style={warnBox}>
           <strong>Avoid trading during these periods:</strong>
           <ul style={{ margin: '12px 0 0', padding: '0 0 0 20px', lineHeight: 2 }}>
-            <li><strong>Last 15 minutes before MCX close (11:15–11:30 PM):</strong> Spreads widen, forced squareoffs happen, price moves are erratic</li>
+            <li><strong>Last 15 minutes before MCX close (11:15–11:30 PM, or 11:40–11:55 PM from early November to mid-March):</strong> Spreads widen, forced squareoffs happen, price moves are erratic</li>
             <li><strong>Within 5 minutes of a major US data release:</strong> Slippage is extreme — prices gap 0.5–2% in seconds</li>
             <li><strong>Within 3 days of contract expiry:</strong> Near-month volumes collapse, spreads widen, execution is poor</li>
             <li><strong>Indian market holidays:</strong> MCX is closed on Indian national holidays even though COMEX trades</li>

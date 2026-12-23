@@ -218,7 +218,7 @@ export default function Page() {
 
         <h2 style={h2}>Trading hours and margin</h2>
         <p style={prose}>
-          MCX Electricity trades on the same session as every other MCX commodity — 9:00 AM to 11:30 PM IST on weekdays (extended to 11:55 PM during the US daylight-saving window). Margin is set at <strong>10% of contract value, or SPAN, whichever is higher</strong> — a simpler rule than the tiered SPAN ranges used for gold or crude, but one that can still move meaningfully if the IEX DAM price becomes volatile (heatwaves, coal shortages, or grid stress can all widen the effective margin overnight).
+          MCX Electricity trades on the same session as every other MCX commodity — 9:00 AM to 11:30 PM IST on weekdays (extended to 11:55 PM from early November to mid-March, when US daylight saving is off). Margin is set at <strong>10% of contract value, or SPAN, whichever is higher</strong> — a simpler rule than the tiered SPAN ranges used for gold or crude, but one that can still move meaningfully if the IEX DAM price becomes volatile (heatwaves, coal shortages, or grid stress can all widen the effective margin overnight).
         </p>
 
         <h2 style={h2}>No options — yet</h2>

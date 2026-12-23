@@ -78,7 +78,7 @@ const FAQ_SCHEMA = {
     {
       '@type': 'Question',
       name: 'What is the difference between NSE Gold Futures and MCX Gold?',
-      acceptedAnswer: { '@type': 'Answer', text: 'MCX Gold has ~98% market share, deeper liquidity, tighter spreads, and trades until 11:30 PM IST (capturing US market moves). NSE Gold Futures launched in November 2023 with lower margin requirements and work with existing equity demat accounts, but have thinner liquidity than MCX. Most active traders should use MCX Gold; NSE Gold suits traders who already have an equity account and trade only during day hours.' },
+      acceptedAnswer: { '@type': 'Answer', text: 'MCX Gold has ~98% market share, deeper liquidity, tighter spreads, and trades until 11:30 PM IST (11:55 PM from early November to mid-March), capturing US market moves. NSE Gold Futures launched in November 2023 with lower margin requirements and work with existing equity demat accounts, but have thinner liquidity than MCX. Most active traders should use MCX Gold; NSE Gold suits traders who already have an equity account and trade only during day hours.' },
     },
     {
       '@type': 'Question',
@@ -184,7 +184,7 @@ const MORE_GUIDES = [
   },
   {
     title: 'MCX Trading Hours India 2026',
-    desc: 'MCX is open 9:00 AM to 11:30 PM IST — not 5 PM like the stock market. Session quality guide, best windows by commodity, EIA timing, and when NOT to trade.',
+    desc: 'MCX is open 9:00 AM to 11:30 PM IST (11:55 PM early Nov to mid-Mar) — not 5 PM like the stock market. Session quality guide, best windows by commodity, EIA timing, and when NOT to trade.',
     href: '/learn/mcx-trading-hours',
     tag: 'Beginner',
   },

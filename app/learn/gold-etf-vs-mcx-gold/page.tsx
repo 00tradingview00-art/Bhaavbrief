@@ -177,7 +177,7 @@ export default function Page() {
                 ['Tax (loss)',           'Carry forward 8 years (business loss)',      'Carry forward 8 years (capital loss)'],
                 ['Account needed',       'MCX commodity trading account',              'Demat (ETF) or none (Gold FoF via MF)'],
                 ['SIP possible',         'No',                                         'Yes — Gold FoF from ₹500/month'],
-                ['Trading hours',        '9 AM – 11:30 PM IST (US market hours)',      '9:15 AM – 3:30 PM IST (NSE hours)'],
+                ['Trading hours',        '9 AM – 11:30 PM IST (11:55 PM early Nov to mid-Mar), covering US market hours', '9:15 AM – 3:30 PM IST (NSE hours)'],
                 ['Daily monitoring',     'Required (margin calls, MTM settlement)',    'Not required'],
                 ['Physical delivery',    'Possible at expiry (compulsory if held)',    'Not available (paper gold)'],
                 ['Dividend / interest',  'None',                                       'None (SGB gives 2.5% p.a. — see below)'],

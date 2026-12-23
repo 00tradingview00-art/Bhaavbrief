@@ -94,7 +94,7 @@ export const LEARN_CARDS: Record<string, CardDef> = {
     bullets: [
       "India's largest commodity derivatives exchange",
       'Regulated by SEBI since 2015',
-      'Trades 9:00 AM – 11:30 PM IST (Mon–Fri)',
+      'Trades 9 AM – 11:30 PM IST, 11:55 in Nov–Mar (Mon–Fri)',
       "98% of India's commodity futures volume",
       'Daily turnover: ₹50,000+ crore',
       'Commodities: Gold, Silver, Crude, NatGas, Copper, Aluminium, Zinc, Lead, Nickel',

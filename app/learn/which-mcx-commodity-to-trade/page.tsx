@@ -61,7 +61,7 @@ const FAQ_SCHEMA = {
     {
       '@type': 'Question',
       name: 'Which MCX commodity is best for beginners in India?',
-      acceptedAnswer: { '@type': 'Answer', text: 'For beginners with under ₹50,000: MCX Crude Oil Mini (10 barrels). Reasons: lowest margin (₹3,000–5,000), smallest P&L per 1% move (₹710), excellent liquidity especially in evening session, clear news drivers (OPEC, EIA weekly inventory). For beginners with ₹75,000–1,50,000: MCX Gold Mini (100g). Reasons: most liquid MCX contract, tracks COMEX gold cleanly, well-understood by most Indian traders, 9 AM–11:30 PM MCX trading window. Avoid for beginners: MCX Silver (too volatile), Natural Gas (extreme volatility), and standard contracts (oversized for retail capital).' },
+      acceptedAnswer: { '@type': 'Answer', text: 'For beginners with under ₹50,000: MCX Crude Oil Mini (10 barrels). Reasons: lowest margin (₹3,000–5,000), smallest P&L per 1% move (₹710), excellent liquidity especially in evening session, clear news drivers (OPEC, EIA weekly inventory). For beginners with ₹75,000–1,50,000: MCX Gold Mini (100g). Reasons: most liquid MCX contract, tracks COMEX gold cleanly, well-understood by most Indian traders, MCX trading window from 9 AM to 11:30 PM IST (11:55 PM from early November to mid-March). Avoid for beginners: MCX Silver (too volatile), Natural Gas (extreme volatility), and standard contracts (oversized for retail capital).' },
     },
     {
       '@type': 'Question',
@@ -81,7 +81,7 @@ const FAQ_SCHEMA = {
     {
       '@type': 'Question',
       name: 'What time should I trade MCX?',
-      acceptedAnswer: { '@type': 'Answer', text: 'The best MCX trading window depends on which commodity you trade. For Crude Oil Mini: 7:30–9:30 PM IST (NYMEX open, highest volume, tightest spreads; EIA data at 8:00–8:30 PM IST on Wednesdays). For Gold Mini: 7:30–11:30 PM IST (COMEX peak volume; US economic data releases). For Copper/Zinc: 2:00–6:00 PM IST (LME afternoon session peak). Morning session (9:00–11:00 AM IST) is active for all contracts at MCX open, but spreads are wider than the evening window. Avoid trading MCX between 12–5 PM IST — this is the low-volume lunch/afternoon lull with wider spreads and slower moves.' },
+      acceptedAnswer: { '@type': 'Answer', text: 'The best MCX trading window depends on which commodity you trade. For Crude Oil Mini: 7:30–9:30 PM IST (NYMEX open, highest volume, tightest spreads; EIA data at 8:00–8:30 PM IST on Wednesdays). For Gold Mini: 7:30 PM IST until the MCX close (COMEX peak volume; US economic data releases; MCX closes at 11:30 PM IST, or 11:55 PM from early November to mid-March). For Copper/Zinc: 2:00–6:00 PM IST (LME afternoon session peak). Morning session (9:00–11:00 AM IST) is active for all contracts at MCX open, but spreads are wider than the evening window. Avoid trading MCX between 12–5 PM IST — this is the low-volume lunch/afternoon lull with wider spreads and slower moves.' },
     },
     {
       '@type': 'Question',
@@ -171,11 +171,11 @@ export default function Page() {
               {[
                 { name: 'Crude Oil Mini', capital: '₹8,000–15,000', pnl: '~₹710', vol: 'Medium–High', session: '7:30–9:30 PM (EIA Wed 8 PM)', beginner: 'Yes ✓', beginnerColor: '#2E6E3B' },
                 { name: 'Natural Gas Mini', capital: '₹10,000–18,000', pnl: '~₹750', vol: 'Very High ⚠', session: '7:30–9:30 PM', beginner: 'No', beginnerColor: '#C0392B' },
-                { name: 'Silver Micro', capital: '₹15,000–20,000', pnl: '~₹2,470', vol: 'High', session: '7:00–11:30 PM', beginner: 'Moderate', beginnerColor: '#7A6000' },
+                { name: 'Silver Micro', capital: '₹15,000–20,000', pnl: '~₹2,470', vol: 'High', session: '7:00 PM – MCX close', beginner: 'Moderate', beginnerColor: '#7A6000' },
                 { name: 'Copper Mini', capital: '₹18,000–25,000', pnl: '~₹3,300', vol: 'Low–Medium', session: '2:00–6:00 PM (LME)', beginner: 'Yes ✓', beginnerColor: '#2E6E3B' },
                 { name: 'Zinc Mini', capital: '₹15,000–20,000', pnl: '~₹2,000', vol: 'Low–Medium', session: '2:00–6:00 PM (LME)', beginner: 'Yes ✓', beginnerColor: '#2E6E3B' },
-                { name: 'Gold Mini', capital: '₹1,00,000–1,25,000', pnl: '~₹15,200', vol: 'Low–Medium', session: '7:00–11:30 PM (COMEX)', beginner: 'Yes ✓ (with capital)', beginnerColor: '#2E6E3B' },
-                { name: 'Silver Mini', capital: '₹50,000–70,000', pnl: '~₹12,350', vol: 'High', session: '7:00–11:30 PM', beginner: 'No', beginnerColor: '#C0392B' },
+                { name: 'Gold Mini', capital: '₹1,00,000–1,25,000', pnl: '~₹15,200', vol: 'Low–Medium', session: '7:00 PM – MCX close (COMEX)', beginner: 'Yes ✓ (with capital)', beginnerColor: '#2E6E3B' },
+                { name: 'Silver Mini', capital: '₹50,000–70,000', pnl: '~₹12,350', vol: 'High', session: '7:00 PM – MCX close', beginner: 'No', beginnerColor: '#C0392B' },
                 { name: 'Crude Oil (Std)', capital: '₹60,000–80,000', pnl: '~₹7,100', vol: 'Medium–High', session: '7:30–9:30 PM', beginner: 'No — use Mini', beginnerColor: '#7A6000' },
               ].map((r, i) => (
                 <tr key={i} style={{ background: i % 2 === 0 ? 'white' : '#FAFAF7' }}>
@@ -190,6 +190,9 @@ export default function Page() {
             </tbody>
           </table>
         </div>
+        <p style={{ fontSize: 13, color: '#8A8A7A', marginTop: -16, marginBottom: 28 }}>
+          MCX close: 11:30 PM IST while US daylight saving is on (mid-March to early November), 11:55 PM IST otherwise.
+        </p>
 
         <h2 style={h2}>Deep Dive: Each MCX Commodity</h2>
 
@@ -209,7 +212,7 @@ export default function Page() {
           MCX Gold Mini (100g) is the contract most active Indian retail traders use once they have enough capital. It is the most liquid MCX contract by far — tightest spreads, fastest execution, and the deepest order book outside of MCX Gold standard.
         </p>
         <p style={prose}>
-          Gold Mini moves are driven by COMEX gold (international price) and USD/INR (rupee-dollar exchange rate). A ₹1 move in USD/INR moves MCX gold by approximately ₹350–400 per 10g. COMEX moves during US market hours (7 PM – 11:30 PM IST) are directly reflected on MCX in real time.
+          Gold Mini moves are driven by COMEX gold (international price) and USD/INR (rupee-dollar exchange rate). A ₹1 move in USD/INR moves MCX gold by approximately ₹350–400 per 10g. COMEX moves during the US session, while MCX is still open in the evening, are directly reflected on MCX in real time.
         </p>
         <p style={prose}>
           The risk: a 1% Gold Mini move is ₹15,200. A bad trade can cost more than a month&apos;s margin in a single session. Never trade Gold Mini without a defined stop-loss and never without reading what COMEX did overnight.

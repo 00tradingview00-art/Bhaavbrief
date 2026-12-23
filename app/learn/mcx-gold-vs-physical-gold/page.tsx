@@ -139,7 +139,7 @@ export default function Page() {
                 { feature: 'Storage', mcx: 'No physical storage needed', phys: 'Locker / safe / bank vault' },
                 { feature: 'Tax on profits', mcx: 'Business income — your income slab (28–30%)', phys: 'LTCG 12.5% after 24 months (jewellery/coins)' },
                 { feature: 'SIP / small amounts', mcx: 'Not possible — lot-based', phys: 'Yes — Gold ETF SIP from ₹500' },
-                { feature: 'Trading hours', mcx: '9 AM – 11:30 PM on MCX (weekdays)', phys: 'No market hours — hold and sell anytime' },
+                { feature: 'Trading hours', mcx: '9 AM – 11:30 PM IST (11:55 PM early Nov to mid-Mar) on weekdays', phys: 'No market hours — hold and sell anytime' },
                 { feature: 'Price difference', mcx: 'Near-month futures price', phys: 'Spot (immediate delivery) price' },
                 { feature: 'Risk', mcx: 'Margin calls, forced exit, 16× amplified P&L', phys: 'Price risk only — cannot go below zero' },
               ].map((r, i) => (
