@@ -18,6 +18,8 @@ function runGenerator(bodyText) {
     'scripts/generate-keyword-article.js',
     'scripts/lib/mdxSafe.mjs',
     'scripts/lib/dutyFactsCheck.mjs',
+    'scripts/lib/releaseTimesCheck.mjs',
+    'scripts/lib/mcxHours.js',
     'data/commodity-constants.json',
   ]) {
     fs.mkdirSync(path.join(dir, path.dirname(file)), { recursive: true })
@@ -59,5 +61,21 @@ describe('keyword article duty gate', () => {
     expect(r.status, r.output).toBe(0)
     expect(r.saved).toHaveLength(1)
     expect(r.coverageWritten).toBe(true)
+  })
+})
+
+describe('keyword article release-time gate', () => {
+  it('writes nothing and fails when the draft gives an IST time for half the year only', () => {
+    const r = runGenerator('The EIA inventory report arrives every Wednesday at 8:00 PM IST.')
+    expect(r.status).toBe(1)
+    expect(r.output).toContain('TIME: EIA')
+    expect(r.saved).toEqual([])
+    expect(r.coverageWritten).toBe(false)
+  })
+
+  it('saves a draft that gives both values', () => {
+    const r = runGenerator('The EIA report arrives at 8:00 PM IST, or 9:00 PM from early November to mid-March.')
+    expect(r.status, r.output).toBe(0)
+    expect(r.saved).toHaveLength(1)
   })
 })

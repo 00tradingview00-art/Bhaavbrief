@@ -20,6 +20,7 @@ import { execFileSync } from 'child_process'
 import { fileURLToPath } from 'url'
 import { escapeBareLessThan } from './lib/mdxSafe.mjs'
 import { checkDutyFacts, loadDutyConstants } from './lib/dutyFactsCheck.mjs'
+import { checkReleaseTimes, evergreenTimeFacts } from './lib/releaseTimesCheck.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT      = path.join(__dirname, '..')
@@ -171,6 +172,9 @@ RULES:
 - Write in present tense for mechanisms, past tense for historical episodes
 - Headings use ## format exactly as shown above
 
+TIMES IN IST (US releases move with US daylight saving, and so does the MCX close):
+${evergreenTimeFacts()}
+
 OUTPUT FORMAT (strict):
 DESCRIPTION: [one sentence, exactly 130-155 characters, suitable for HTML meta description, includes the target keyword]
 ---
@@ -306,14 +310,20 @@ async function main() {
   console.log(`  Calling Claude Sonnet for "${chosen.targetTitle}"...`)
   const { description, body } = await generateArticle(chosen, commodityContext)
 
-  // Duty facts gate. These articles are committed without CI (test.yml skips
-  // content-only pushes), so a stale gold/silver duty rate has to be stopped
-  // here. Nothing is written on failure, so the keyword stays uncovered and is
-  // tried again on a later run.
-  const dutyIssues = checkDutyFacts([chosen.targetTitle, description, body].join('\n'), loadDutyConstants(ROOT))
-  if (dutyIssues.length) {
-    for (const issue of dutyIssues) console.error(`  ${issue}`)
-    throw new Error(`${dutyIssues.length} stale duty statement(s) — article not saved`)
+  // Facts gates. These articles are committed without CI (test.yml skips
+  // content-only pushes), so a stale gold/silver duty rate or an IST time that
+  // holds for only half the year has to be stopped here. Nothing is written on
+  // failure, so the keyword stays uncovered and is tried again on a later run.
+  const text = [chosen.targetTitle, description, body].join('\n')
+  const dutyIssues = checkDutyFacts(text, loadDutyConstants(ROOT))
+  const timeIssues = checkReleaseTimes(text)
+  if (dutyIssues.length || timeIssues.length) {
+    for (const issue of [...dutyIssues, ...timeIssues]) console.error(`  ${issue}`)
+    const counts = [
+      dutyIssues.length && `${dutyIssues.length} stale duty statement(s)`,
+      timeIssues.length && `${timeIssues.length} IST time statement(s) wrong for part of the year`,
+    ].filter(Boolean).join(', ')
+    throw new Error(`${counts} — article not saved`)
   }
 
   // Save
