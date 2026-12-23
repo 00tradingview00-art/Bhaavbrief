@@ -9,7 +9,7 @@ import { resolveEdge, formatEdgeResultBlock, appendToLedger } from './lib/edgeLe
 import { loadPromptTemplate, renderPromptTemplate } from './lib/promptTemplate.mjs'
 import { appendGateLogEntry, hashPayload } from './lib/gateLog.mjs'
 import { SEO_TITLE_MAX } from './lib/seo-title.js'
-import { upcomingEvents, formatUpcomingEventsBlock } from './lib/upcomingEvents.mjs'
+import { upcomingEvents, formatUpcomingEventsBlock, eiaReleaseDaysBlock } from './lib/upcomingEvents.mjs'
 import { mcxNotYetTraded } from './lib/mcxPreOpen.mjs'
 import { buildLeadMoverBlock } from './lib/leadMover.mjs'
 
@@ -513,7 +513,7 @@ Unless ${leadTag} has a genuinely NEW catalyst today (not merely a continuation 
     DATE_STR: dateStr,
     NEXT_TRADING_DAY_NAME: nextTradingDayName,
     NEXT_TRADING_DATE_FULL: nextTradingDateFull,
-    UPCOMING_EVENTS: formatUpcomingEventsBlock(upcoming),
+    UPCOMING_EVENTS: `${formatUpcomingEventsBlock(upcoming)}\n\n${eiaReleaseDaysBlock(todayIST(), today)}`,
     CLAIMS_BLOCK: claimsBlock,
     SNAPSHOT_BLOCK: snapshotBlock,
     PRICE_BLOCK: priceBlock,

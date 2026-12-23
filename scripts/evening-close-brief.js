@@ -18,6 +18,7 @@ import Anthropic from '@anthropic-ai/sdk'
 import { fetchKiteHistorical, computeTechnicalLevels } from './lib/technicals.js'
 import { tradingSessionDate } from './lib/mcxSession.js'
 import { mcxCloseLabelIST } from './lib/mcxHours.js'
+import { eiaReleaseDaysBlock } from './lib/upcomingEvents.mjs'
 import { closeBriefSlug, sessionDisplayDate, sessionAnchorISO, isInEveningWindow, isCloseBriefFile } from './lib/closeBriefDates.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -253,6 +254,8 @@ CURRENT COMEX PRICES (US session live while MCX closes):
 ${comexBlock}
 
 USD/INR: ₹${usdinr.toFixed(2)}
+
+${eiaReleaseDaysBlock(session, now)}
 
 ${todayNarrative}
 

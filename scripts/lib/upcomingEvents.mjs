@@ -57,6 +57,40 @@ export function upcomingEvents(events, now, instruments, nextTradingDate, minCou
   }))
 }
 
+const EIA_REPORTS = [
+  ['eia_petroleum_status_report', 'EIA Weekly Petroleum Status Report (crude)'],
+  ['eia_natural_gas_storage', 'EIA Natural Gas Storage Report'],
+]
+
+/**
+ * The day each EIA report is out, for every mention of it and not only the
+ * "Tomorrow:" line. The event list above drops a report once it is released,
+ * and briefs then called it "tonight's" or gave it the next session's day.
+ *
+ * @param {string} today YYYY-MM-DD (IST) the brief is about
+ * @param {Date} now
+ */
+export function eiaReleaseDaysBlock(today, now) {
+  const startOfDay = new Date(`${today}T00:00:00+05:30`)
+  const rows = applyComputedDates(
+    EIA_REPORTS.map(([id]) => ({ id, cadence_type: 'rule_based', next_release_utc: '1970-01-01T00:00:00Z' })),
+    startOfDay, null,
+  ).map((event, i) => {
+    const at = new Date(event.next_release_utc)
+    const when = new Intl.DateTimeFormat('en-IN', {
+      timeZone: 'Asia/Kolkata', weekday: 'long', day: 'numeric', month: 'long',
+      hour: 'numeric', minute: '2-digit', hour12: true,
+    }).format(at) + ' IST'
+    const note = istDate(at) !== today ? 'NOT today' : at > now ? 'TODAY' : 'TODAY, already released'
+    return `- ${EIA_REPORTS[i][1]}: ${when} (${note})`
+  })
+  return [
+    'EIA RELEASE DAYS. These apply to every sentence that mentions an EIA report:',
+    ...rows,
+    'Call a report "today\'s" or "tonight\'s" only if it is marked TODAY. Otherwise use the day and time listed here, never another day.',
+  ].join('\n')
+}
+
 export function formatUpcomingEventsBlock(list) {
   if (list.length === 0) return '(no scheduled events found in the calendar)'
   return list.map(ev => `- ${ev.name} — ${ev.whenIST} (affects: ${ev.contracts.join(', ') || 'n/a'})`).join('\n')

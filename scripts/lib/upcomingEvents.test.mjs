@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { upcomingEvents, formatUpcomingEventsBlock } from './upcomingEvents.mjs'
+import { upcomingEvents, formatUpcomingEventsBlock, eiaReleaseDaysBlock } from './upcomingEvents.mjs'
 
 const COT = {
   id: 'cftc_cot_report', name: 'CFTC Commitment of Traders (COT) Report',
@@ -53,5 +53,30 @@ describe('upcomingEvents', () => {
 
   it('formats an empty list explicitly', () => {
     expect(formatUpcomingEventsBlock([])).toMatch(/no scheduled events/)
+  })
+})
+
+describe('eiaReleaseDaysBlock', () => {
+  const at = (iso) => eiaReleaseDaysBlock(iso.slice(0, 10), new Date(iso))
+
+  it('marks neither report as today on a Tuesday (17 Nov 2026 brief said "tonight")', () => {
+    const block = at('2026-11-17T09:30:00+05:30')
+    expect(block).toMatch(/Petroleum[^\n]*Wednesday, 18 November[^\n]*9:00 pm IST \(NOT today\)/i)
+    expect(block).toMatch(/Gas[^\n]*Thursday, 19 November[^\n]*9:00 pm IST \(NOT today\)/i)
+  })
+
+  it('moves petroleum to Thursday in a holiday week (Columbus Day; the brief said "tonight" on Wednesday)', () => {
+    const block = eiaReleaseDaysBlock('2027-10-13', new Date('2027-10-13T09:30:00+05:30'))
+    expect(block).toMatch(/Petroleum[^\n]*Thursday, 14 October[^\n]*9:30 pm IST \(NOT today\)/i)
+  })
+
+  it('shows both Christmas 2026 reports out on Wednesday 23 December', () => {
+    const block = at('2026-12-23T09:30:00+05:30')
+    expect(block).toMatch(/Petroleum[^\n]*23 December[^\n]*9:00 pm IST \(TODAY\)/i)
+    expect(block).toMatch(/Gas[^\n]*23 December[^\n]*10:30 pm IST \(TODAY\)/i)
+  })
+
+  it('says a report is already out when the evening brief is written after it', () => {
+    expect(at('2026-12-02T23:45:00+05:30')).toMatch(/Petroleum[^\n]*\(TODAY, already released\)/)
   })
 })
