@@ -31,7 +31,7 @@ import { formatApprovedLinks } from '../lib/learn-link-map.js'
 import { escapeBareLessThan } from './lib/mdxSafe.mjs'
 import { redisCommand, redisSetJSON } from './lib/redisClient.js'
 import { checkDutyFacts, loadDutyConstants } from './lib/dutyFactsCheck.mjs'
-import { describeEiaError } from './lib/eiaError.mjs'
+import { fetchEiaWeekly } from './lib/eiaWeekly.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.join(__dirname, '..')
@@ -766,60 +766,7 @@ async function checkGeoNews(lastGeoNews) {
 // ── 6. EIA Crude Inventory Monitor ───────────────────────────────────────────
 async function checkEIA(lastEia) {
   if (!process.env.EIA_API_KEY) return null
-
-  try {
-    const url = `https://api.eia.gov/v2/petroleum/sum/sndw/data/?api_key=${process.env.EIA_API_KEY}&frequency=weekly&data[0]=value&sort[0][column]=period&sort[0][direction]=desc&offset=0&length=2`
-    const res = await fetch(url, { signal: AbortSignal.timeout(10000) })
-    if (!res.ok) {
-      // Without this line a rejected key looks exactly like "no new print".
-      console.warn('EIA fetch failed:', describeEiaError(res.status, await res.text().catch(() => ''), process.env.EIA_API_KEY))
-      return null
-    }
-    const data = await res.json()
-    const latest = data?.response?.data?.[0]
-
-    if (!latest) return null
-
-    const { period, value } = latest
-    if (period === lastEia.period) return null
-
-    const changeBarrels = value - (lastEia.value ?? 0)
-    const isSignificant = Math.abs(changeBarrels) > 2_000_000
-
-    let natGas = null
-    try {
-      const ngUrl = `https://api.eia.gov/v2/natural-gas/stor/wkly/data/?api_key=${process.env.EIA_API_KEY}&frequency=weekly&data[0]=value&sort[0][column]=period&sort[0][direction]=desc&offset=0&length=2`
-      const ngRes = await fetch(ngUrl, { signal: AbortSignal.timeout(10000) })
-      if (!ngRes.ok) {
-        throw new Error(describeEiaError(ngRes.status, await ngRes.text().catch(() => ''), process.env.EIA_API_KEY))
-      }
-      const ngData = await ngRes.json()
-      const ngLatest = ngData?.response?.data?.[0]
-      const ngPrev   = ngData?.response?.data?.[1]
-      if (ngLatest && ngPrev) {
-        const changeBcf = ngLatest.value - ngPrev.value
-        natGas = {
-          period: ngLatest.period,
-          changeBcf,
-          isSignificant: Math.abs(changeBcf) > 80,
-          direction: changeBcf < 0 ? 'draw' : 'build',
-          summary: `EIA nat gas storage: ${changeBcf < 0 ? 'draw' : 'build'} of ${Math.abs(changeBcf).toFixed(0)} Bcf for week of ${ngLatest.period}`,
-        }
-      }
-    } catch (err) {
-      console.warn('EIA nat gas fetch failed:', err.message)
-    }
-
-    return {
-      period, value, changeBarrels, isSignificant,
-      direction: changeBarrels < 0 ? 'draw' : 'build',
-      summary: `EIA weekly crude inventory: ${changeBarrels < 0 ? 'draw' : 'build'} of ${Math.abs(changeBarrels / 1_000_000).toFixed(1)}M barrels for week of ${period}`,
-      natGas,
-    }
-  } catch (err) {
-    console.warn('EIA fetch failed:', err.message)
-    return null
-  }
+  return fetchEiaWeekly({ apiKey: process.env.EIA_API_KEY, last: lastEia })
 }
 
 // ── 6a. Hawk-Scan Generator ───────────────────────────────────────────────────
@@ -1632,7 +1579,7 @@ async function main() {
   state.lastGeoNews   = geoResult.updatedLastGeoNews
   const newGeoEvents  = geoResult.newGeoEvents
 
-  if (eiaData) state.lastEia = { period: eiaData.period, value: eiaData.value }
+  if (eiaData) state.lastEia = { period: eiaData.period, value: eiaData.value, gasPeriod: eiaData.gasPeriod }
 
   if (!prices) {
     console.warn('No price data — skipping this run')

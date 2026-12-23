@@ -41,7 +41,8 @@ describe('describeEiaError', () => {
 
 describe('callers', () => {
   it('both EIA readers report failures through the shared helper', () => {
-    for (const file of ['fetch-eia-data.mjs', 'intelligence-engine.js']) {
+    // The engine reads EIA through lib/eiaWeekly.mjs.
+    for (const file of ['fetch-eia-data.mjs', 'lib/eiaWeekly.mjs']) {
       const src = fs.readFileSync(path.join(SCRIPTS, file), 'utf8')
       expect(src, file).toContain('describeEiaError(')
     }
