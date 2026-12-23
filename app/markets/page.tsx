@@ -11,7 +11,7 @@ const SPARKLINE_COMMODITIES = ['gold', 'silver', 'crude', 'copper', 'natgas']
 
 export const metadata = {
   title: 'MCX Live Prices Today — Gold, Silver, Crude Oil, Copper',
-  description: 'MCX live prices today: Gold, Silver, Crude Oil, Copper, Natural Gas, Zinc, Lead, Aluminium, Nickel futures with OHLC, Volume and Open Interest. Updated every 30 seconds during market hours (9 AM–11:30 PM IST).',
+  description: 'MCX live prices today: Gold, Silver, Crude Oil, Copper, Natural Gas, Zinc, Lead, Aluminium, Nickel futures with OHLC, Volume and Open Interest.',
   keywords: [
     'MCX live prices today',
     'MCX gold price live India',
@@ -29,7 +29,7 @@ export const metadata = {
   alternates: { canonical: 'https://bhaavbrief.in/markets' },
   openGraph: {
     title: 'MCX Live Prices — Gold, Silver, Crude, Zinc, Nickel | BhaavBrief',
-    description: 'Live MCX commodity prices with OHLC, Volume and Open Interest. Gold, Silver, Crude, Copper, Zinc, Lead, Aluminium, Nickel — updated every 30 seconds.',
+    description: 'Live MCX commodity prices with OHLC, Volume and Open Interest. Gold, Silver, Crude, Copper, Zinc, Lead, Aluminium, Nickel.',
     url: 'https://bhaavbrief.in/markets',
     siteName: 'BhaavBrief',
     type: 'website' as const,
@@ -47,7 +47,7 @@ const SCHEMA = {
       '@type': 'Dataset',
       '@id': 'https://bhaavbrief.in/markets',
       name: 'MCX Live Prices',
-      description: 'Live MCX commodity futures prices — Gold, Silver, Crude Oil, Copper, Natural Gas, Zinc, Lead, Aluminium, Nickel — with OHLC, Volume, and Open Interest, updated every 30 seconds during market hours.',
+      description: 'Live MCX commodity futures prices — Gold, Silver, Crude Oil, Copper, Natural Gas, Zinc, Lead, Aluminium, Nickel — with OHLC, Volume, and Open Interest, updated during market hours.',
       url: 'https://bhaavbrief.in/markets',
       creator: { '@type': 'Organization', name: 'BhaavBrief', url: 'https://bhaavbrief.in' },
       variableMeasured: ['Open', 'High', 'Low', 'Close', '% Change', 'Volume', 'Open Interest'],
