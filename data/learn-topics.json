@@ -5,8 +5,8 @@
       "title": "Best Time to Trade MCX in India",
       "hook": "MCX gold barely moves in the morning — the real action doesn't start until 7 PM, when COMEX and NYMEX open for the day.",
       "facts": [
-        "MCX trades 9:00 AM to 11:30 PM IST, a 14.5-hour window",
-        "Best window for gold, silver and crude is 7:00 PM to 11:30 PM IST — when the US market is open",
+        "MCX trades 9:00 AM to 11:30 PM IST (11:55 PM from early November to mid-March), about 14.5 to 15 hours",
+        "Best window for gold, silver and crude is 7:00 PM IST to the MCX close — when the US market is open",
         "Base metals (copper, zinc, lead) peak earlier, 3:30 PM to 6:30 PM IST, around LME Ring close",
         "MCX crude has two peak windows: 6:30–7:30 PM IST at US market open, and Wednesdays 8:00–8:30 PM IST for the EIA inventory report",
         "Beginners should start in the calmer morning session (9 AM–1 PM IST) before trading the volatile evening session"
@@ -185,10 +185,10 @@
     },
     "mcx-trading-hours": {
       "title": "MCX Trading Hours in India",
-      "hook": "MCX doesn't close at 3:30 PM like the stock market — it stays open until 11:30 PM IST, and most of the real price action happens after most traders have already logged off.",
+      "hook": "MCX doesn't close at 3:30 PM like the stock market — it stays open until 11:30 PM IST (11:55 PM from early November to mid-March), and most of the real price action happens after most traders have already logged off.",
       "facts": [
-        "MCX trading hours are 9:00 AM to 11:30 PM IST, Monday to Friday, with no lunch break",
-        "The peak window is 7:00 PM to 11:30 PM IST, when COMEX gold, COMEX silver and NYMEX crude are all active simultaneously",
+        "MCX trading hours are 9:00 AM to 11:30 PM IST (11:55 PM from early November to mid-March), Monday to Friday, with no lunch break",
+        "The peak window is 7:00 PM IST to the MCX close, when COMEX gold, COMEX silver and NYMEX crude are all active simultaneously",
         "The EIA Crude Oil Inventory report releases every Wednesday around 8:00–8:30 PM IST and causes sharp moves",
         "The dead zone is roughly 12:00 PM to 4:30 PM IST, when European markets are quiet and US markets haven't opened",
         "MCX is closed on Saturdays, Sundays, and roughly 14–16 declared holidays per year, but holds a special Diwali Muhurat trading session"
@@ -217,7 +217,7 @@
         "₹75,000–1,50,000 capital: MCX Gold Mini is recommended as the most liquid MCX contract, tracking COMEX cleanly",
         "MCX Silver Micro (1 kg) costs about ₹2,470 per 1% move and is not recommended for beginners due to 3–5% daily volatility",
         "MCX Natural Gas can see 5–10% daily moves and 15–20% moves several times a year — strongly avoid as a beginner",
-        "Best trading windows: Crude Mini 7:30–9:30 PM IST, Gold Mini 7:30–11:30 PM IST, Copper/Zinc 2:00–6:00 PM IST"
+        "Best trading windows: Crude Mini 7:30–9:30 PM IST, Gold Mini 7:30 PM IST to the MCX close, Copper/Zinc 2:00–6:00 PM IST"
       ],
       "url": "https://bhaavbrief.in/learn/which-mcx-commodity-to-trade",
       "livePriceInstrument": null

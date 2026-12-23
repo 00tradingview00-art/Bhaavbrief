@@ -38,14 +38,14 @@
       "cover_lines": ["Everyone thinks", "MCX closes", "at 5 PM.", "They're wrong."],
       "slides": [
         {
-          "title": "MCX trades until 11:30 PM IST",
-          "body": "NSE and BSE close at 3:30 PM. MCX runs from 9:00 AM to 11:30 PM IST — a 14.5-hour window. The real gold and crude moves happen after 7 PM, when the US market opens. If you're closing at 5 PM, you're missing most of the action.",
-          "callout": "MCX hours: 9:00 AM – 11:30 PM IST (14.5 hours)"
+          "title": "MCX trades late into the night",
+          "body": "NSE and BSE close at 3:30 PM. MCX runs from 9 AM to 11:30 PM IST, or 11:55 PM from Nov to mid-Mar. The real gold and crude moves happen after 7 PM, when the US market opens. If you're closing at 5 PM, you're missing most of the action.",
+          "callout": "MCX hours: 9 AM – 11:30 PM IST (11:55 PM Nov to mid-Mar)"
         },
         {
           "title": "The US session is where gold moves",
           "body": "Gold, silver and crude make their biggest daily moves during the US market session. COMEX opens at ~6:30 PM IST. The EIA crude inventory report drops every Wednesday at ~8:00 PM IST. This is when positions are made or broken.",
-          "callout": "Best hours for gold, silver & crude: 7 PM – 11:30 PM IST"
+          "callout": "Best hours for gold, silver & crude: 7 PM to the MCX close"
         },
         {
           "title": "Base metals peak earlier",

@@ -119,7 +119,7 @@ MCX (Multi Commodity Exchange) in 7 facts:
 
 ✅ India's largest commodity derivatives exchange
 ✅ Regulated by SEBI since 2015
-✅ Trades 9 AM – 11:30 PM IST (Mon–Fri)
+✅ Trades 9 AM – 11:30 PM IST, 11:55 PM from Nov to mid-Mar (Mon–Fri)
 ✅ 98% of India's entire commodity futures volume
 ✅ Daily turnover: ₹50,000+ crore
 ✅ Commodities: Gold, Silver, Crude Oil, Natural Gas, Copper, Aluminium, Zinc, Lead, Nickel

@@ -17,6 +17,7 @@ import { fileURLToPath } from 'url'
 import Anthropic from '@anthropic-ai/sdk'
 import { fetchKiteHistorical, computeTechnicalLevels } from './lib/technicals.js'
 import { tradingSessionDate } from './lib/mcxSession.js'
+import { mcxCloseLabelIST } from './lib/mcxHours.js'
 import { closeBriefSlug, sessionDisplayDate, sessionAnchorISO, isInEveningWindow, isCloseBriefFile } from './lib/closeBriefDates.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -236,7 +237,7 @@ async function generateCloseBrief({ session, kitePrices, comex, usdinr, narrativ
 
   const prompt = `You are BhaavBrief's senior market analyst. Write the EVENING MCX CLOSE BRIEF for ${dateStr} at ${timeStr} IST.
 
-MCX closes at 11:30 PM IST. This brief publishes 30 minutes before close — an educational summary of the day's session data for Indian commodity traders.
+MCX closes at ${mcxCloseLabelIST(session)} IST on this session date. This brief is an educational summary of the day's session data for Indian commodity traders.
 
 SEBI COMPLIANCE (BhaavBrief is unregistered — educational content only): No buy/sell/accumulate/avoid/exit/hold/square-off directed at reader. Technical levels are observations not triggers. No predictive price targets — use "historically" or "in past episodes" framing. State data, never judge it.
 
