@@ -451,8 +451,8 @@ function buildArticles(specs: ContractSpecs | null): Article[] {
           headers={['Event', 'Primary MCX impact', 'Secondary impact', 'Typical timing']}
           rows={[
             ['OPEC production decision', 'Crude ↑↓ sharply', 'NatGas, indirect', 'Within minutes of announcement'],
-            ['US Fed rate decision',     'Gold ↑↓',          'Rupee, Crude',     'FOMC day — 11:30 PM IST'],
-            ['US CPI data release',      'Gold ↑↓',          'Rupee, Crude',     '6:00 PM IST (monthly)'],
+            ['US Fed rate decision',     'Gold ↑↓',          'Rupee, Crude',     'FOMC day — 11:30 PM IST (12:30 AM Nov to mid-Mar)'],
+            ['US CPI data release',      'Gold ↑↓',          'Rupee, Crude',     '6:00 PM IST (7:00 PM Nov to mid-Mar), monthly'],
             ['Iran-US escalation',       'Crude ↑, Gold ↑',  'Silver ↑',         'Immediate — any time'],
             ['China PMI data',           'Copper ↑↓',        'Silver ↑↓',        'Monthly — early morning IST'],
           ]}
@@ -672,13 +672,13 @@ function buildArticles(specs: ContractSpecs | null): Article[] {
           * Approximate SPAN margins at mid-2026 price levels (Crude ~₹6,500/bbl; NatGas ~₹320/mmBtu). Energy margins can spike 50–100% during geopolitical events — always check live SPAN before trading.
         </p>
         <InfoBox title="Crude Oil — the most event-driven MCX contract">
-          MCX Crude is where geopolitics hits your P&amp;L fastest. OPEC production decisions, Iran-related news, and US EIA inventory data (every Wednesday at 8 PM IST) can move crude ₹200–500/bbl in minutes.<br /><br />
+          MCX Crude is where geopolitics hits your P&amp;L fastest. OPEC production decisions, Iran-related news, and US EIA inventory data (every Wednesday at 8:00 PM IST, or 9:00 PM from early November to mid-March) can move crude ₹200–500/bbl in minutes.<br /><br />
           <strong>Crude Oil Mini (10 barrels)</strong> is excellent for retail traders — ₹3,000–5,000 margin, manageable P&amp;L swings of ₹10 per ₹1 move. The standard 100-barrel contract requires ₹30–45K and has ₹100 P&amp;L per ₹1 move — fine for experienced traders with clear stop-losses.<br /><br />
           <strong>Expiry note</strong>: Crude expires around the 19th–20th of each month, earlier than most other MCX contracts. Holding into the last 3 days before expiry sees rapid open-interest unwinding and volatile spreads.
         </InfoBox>
         <InfoBox title="Natural Gas — high volatility, seasonal swings">
           MCX Natural Gas tracks Henry Hub (US benchmark) converted to rupees. It is the most volatile MCX contract by percentage — winter demand, US storage reports, and LNG export capacity news can cause 5–10% single-day moves.<br /><br />
-          Natural Gas expires on the 25th of each month. The US EIA Natural Gas Storage report (every Thursday, ~8:30 PM IST) is the key weekly catalyst — builds above consensus fall the contract, draws below consensus push it higher.<br /><br />
+          Natural Gas expires on the 25th of each month. The US EIA Natural Gas Storage report (every Thursday at 8:00 PM IST, or 9:00 PM from early November to mid-March) is the key weekly catalyst — builds above consensus fall the contract, draws below consensus push it higher.<br /><br />
           The Mini (250 mmBtu) requires only ₹4,000–6,000 margin, making it accessible — but the high volatility means even small moves can create outsized P&amp;L relative to margin. Natural gas is best avoided by beginners until comfortable with crude.
         </InfoBox>
         <p style={{ fontSize: 15, color: 'var(--ink-2)', lineHeight: 1.8 }}>

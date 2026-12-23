@@ -86,7 +86,7 @@ const WHAT_MOVES = [
     priceKey: 'crude' as keyof Prices,
     drivers: [
       'OPEC+ output decisions — production cuts or increases shift the global balance',
-      'US EIA Inventory Report — released Wednesdays 8:30 PM IST',
+      'US EIA Inventory Report — Wednesdays 8 PM IST (9 PM in US winter)',
       'Brent crude spot (India imports Brent-linked crude, not WTI)',
     ],
     insight: 'India imports ~90% of its crude. A $5 Brent move = ₹8,000+ crore monthly cost shift.',

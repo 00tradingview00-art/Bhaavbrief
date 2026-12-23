@@ -58,7 +58,7 @@ export const LEARN_CARDS: Record<string, CardDef> = {
       ['Natural Gas',  '1,250 mmBtu', '~₹20–30K', '₹125'],
       ['NatGas Mini',  '250 mmBtu',   '~₹4–6K',   '₹25'],
     ],
-    note: 'Crude expires 19–20th of month. NatGas expires 25th. EIA inventory data every Wednesday 8 PM IST is the key weekly event.',
+    note: 'Crude expires 19–20th of month. NatGas expires 25th. EIA inventory data every Wednesday 8 PM IST (9 PM Nov–Mar) is the key weekly event.',
   },
   'base-metals-1': {
     type: 'table', section: 'CONTRACTS', cardNum: '4 OF 5',

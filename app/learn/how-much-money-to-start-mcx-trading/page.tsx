@@ -185,7 +185,7 @@ export default function Page() {
 
         <h3 style={h3}>If you have under ₹25,000 — MCX Crude Oil Mini</h3>
         <p style={prose}>
-          MCX Crude Oil Mini (10 barrels) is the most accessible MCX contract. Margin of ₹3,000–5,000 means even ₹10,000–15,000 gives you a buffer. The contract value is small (₹71,000 at ₹7,100/bbl × 10), so a 1% move is only ₹710 — manageable for a beginner learning the market. Trade only in the evening session (7:30–9:30 PM IST) when NYMEX volume is high and spreads are tight.
+          MCX Crude Oil Mini (10 barrels) is the most accessible MCX contract. Margin of ₹3,000–5,000 means even ₹10,000–15,000 gives you a buffer. The contract value is small (₹71,000 at ₹7,100/bbl × 10), so a 1% move is only ₹710 — manageable for a beginner learning the market. Trade only in the evening session (7:30–9:30 PM IST, about an hour later from early November to mid-March) when NYMEX volume is high and spreads are tight.
         </p>
 
         <h3 style={h3}>If you have ₹25,000–75,000 — Silver Micro or Copper Mini</h3>

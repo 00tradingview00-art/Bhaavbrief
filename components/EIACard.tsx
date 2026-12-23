@@ -168,7 +168,7 @@ export default function EIACard({ initialData }: { initialData?: EIAResponse }) 
         {!loading && data && !isEIAData(data) && (
           <div style={{ fontFamily: 'var(--font-sans)', fontSize: 11, color: 'var(--ink-4)', lineHeight: 1.6 }}>
             Data unavailable
-            <div style={{ fontSize: 10, marginTop: 4 }}>EIA publishes Wednesdays ~8:30 PM IST</div>
+            <div style={{ fontSize: 10, marginTop: 4 }}>EIA publishes Wednesdays 8 PM IST (9 PM Nov–mid-Mar)</div>
           </div>
         )}
 

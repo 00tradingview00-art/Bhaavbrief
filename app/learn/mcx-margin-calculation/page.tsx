@@ -400,7 +400,7 @@ export default function Page() {
             <li><strong>Maintenance margin (75% of total):</strong> ₹{fmt(goldMaint)}</li>
           </ol>
           <p style={{ margin: '12px 0 0', fontSize: 14, lineHeight: 1.75, color: '#48483A' }}>
-            A ₹{fmt(Math.round(goldCallLoss / 10))}/10g adverse move (about {((goldCallLoss / 10 / p.gold) * 100).toFixed(1)}% of price) exhausts the margin buffer and triggers a call. A single intraday move of this size is not unusual during COMEX gold trading hours (10:30 PM – 2:30 AM IST).
+            A ₹{fmt(Math.round(goldCallLoss / 10))}/10g adverse move (about {((goldCallLoss / 10 / p.gold) * 100).toFixed(1)}% of price) exhausts the margin buffer and triggers a call. A single intraday move of this size is not unusual during the busy US trading hours, in the Indian evening.
           </p>
         </div>
 
@@ -458,7 +458,7 @@ export default function Page() {
               {[
                 ['OPEC production decision', 'Crude Oil, Nat Gas', '20–50% above normal', '1–2 days before scheduled meeting'],
                 ['US Fed rate decision (FOMC)', 'Gold, Silver', '15–30% above normal', 'Day before decision; 8 meetings/year'],
-                ['US CPI data release', 'Gold, Silver', '10–20% above normal', 'Morning of data release (6 PM IST)'],
+                ['US CPI data release', 'Gold, Silver', '10–20% above normal', 'Morning of data release (6 PM IST; 7 PM Nov–mid-Mar)'],
                 ['Union Budget India', 'Gold, Silver, Crude', '10–25% above normal', '1–2 days before Budget day'],
                 ['MCX circuit filter hit', 'Any contract', 'Immediate ad-hoc revision', 'Intraday, without advance notice'],
               ].map(([event, contracts, spike, timing], i) => (

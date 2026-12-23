@@ -66,7 +66,7 @@ const FAQ_SCHEMA = {
     {
       '@type': 'Question',
       name: 'MCX gold vs crude oil — which is better to trade?',
-      acceptedAnswer: { '@type': 'Answer', text: 'MCX Gold Mini: Better for traders with ₹75,000+ who want predictable, COMEX-driven moves. Gold moves 0.5–1.5% on a typical day, driven by USD/INR and COMEX. It peaks in the evening session (7–11 PM IST) when US markets are active. MCX Crude Oil Mini: Better for traders with ₹10,000–50,000 who want higher frequency trades. Crude moves 1–3% on a typical day, with sharp spikes on EIA inventory data (every Wednesday 8:00–8:30 PM IST) and OPEC news. Crude is more volatile, so risk management is more important. Choose Gold if you prefer stability; choose Crude if you can monitor the evening EIA window.' },
+      acceptedAnswer: { '@type': 'Answer', text: 'MCX Gold Mini: Better for traders with ₹75,000+ who want predictable, COMEX-driven moves. Gold moves 0.5–1.5% on a typical day, driven by USD/INR and COMEX. It peaks in the evening session (7–11 PM IST) when US markets are active. MCX Crude Oil Mini: Better for traders with ₹10,000–50,000 who want higher frequency trades. Crude moves 1–3% on a typical day, with sharp spikes on EIA inventory data (every Wednesday at 8:00 PM IST, or 9:00 PM from early November to mid-March) and OPEC news. Crude is more volatile, so risk management is more important. Choose Gold if you prefer stability; choose Crude if you can monitor the evening EIA window.' },
     },
     {
       '@type': 'Question',
@@ -81,7 +81,7 @@ const FAQ_SCHEMA = {
     {
       '@type': 'Question',
       name: 'What time should I trade MCX?',
-      acceptedAnswer: { '@type': 'Answer', text: 'The best MCX trading window depends on which commodity you trade. For Crude Oil Mini: 7:30–9:30 PM IST (NYMEX open, highest volume, tightest spreads; EIA data at 8:00–8:30 PM IST on Wednesdays). For Gold Mini: 7:30 PM IST until the MCX close (COMEX peak volume; US economic data releases; MCX closes at 11:30 PM IST, or 11:55 PM from early November to mid-March). For Copper/Zinc: 2:00–6:00 PM IST (LME afternoon session peak). Morning session (9:00–11:00 AM IST) is active for all contracts at MCX open, but spreads are wider than the evening window. Avoid trading MCX between 12–5 PM IST — this is the low-volume lunch/afternoon lull with wider spreads and slower moves.' },
+      acceptedAnswer: { '@type': 'Answer', text: 'The best MCX trading window depends on which commodity you trade. For Crude Oil Mini: 7:30–9:30 PM IST (NYMEX open, highest volume, tightest spreads; EIA data on Wednesdays at 8:00 PM IST, or 9:00 PM from early November to mid-March). For Gold Mini: 7:30 PM IST until the MCX close (COMEX peak volume; US economic data releases; MCX closes at 11:30 PM IST, or 11:55 PM from early November to mid-March). For Copper/Zinc: 2:00–6:00 PM IST (LME afternoon session peak). Morning session (9:00–11:00 AM IST) is active for all contracts at MCX open, but spreads are wider than the evening window. Avoid trading MCX between 12–5 PM IST — this is the low-volume lunch/afternoon lull with wider spreads and slower moves.' },
     },
     {
       '@type': 'Question',
@@ -169,7 +169,7 @@ export default function Page() {
             </thead>
             <tbody>
               {[
-                { name: 'Crude Oil Mini', capital: '₹8,000–15,000', pnl: '~₹710', vol: 'Medium–High', session: '7:30–9:30 PM (EIA Wed 8 PM)', beginner: 'Yes ✓', beginnerColor: '#2E6E3B' },
+                { name: 'Crude Oil Mini', capital: '₹8,000–15,000', pnl: '~₹710', vol: 'Medium–High', session: '7:30–9:30 PM (EIA Wed 8 PM; 9 PM Nov–mid-Mar)', beginner: 'Yes ✓', beginnerColor: '#2E6E3B' },
                 { name: 'Natural Gas Mini', capital: '₹10,000–18,000', pnl: '~₹750', vol: 'Very High ⚠', session: '7:30–9:30 PM', beginner: 'No', beginnerColor: '#C0392B' },
                 { name: 'Silver Micro', capital: '₹15,000–20,000', pnl: '~₹2,470', vol: 'High', session: '7:00 PM – MCX close', beginner: 'Moderate', beginnerColor: '#7A6000' },
                 { name: 'Copper Mini', capital: '₹18,000–25,000', pnl: '~₹3,300', vol: 'Low–Medium', session: '2:00–6:00 PM (LME)', beginner: 'Yes ✓', beginnerColor: '#2E6E3B' },
@@ -191,7 +191,7 @@ export default function Page() {
           </table>
         </div>
         <p style={{ fontSize: 13, color: '#8A8A7A', marginTop: -16, marginBottom: 28 }}>
-          MCX close: 11:30 PM IST while US daylight saving is on (mid-March to early November), 11:55 PM IST otherwise.
+          MCX close: 11:30 PM IST while US daylight saving is on (mid-March to early November), 11:55 PM IST otherwise. Session windows tied to US trading are for the same months; in winter they start about an hour later.
         </p>
 
         <h2 style={h2}>Deep Dive: Each MCX Commodity</h2>
@@ -201,7 +201,7 @@ export default function Page() {
           MCX Crude Oil Mini (10 barrels) is the single best starting contract for most Indian retail traders. The margin is the lowest on MCX (₹3,000–5,000), the P&L per 1% move is small enough to survive early mistakes (₹710), and the contract has excellent liquidity during the evening session when NYMEX is active.
         </p>
         <p style={prose}>
-          The key driver is <strong>EIA Crude Oil Inventory</strong> data, released every Wednesday at approximately 8:00–8:30 PM IST. This creates a predictable high-volatility window you can prepare for. On non-EIA days, crude follows OPEC sentiment, USD strength, and broader risk appetite.
+          The key driver is <strong>EIA Crude Oil Inventory</strong> data, released every Wednesday at 8:00 PM IST, or 9:00 PM from early November to mid-March. This creates a predictable high-volatility window you can prepare for. On non-EIA days, crude follows OPEC sentiment, USD strength, and broader risk appetite.
         </p>
         <div style={infoBox}>
           <strong>Crude Mini in numbers:</strong> At ₹7,100/bbl × 10 barrels = ₹71,000 contract value. 1% move = ₹710. A 3% adverse day (common on EIA) = ₹2,130 loss — manageable with a ₹10,000–15,000 account.

@@ -51,7 +51,7 @@ const BREADCRUMB_SCHEMA = {
   ],
 }
 
-function faqSchema(closeLabel: string, finalWindowStart: string, eiaWindow: string) {
+function faqSchema(closeLabel: string, finalWindowStart: string, eiaWindow: string, usDataTime: string, usOpenTime: string, fedTime: string) {
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -64,7 +64,7 @@ function faqSchema(closeLabel: string, finalWindowStart: string, eiaWindow: stri
       {
         '@type': 'Question',
         name: 'What time does MCX gold trading start and close?',
-        acceptedAnswer: { '@type': 'Answer', text: `MCX Gold (all variants — Gold Mini, Gold Standard, Gold Guinea, Gold Petal) trades from 9:00 AM to ${closeLabel} IST on weekdays. The best volume and tightest spreads for MCX Gold are in the evening session: 7:00 PM to ${closeLabel} IST, when COMEX gold in New York is actively traded. US market open is at approximately 7:30–8:00 PM IST. Major US economic data (CPI, Fed rate decisions, NFP) releases between 6:00–8:30 PM IST and drives sharp MCX Gold moves.` },
+        acceptedAnswer: { '@type': 'Answer', text: `MCX Gold (all variants — Gold Mini, Gold Standard, Gold Guinea, Gold Petal) trades from 9:00 AM to ${closeLabel} IST on weekdays. The best volume and tightest spreads for MCX Gold are in the evening session: 7:00 PM to ${closeLabel} IST, when COMEX gold in New York is actively traded. US stock markets open at ${usOpenTime} IST. US CPI and jobs data release at ${usDataTime} IST and drive sharp MCX Gold moves; Fed rate decisions come at ${fedTime} IST, at or after the MCX close.` },
       },
       {
         '@type': 'Question',
@@ -104,8 +104,13 @@ export default function Page() {
   // EIA's weekly reports release at a fixed 10:30 AM US Eastern — DST-dependent
   // in IST, same conversion eventRules.mjs applies for the Calendar's own EIA
   // event times. A literal "8:00-8:30 PM" here was wrong roughly Nov-March.
-  const eiaWindow = isUsDst(today) ? '8:00–8:30 PM' : '9:00–9:30 PM'
-  const FAQ_SCHEMA = faqSchema(closeLabel, finalWindowStart, eiaWindow)
+  const usDst = isUsDst(today)
+  const eiaWindow = usDst ? '8:00–8:30 PM' : '9:00–9:30 PM'
+  const usDataTime = usDst ? '6:00 PM' : '7:00 PM'           // 8:30 AM US Eastern
+  const usOpenTime = usDst ? '7:00 PM' : '8:00 PM'           // 9:30 AM US Eastern
+  const confidenceTime = usDst ? '7:30 PM' : '8:30 PM'       // 10:00 AM US Eastern
+  const fedTime = usDst ? '11:30 PM' : '12:30 AM'            // 2:00 PM US Eastern
+  const FAQ_SCHEMA = faqSchema(closeLabel, finalWindowStart, eiaWindow, usDataTime, usOpenTime, fedTime)
 
   const h2: React.CSSProperties = { fontFamily: 'var(--font-serif)', fontSize: 22, fontWeight: 500, color: '#18180F', marginBottom: 12, marginTop: 40 }
   const h3: React.CSSProperties = { fontFamily: 'var(--font-serif)', fontSize: 17, fontWeight: 500, color: '#18180F', marginBottom: 8, marginTop: 24 }
@@ -127,7 +132,7 @@ export default function Page() {
   ]
 
   const commodityWindows = [
-    { commodity: 'MCX Gold Mini / Standard', best: `7:00–${closeLabel} IST`, driver: 'COMEX New York', note: 'US economic data 6–8:30 PM, Fed decisions' },
+    { commodity: 'MCX Gold Mini / Standard', best: `7:00–${closeLabel} IST`, driver: 'COMEX New York', note: `US CPI and jobs data ${usDataTime}; Fed decisions ${fedTime}` },
     { commodity: 'MCX Silver Micro / Mini', best: `7:00–${closeLabel} IST`, driver: 'COMEX New York', note: 'More volatile than gold — especially 8–10 PM' },
     { commodity: 'MCX Crude Oil Mini', best: '7:30–9:30 PM IST', driver: 'NYMEX WTI open', note: `EIA inventory: every Wednesday ${eiaWindow}` },
     { commodity: 'MCX Natural Gas Mini', best: '7:30–9:00 PM IST', driver: 'NYMEX Natural Gas', note: `EIA storage: every Thursday ${eiaWindow}` },
@@ -218,7 +223,7 @@ export default function Page() {
           NSE and BSE (equity markets) close at 3:30 PM IST because Indian company valuations are primarily driven by domestic factors. MCX commodities — gold, silver, crude oil, copper — are globally priced. The benchmark prices are set in New York (COMEX, NYMEX) and London (LME), which are active while India is in the evening.
         </p>
         <p style={prose}>
-          If MCX closed at 3:30 PM, Indian commodity traders would have no way to react to a Fed rate decision at 7:30 PM or an EIA inventory surprise at 8 PM. The {closeLabel} close captures almost the entire active US trading session.
+          If MCX closed at 3:30 PM, Indian commodity traders would have no way to react to US inflation data at {usDataTime} or an EIA inventory surprise on the same evening. The {closeLabel} close captures almost the entire active US trading session.
         </p>
 
         <h2 style={h2}>The Dead Zone: When NOT to Trade MCX</h2>
@@ -250,10 +255,10 @@ export default function Page() {
             <tbody>
               {[
                 { day: 'Monday', event: 'Weekend gap fill, China PMI data', commodity: 'Copper, Gold', move: 'Moderate' },
-                { day: 'Tuesday', event: 'US Consumer Confidence (usually 7:30 PM IST)', commodity: 'Gold, Crude', move: 'Low–Moderate' },
+                { day: 'Tuesday', event: `US Consumer Confidence (usually ${confidenceTime} IST)`, commodity: 'Gold, Crude', move: 'Low–Moderate' },
                 { day: 'Wednesday ⚠', event: `EIA Crude Oil Inventory (~${eiaWindow} IST)`, commodity: 'Crude Oil', move: 'HIGH — ₹100–400/bbl in minutes' },
                 { day: 'Thursday', event: `EIA Natural Gas Storage (~${eiaWindow} IST), US Jobless Claims`, commodity: 'Natural Gas, Gold', move: 'High for Nat Gas' },
-                { day: 'Friday', event: 'Non-Farm Payrolls (first Friday of month, ~6:00 PM IST)', commodity: 'Gold, Silver, Crude', move: 'Very High on NFP Friday' },
+                { day: 'Friday', event: `Non-Farm Payrolls (usually first Friday of month, ${usDataTime} IST)`, commodity: 'Gold, Silver, Crude', move: 'Very High on NFP Friday' },
               ].map((r, i) => (
                 <tr key={i} style={{ background: r.day.includes('Wednesday') ? '#FFF8F0' : i % 2 === 0 ? 'white' : '#FAFAF7' }}>
                   <td style={{ ...td, fontWeight: r.day.includes('Wednesday') ? 700 : 500, color: r.day.includes('Wednesday') ? '#E05C00' : '#18180F' }}>{r.day}</td>

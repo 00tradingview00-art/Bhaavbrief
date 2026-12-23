@@ -52,12 +52,12 @@ const FAQ_SCHEMA = {
     {
       '@type': 'Question',
       name: 'What is the best time to trade MCX crude oil?',
-      acceptedAnswer: { '@type': 'Answer', text: 'MCX crude oil has two peak windows: (1) 6:30–7:30 PM IST when the US crude oil market opens and trading resumes on NYMEX, and (2) Wednesdays at 8:00–8:30 PM IST when the EIA US crude inventory report is released. The inventory report is the single biggest weekly event for crude — a surprise build or draw causes immediate 1–4% moves. Avoid trading crude in the Indian morning session (9 AM–3 PM) unless a major geopolitical event is live.' },
+      acceptedAnswer: { '@type': 'Answer', text: 'MCX crude oil has two peak windows: (1) the start of the US trading day, from about 6:30 PM IST (7:30 PM from early November to mid-March), and (2) the EIA US crude inventory report, released Wednesdays at 8:00 PM IST, or 9:00 PM from early November to mid-March. The inventory report is the single biggest weekly event for crude — a surprise build or draw causes immediate 1–4% moves. Avoid trading crude in the Indian morning session (9 AM–3 PM) unless a major geopolitical event is live.' },
     },
     {
       '@type': 'Question',
       name: 'What is the best time to trade MCX silver?',
-      acceptedAnswer: { '@type': 'Answer', text: 'MCX silver follows gold closely, so the same 7 PM–11 PM IST window applies. Silver additionally reacts to US manufacturing data (ISM PMI, released around 7:30 PM IST on the first business day of each month), which reflects industrial demand. Silver tends to be the more volatile metal — a 1.5–2% single-session move is common during the US session. If you prefer lower volatility, trade in the morning session; if you want maximum movement and liquidity, trade in the evening.' },
+      acceptedAnswer: { '@type': 'Answer', text: 'MCX silver follows gold closely, so the same 7 PM–11 PM IST window applies. Silver additionally reacts to US manufacturing data (ISM PMI, released at 7:30 PM IST, or 8:30 PM from early November to mid-March, on the first business day of each month), which reflects industrial demand. Silver tends to be the more volatile metal — a 1.5–2% single-session move is common during the US session. If you prefer lower volatility, trade in the morning session; if you want maximum movement and liquidity, trade in the evening.' },
     },
     {
       '@type': 'Question',
@@ -151,7 +151,7 @@ export default function Page() {
 
         <h2 style={h2}>Why 7 PM is When MCX Really Wakes Up</h2>
         <p style={prose}>
-          At 7:00–7:30 PM IST, the New York Mercantile Exchange (NYMEX) and COMEX open for the regular session. This is where the world&apos;s oil and gold prices are ultimately set. Within minutes of the US open, MCX gold and crude volumes spike — sometimes 3–5× the morning average.
+          NYMEX and COMEX trade almost round the clock, but they are busiest during the US day. Major US data lands at 6:00 PM IST (7:00 PM from early November to mid-March), and US markets open an hour later. These exchanges are where the world&apos;s oil and gold prices are ultimately set. As US trading gets going, MCX gold and crude volumes spike — sometimes 3–5× the morning average.
         </p>
         <p style={prose}>
           The reason is simple: Indian MCX prices are derived from US benchmark prices (COMEX for gold/silver, NYMEX for crude oil), converted via the USD/INR exchange rate. During the day, MCX prices track overnight COMEX/NYMEX closing prices. The evening session is where live price discovery happens — where today&apos;s data, news, and trades actually set prices.
@@ -164,22 +164,22 @@ export default function Page() {
 
         <h3 style={h3}>MCX Gold &amp; Silver</h3>
         <p style={prose}>
-          Peak window: <strong>7:00 PM – 10:30 PM IST</strong>. Volume drops sharply after 10:30 PM as COMEX trading slows. Key events: US CPI (released ~6:00–7:00 PM IST, first Tuesday after the 10th of each month), Federal Reserve rate decisions (8:00–8:30 PM IST), and non-farm payrolls (7:30 PM IST on first Friday of each month).
+          Peak window: <strong>7:00 PM – 10:30 PM IST</strong>, about an hour later from early November to mid-March. Volume usually thins after that. Key events: US CPI (monthly, 6:00 PM IST) and non-farm payrolls (usually the first Friday, 6:00 PM IST), both at 7:00 PM IST in those winter months. Federal Reserve rate decisions come at 11:30 PM IST (12:30 AM in winter), at or after the MCX close.
         </p>
 
         <h3 style={h3}>MCX Crude Oil</h3>
         <p style={prose}>
-          Two peak windows: <strong>6:30–8:30 PM IST</strong> (NYMEX open + EIA inventory) and <strong>9:00–10:00 PM IST</strong> (US trading hours active). <strong>Wednesday 8:00–8:30 PM IST</strong> is the single most important weekly event — EIA crude inventory report. A surprise draw of 3M+ barrels typically triggers a ₹150–300 jump in MCX crude; a large build triggers a sharp fall.
+          Two peak windows: <strong>6:30–8:30 PM IST</strong> (US open + EIA inventory) and <strong>9:00–10:00 PM IST</strong> (US trading hours active), each about an hour later from early November to mid-March. <strong>Wednesday 8:00 PM IST</strong> (9:00 PM in winter) is the single most important weekly event — EIA crude inventory report. A surprise draw of 3M+ barrels typically triggers a ₹150–300 jump in MCX crude; a large build triggers a sharp fall.
         </p>
 
         <h3 style={h3}>MCX Base Metals (Copper, Zinc, Lead, Aluminium)</h3>
         <p style={prose}>
-          Peak window: <strong>3:15 PM – 6:30 PM IST</strong>. The London Metal Exchange (LME) ring closes at 3:15 PM IST — this is when official LME prices are set, which MCX base metal contracts directly reference. The second window is 7:30 PM IST when US Copper and base metals trade on COMEX.
+          Peak window: <strong>3:15 PM – 6:30 PM IST</strong>. The London Metal Exchange (LME) ring closes at 3:15 PM IST — this is when official LME prices are set, which MCX base metal contracts directly reference. The second window is the US day, from about 7:30 PM IST (8:30 PM from early November to mid-March), when COMEX copper is busiest.
         </p>
 
         <h3 style={h3}>MCX Natural Gas</h3>
         <p style={prose}>
-          Natural Gas is extreme — avoid it unless you know exactly what you&apos;re doing. Peak window: <strong>7:00–10:30 PM IST</strong>. The single most important event: EIA natural gas storage report, released every <strong>Thursday ~8:30 PM IST</strong>. A surprise draw or build can move MCX nat gas 5–10% in minutes. This is the highest-risk MCX contract for beginners.
+          Natural Gas is extreme — avoid it unless you know exactly what you&apos;re doing. Peak window: <strong>7:00–10:30 PM IST</strong>, about an hour later in winter. The single most important event: EIA natural gas storage report, released every <strong>Thursday at 8:00 PM IST</strong> (9:00 PM from early November to mid-March). A surprise draw or build can move MCX nat gas 5–10% in minutes. This is the highest-risk MCX contract for beginners.
         </p>
 
         <h2 style={h2}>Key Weekly Events Calendar (IST)</h2>
@@ -196,12 +196,12 @@ export default function Page() {
             <tbody>
               {[
                 { day: 'Monday', time: '—', event: 'China Caixin Manufacturing PMI (monthly, early IST)', impact: 'Copper, Zinc, Base metals' },
-                { day: 'Tuesday', time: '7:00–7:30 PM', event: 'API crude oil inventory (unofficial weekly)', impact: 'MCX Crude ±₹50–200' },
-                { day: 'Wednesday', time: '8:00–8:30 PM', event: 'EIA crude oil inventory (official weekly)', impact: 'MCX Crude ±₹150–400' },
-                { day: 'Thursday', time: '8:30–9:00 PM', event: 'EIA natural gas storage', impact: 'MCX Nat Gas ±3–10%' },
-                { day: 'Friday', time: '7:30 PM (monthly)', event: 'US Non-Farm Payrolls (first Friday)', impact: 'Gold, Silver, Crude' },
-                { day: 'Monthly', time: '~6:00–7:00 PM', event: 'US CPI (Consumer Price Index)', impact: 'Gold, Silver (major)' },
-                { day: 'Monthly', time: '8:00–8:30 PM', event: 'FOMC rate decision (8 per year)', impact: 'All MCX — biggest event' },
+                { day: 'Wednesday', time: '2:00 AM (3:00 AM Nov–mid-Mar)', event: 'API crude oil inventory (unofficial weekly, Tuesday in the US)', impact: 'MCX Crude, at the Wednesday open' },
+                { day: 'Wednesday', time: '8:00 PM (9:00 PM Nov–mid-Mar)', event: 'EIA crude oil inventory (official weekly)', impact: 'MCX Crude ±₹150–400' },
+                { day: 'Thursday', time: '8:00 PM (9:00 PM Nov–mid-Mar)', event: 'EIA natural gas storage', impact: 'MCX Nat Gas ±3–10%' },
+                { day: 'Friday', time: '6:00 PM (7:00 PM Nov–mid-Mar)', event: 'US Non-Farm Payrolls (monthly, usually first Friday)', impact: 'Gold, Silver, Crude' },
+                { day: 'Monthly', time: '6:00 PM (7:00 PM Nov–mid-Mar)', event: 'US CPI (Consumer Price Index)', impact: 'Gold, Silver (major)' },
+                { day: 'Monthly', time: '11:30 PM (12:30 AM Nov–mid-Mar)', event: 'FOMC rate decision (8 per year)', impact: 'All MCX — biggest event, felt at the next open' },
               ].map((r, i) => (
                 <tr key={i} style={{ background: i % 2 === 0 ? 'white' : '#FAFAF7' }}>
                   <td style={{ ...td, fontWeight: 500 }}>{r.day}</td>

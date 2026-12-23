@@ -57,7 +57,7 @@ const FAQ_SCHEMA = {
     {
       '@type': 'Question',
       name: 'What time does COMEX open in India?',
-      acceptedAnswer: { '@type': 'Answer', text: 'COMEX operates in two sessions. The electronic (Globex) session runs nearly 24 hours: it opens Sunday 11:00 PM IST and runs through Friday 11:30 PM IST with a 60-minute daily break. The main open-outcry (pit) session that sees the highest volume is 7:00 PM – 11:30 PM IST (Monday to Friday). The most important COMEX trading window for Indian traders is 7:00 PM – 10:30 PM IST — this is when COMEX volume peaks, spreads tighten, and MCX gold sees its largest price moves of the day.' },
+      acceptedAnswer: { '@type': 'Answer', text: 'COMEX gold trades electronically on CME Globex for about 23 hours a day, from 6:00 PM to 5:00 PM US Eastern, Sunday to Friday, with a 60-minute daily break. In India that runs from Monday 3:30 AM IST to Saturday 2:30 AM IST, with the break from 2:30 to 3:30 AM. From early November to mid-March, add one hour to each of these times. The busiest stretch for Indian traders starts with the US morning data releases, at about 6:00 PM IST (7:00 PM from early November to mid-March), and runs into the late evening.' },
     },
     {
       '@type': 'Question',
@@ -207,10 +207,10 @@ export default function Page() {
             </thead>
             <tbody>
               {[
-                { session: 'Asian overnight', time: '11:00 PM – 9:00 AM IST', what: 'Low COMEX volume. China, Japan trading affects metals but lightly.', impact: 'Thin MCX overnight session (if open)' },
+                { session: 'Overnight and Asia', time: 'After settlement – 9:00 AM IST', what: 'Lower COMEX volume. China and Japan trading affects metals lightly. Daily break 2:30–3:30 AM IST (3:30–4:30 AM Nov to mid-Mar).', impact: 'Moves while MCX is shut show up in the MCX open' },
                 { session: 'London open', time: '1:30 PM – 5:30 PM IST', what: 'European banks enter. LME metals trade. Volume rises on gold.', impact: 'MCX base metals (copper, zinc) move most' },
-                { session: 'COMEX open (main)', time: '7:00 PM – 11:30 PM IST', what: 'US regular session opens. Maximum volume. US data released here.', impact: 'MCX gold and silver peak volatility. Major moves happen here.' },
-                { session: 'COMEX close', time: '11:30 PM IST', what: 'COMEX regular session closes. Electronic continues but thin.', impact: 'MCX closes at 11:30 PM IST (11:55 PM from early November to mid-March)' },
+                { session: 'US trading hours', time: '6:00 PM – 11:00 PM IST (7:00 PM – 12:00 AM Nov to mid-Mar)', what: 'US morning. Major data released, volume at its highest.', impact: 'MCX gold and silver peak volatility. Major moves happen here.' },
+                { session: 'COMEX daily settlement', time: '11:00 PM IST (12:00 AM Nov to mid-Mar)', what: 'Official gold settlement price is set at 1:30 PM US Eastern. Electronic trading continues.', impact: 'MCX closes at 11:30 PM IST, after this settlement. From early November to mid-March it closes at 11:55 PM, just before it' },
               ].map((r, i) => (
                 <tr key={i} style={{ background: i === 2 ? '#FFFBF5' : i % 2 === 0 ? 'white' : '#FAFAF7' }}>
                   <td style={{ ...td, fontWeight: i === 2 ? 600 : 400 }}>{r.session}</td>

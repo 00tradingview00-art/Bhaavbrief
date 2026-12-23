@@ -44,7 +44,7 @@
         },
         {
           "title": "The US session is where gold moves",
-          "body": "Gold, silver and crude make their biggest daily moves during the US market session. COMEX opens at ~6:30 PM IST. The EIA crude inventory report drops every Wednesday at ~8:00 PM IST. This is when positions are made or broken.",
+          "body": "Gold, silver and crude make their biggest daily moves during the US market session. US data starts landing at 6 PM IST, and the EIA crude inventory report drops every Wednesday at 8 PM IST (both an hour later, Nov to mid-Mar). This is when positions are made or broken.",
           "callout": "Best hours for gold, silver & crude: 7 PM to the MCX close"
         },
         {
@@ -71,9 +71,9 @@
           "callout": "MCX ₹/bbl = WTI $/bbl × USD/INR — currency always in the formula"
         },
         {
-          "title": "A 6.5-hour gap creates daily surprises",
-          "body": "WTI closes for active trading at ~2:30 AM IST. MCX reopens at 9 AM IST. During that 6.5-hour gap, the price is static on MCX while WTI continues to move. The first MCX crude candle often gaps significantly from the previous MCX close.",
-          "callout": "6.5-hour gap: WTI close (2:30 AM IST) → MCX open (9 AM IST)"
+          "title": "The overnight gap creates daily surprises",
+          "body": "MCX shuts at 11:30 PM IST (11:55 PM Nov to mid-Mar) and reopens at 9 AM. WTI trades through most of those 9-plus hours while the MCX price stands still. The first MCX crude candle often gaps significantly from the previous MCX close.",
+          "callout": "9-hour-plus gap: MCX close → MCX open (9 AM IST)"
         }
       ],
       "punchline": "Watch WTI. Track USD/INR. Account for the session gap.",
