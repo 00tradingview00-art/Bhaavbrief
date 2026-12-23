@@ -20,6 +20,7 @@
 
 import fs from 'node:fs'
 import path from 'node:path'
+import { describeEiaError } from './lib/eiaError.mjs'
 
 // Load .env.local for standalone/local runs — CI sets EIA_API_KEY directly.
 const envFile = path.join(process.cwd(), '.env.local')
@@ -44,7 +45,10 @@ if (!API_KEY) {
 async function fetchSeries(url, params) {
   const qs = new URLSearchParams({ api_key: API_KEY, ...params })
   const res = await fetch(`${url}?${qs}`, { signal: AbortSignal.timeout(10000) })
-  if (!res.ok) throw new Error(`EIA API error ${res.status} for ${url}`)
+  if (!res.ok) {
+    const why = describeEiaError(res.status, await res.text().catch(() => ''), API_KEY)
+    throw new Error(`EIA API error ${why} for ${url}`)
+  }
   const json = await res.json()
   return json?.response?.data ?? []
 }

@@ -30,6 +30,7 @@ import { formatApprovedLinks } from '../lib/learn-link-map.js'
 import { escapeBareLessThan } from './lib/mdxSafe.mjs'
 import { redisCommand, redisSetJSON } from './lib/redisClient.js'
 import { checkDutyFacts, loadDutyConstants } from './lib/dutyFactsCheck.mjs'
+import { describeEiaError } from './lib/eiaError.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.join(__dirname, '..')
@@ -768,6 +769,11 @@ async function checkEIA(lastEia) {
   try {
     const url = `https://api.eia.gov/v2/petroleum/sum/sndw/data/?api_key=${process.env.EIA_API_KEY}&frequency=weekly&data[0]=value&sort[0][column]=period&sort[0][direction]=desc&offset=0&length=2`
     const res = await fetch(url, { signal: AbortSignal.timeout(10000) })
+    if (!res.ok) {
+      // Without this line a rejected key looks exactly like "no new print".
+      console.warn('EIA fetch failed:', describeEiaError(res.status, await res.text().catch(() => ''), process.env.EIA_API_KEY))
+      return null
+    }
     const data = await res.json()
     const latest = data?.response?.data?.[0]
 
@@ -783,6 +789,9 @@ async function checkEIA(lastEia) {
     try {
       const ngUrl = `https://api.eia.gov/v2/natural-gas/stor/wkly/data/?api_key=${process.env.EIA_API_KEY}&frequency=weekly&data[0]=value&sort[0][column]=period&sort[0][direction]=desc&offset=0&length=2`
       const ngRes = await fetch(ngUrl, { signal: AbortSignal.timeout(10000) })
+      if (!ngRes.ok) {
+        throw new Error(describeEiaError(ngRes.status, await ngRes.text().catch(() => ''), process.env.EIA_API_KEY))
+      }
       const ngData = await ngRes.json()
       const ngLatest = ngData?.response?.data?.[0]
       const ngPrev   = ngData?.response?.data?.[1]
