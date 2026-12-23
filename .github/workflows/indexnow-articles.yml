@@ -1,0 +1,41 @@
+name: IndexNow New Articles
+
+# Tells Bing about new articles. It follows the publishing workflows because
+# their commits are made with GITHUB_TOKEN, which never starts a push-triggered
+# run. The push trigger is for articles added by hand.
+# The names below must match each workflow's `name:` (tested in
+# scripts/lib/indexNowArticles.test.mjs).
+on:
+  workflow_run:
+    workflows:
+      - BhaavBrief Evening MCX Close Brief
+      - BhaavBrief Intelligence Engine
+      - Daily Keyword Article
+    types: [completed]
+  push:
+    branches: [main]
+    paths: ['content/articles/**']
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      # Added since the publishing run started (or since the push), whatever the
+      # run's own result: a run can commit an article and then fail later on.
+      - name: Ping IndexNow for new articles
+        env:
+          BASE_SHA: ${{ github.event.workflow_run.head_sha || github.event.before }}
+        run: |
+          git fetch --quiet --depth=1 origin "$BASE_SHA"
+          files=$(git diff --diff-filter=A --name-only "$BASE_SHA" HEAD -- content/articles)
+          node scripts/ping-indexnow-articles.mjs $files
