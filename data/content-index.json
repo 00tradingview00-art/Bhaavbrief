@@ -20,6 +20,27 @@
     "commodity": ""
   },
   {
+    "type": "article",
+    "slug": "2026-12-23-mcx-vs-forex-trading-india",
+    "href": "/articles/2026-12-23-mcx-vs-forex-trading-india",
+    "title": "MCX Commodities vs Forex Trading — Which Suits Indian Traders Better?",
+    "description": "Confused about MCX vs forex trading which is better India? This guide breaks down mechanisms, duties, and real episodes to help Indian traders decide.",
+    "excerpt": "The debate around MCX vs forex trading which is better India comes down to two fundamentally different risk architectures — one priced in rupees with physical delivery roots, the other a pure currency",
+    "date": "2026-12-23",
+    "edition": "keyword-brief",
+    "tags": [
+      "macro",
+      "mcx",
+      "india",
+      "metals"
+    ],
+    "commodity": "macro",
+    "commodities": [
+      "macro"
+    ],
+    "priceAtPublish": 0
+  },
+  {
     "type": "hawk-scan",
     "slug": "2026-12-22-mcx-crude-surges-4-27-to-7-834-bbl-breaks-week-high",
     "href": "/articles/2026-12-22-mcx-crude-surges-4-27-to-7-834-bbl-breaks-week-high",
@@ -7185,7 +7206,7 @@
     "href": "/articles/2026-07-24-eia-gas-storage-mcx-natural-gas",
     "title": "How the US EIA Natural Gas Storage Report Moves MCX Natural Gas Prices",
     "description": "Learn how the EIA natural gas storage report affects MCX India prices — the transmission pathway, India-specific factors, and key data points to watch.",
-    "excerpt": "Understanding how the EIA natural gas storage report affects MCX India prices is essential for anyone trading the most volatile commodity on the exchange. Every Thursday at 8 PM IST, a single US gover",
+    "excerpt": "Understanding how the EIA natural gas storage report affects MCX India prices is essential for anyone trading the most volatile commodity on the exchange. Every Thursday at 8:00 PM IST, or 9:00 PM fro",
     "date": "2026-07-24",
     "edition": "keyword-brief",
     "tags": [
