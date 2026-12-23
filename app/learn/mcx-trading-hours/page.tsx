@@ -13,8 +13,10 @@ import { istParts, mcxCloseMinutesIST, mcxCloseLabelIST, formatMinutesIST, isUsD
 export async function generateMetadata(): Promise<Metadata> {
   const closeLabel = mcxCloseLabelIST(istParts().date)
   return {
-    title: 'MCX Trading Hours in India 2026 — Session Timings, Best Windows & Commodity Guide',
-    description: `MCX trading hours: 9:00 AM to ${closeLabel} IST (Monday–Friday). Gold, Silver trade until ${closeLabel}. Crude Oil until ${closeLabel}. Full guide to morning vs evening sessions, EIA timing, COMEX overlap, and when NOT to trade MCX.`,
+    // Kept short, with no year and both close times, so a search result cached
+    // for months does not go stale.
+    title: 'MCX Trading Hours: Gold, Silver Mini & Crude Oil Timings',
+    description: 'MCX is open 9 AM to 11:30 PM IST (11:55 PM early Nov to mid-Mar). Gold, Silver Mini and Crude Oil timings, best hours to trade and when to avoid.',
     keywords: [
       'MCX trading hours India 2026',
       'MCX market open time India',
@@ -165,6 +167,34 @@ export default function Page() {
 
         <div style={infoBox}>
           <strong>MCX trading hours: 9:00 AM to {closeLabel} IST, Monday to Friday.</strong> MCX does NOT close at 5 PM like the stock market. The evening session (7–{closeLabel}) is when COMEX gold and NYMEX crude are most active — this is the highest-volume window for most MCX commodity traders.
+        </div>
+
+        <h2 style={h2}>Silver Mini Trading Time and Closing Time</h2>
+        <p style={prose}>
+          MCX Silver Mini (SILVERM, 5 kg lot) trades in one continuous session, Monday to Friday, with the same hours as the other MCX silver and gold contracts. The closing time at this time of year is <strong>{closeLabel} IST</strong>.
+        </p>
+        <div style={{ overflowX: 'auto', marginBottom: 28 }}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', border: '1px solid #E5E5DC' }}>
+            <thead>
+              <tr>
+                <th style={th}>Silver Mini</th>
+                <th style={{ ...th, ...mono }}>IST Time</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ['Opens', '9:00 AM'],
+                ['Closes, mid-March to early November', '11:30 PM'],
+                ['Closes, early November to mid-March', '11:55 PM'],
+                ['Most active (COMEX silver open)', `7:00 PM to ${closeLabel}`],
+              ].map(([label, time]) => (
+                <tr key={label}>
+                  <td style={{ ...td, fontWeight: 500 }}>{label}</td>
+                  <td style={{ ...td, ...mono, fontSize: 13, fontWeight: 600 }}>{time}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
 
         <h2 style={h2}>MCX Session Quality Throughout the Day</h2>
