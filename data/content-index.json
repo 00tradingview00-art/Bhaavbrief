@@ -1,5 +1,23 @@
 [
   {
+    "type": "article",
+    "slug": "2026-12-23-mcx-silver-breaks-below-20-day-average-on-industrial-demand-",
+    "href": "/articles/2026-12-23-mcx-silver-breaks-below-20-day-average-on-industrial-demand-",
+    "title": "MCX Silver Breaks Below 20-Day Average on Industrial Demand Contraction",
+    "description": "MCX Silver slides 2.44% to ₹146,680/kg as PV thrifting and semiconductor weakness signal industrial demand reset through 2026.",
+    "excerpt": "WHAT HAPPENED MCX Silver down 2.44% to ₹146,680/kg — breaking below the 20-day simple moving average of ₹154,039 for the first time in this cycle. The move is structural, not cyclical: photovoltaic si",
+    "date": "2026-12-23T10:26:40.907Z",
+    "edition": "flash",
+    "tags": [
+      "MCX Silver"
+    ],
+    "commodity": "MCX Silver",
+    "commodities": [
+      "MCX Silver"
+    ],
+    "priceAtPublish": 146680
+  },
+  {
     "type": "brief",
     "slug": "edition-173",
     "href": "/briefs/edition-173",
