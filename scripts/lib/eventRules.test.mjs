@@ -120,4 +120,17 @@ describe('applyComputedDates', () => {
     const e = { id: 'us_cpi', cadence_type: 'manual', next_release_utc: '2026-09-11T12:30:00Z' }
     expect(applyComputedDates([e], now, { gold: { expiry: '2026-10-05' } })[0]).toBe(e)
   })
+
+  it('corrects a saved future date that a holiday exception has cancelled (Christmas 2026: gas on Wed 23)', () => {
+    const e = { id: 'eia_natural_gas_storage', cadence_type: 'rule_based', next_release_utc: '2026-12-24T15:30:00.000Z' }
+    const wednesdayMorning = new Date('2026-12-23T06:00:00Z')
+    expect(applyComputedDates([e], wednesdayMorning, null)[0].next_release_utc).toBe('2026-12-23T17:00:00.000Z')
+    const afterRelease = new Date('2026-12-23T18:00:00Z')
+    expect(applyComputedDates([e], afterRelease, null)[0].next_release_utc).toBe('2026-12-31T15:30:00.000Z')
+  })
+
+  it('knows the 2027 holiday weeks (Martin Luther King Jr. Day: petroleum on Thu 21 Jan)', () => {
+    const e = { id: 'eia_petroleum_status_report', cadence_type: 'rule_based', next_release_utc: '2027-01-13T15:30:00.000Z' }
+    expect(applyComputedDates([e], new Date('2027-01-18T06:00:00Z'), null)[0].next_release_utc).toBe('2027-01-21T17:00:00.000Z')
+  })
 })

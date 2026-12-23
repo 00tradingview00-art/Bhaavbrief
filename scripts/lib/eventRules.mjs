@@ -56,10 +56,22 @@ export const HOLIDAY_OVERRIDES = {
   eia_natural_gas_storage: [
     // Thanksgiving week: usual Thu 10:30 ET → Wed 25 Nov, 12:00 ET.
     { replaces: '2026-11-26', dateEt: '2026-11-25', hourEt: 12, minEt: 0 },
+    // Christmas week: usual Thu 24 Dec 10:30 ET → Wed 23 Dec, 12:00 ET.
+    { replaces: '2026-12-24', dateEt: '2026-12-23', hourEt: 12, minEt: 0 },
+    // 2027: Veterans Day and Thanksgiving weeks.
+    { replaces: '2027-11-11', dateEt: '2027-11-10', hourEt: 12, minEt: 0 },
+    { replaces: '2027-11-25', dateEt: '2027-11-24', hourEt: 12, minEt: 0 },
   ],
   eia_petroleum_status_report: [
     // Veterans Day week (observed Wed 11 Nov 2026): usual Wed 10:30 ET → Thu 12 Nov, 12:00 ET.
     { replaces: '2026-11-11', dateEt: '2026-11-12', hourEt: 12, minEt: 0 },
+    // 2027: Monday-holiday weeks, all Thu 12:00 ET.
+    { replaces: '2027-01-20', dateEt: '2027-01-21', hourEt: 12, minEt: 0 },
+    { replaces: '2027-02-17', dateEt: '2027-02-18', hourEt: 12, minEt: 0 },
+    { replaces: '2027-06-02', dateEt: '2027-06-03', hourEt: 12, minEt: 0 },
+    { replaces: '2027-07-07', dateEt: '2027-07-08', hourEt: 12, minEt: 0 },
+    { replaces: '2027-09-08', dateEt: '2027-09-09', hourEt: 12, minEt: 0 },
+    { replaces: '2027-10-13', dateEt: '2027-10-14', hourEt: 12, minEt: 0 },
   ],
 }
 
@@ -152,7 +164,12 @@ export function applyComputedDates(events, now, instruments) {
   return events.map((event) => {
     if (event.cadence_type === 'rule_based') {
       const rule = RULES[event.id]
-      if (!rule || new Date(event.next_release_utc).getTime() > now.getTime()) return event
+      if (!rule) return event
+      // A saved future date is kept, unless it is a regular slot that a holiday
+      // exception has since cancelled.
+      const cancelled = (HOLIDAY_OVERRIDES[event.id] ?? [])
+        .some((o) => o.replaces === String(event.next_release_utc).slice(0, 10))
+      if (!cancelled && new Date(event.next_release_utc).getTime() > now.getTime()) return event
       const next = 'hourEt' in rule
         ? resolveEasternOccurrence(event.id, now, rule.dow, rule.hourEt, rule.minEt)
         : nextOccurrence(now, rule.dow, rule.hourUtc, rule.minUtc)
