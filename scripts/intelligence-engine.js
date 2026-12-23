@@ -26,6 +26,7 @@ import Anthropic from '@anthropic-ai/sdk'
 import { fetchKiteHistorical, computeTechnicalLevels, formatTechnicalBlock } from './lib/technicals.js'
 import { isTradingHoliday, getHolidayName, todayIST } from './lib/holidays.js'
 import { mcxCloseLabelIST } from './lib/mcxHours.js'
+import { timeFactsFor } from './lib/releaseTimesCheck.mjs'
 import { formatApprovedLinks } from '../lib/learn-link-map.js'
 import { escapeBareLessThan } from './lib/mdxSafe.mjs'
 import { redisCommand, redisSetJSON } from './lib/redisClient.js'
@@ -881,6 +882,7 @@ A HAWK-SCAN fires only on extreme market events (>3% move or major EIA data). Th
 
 TIME: ${timeStr} IST, ${dateStr}
 HAWK TRIGGER: ${hawkTrigger}
+${timeFactsFor(todayIST())}
 
 PRICE MOVES:
 ${moveBlock}
@@ -1038,6 +1040,7 @@ CURRENT MCX PRICES [${dataLabel}, ${timeStr} IST, USD/INR ₹${prices.usdinr?.to
 
 TRIGGERED AT: ${timeStr} IST, ${dateStr}
 SESSION: ${session.toUpperCase()} — ${SESSION_FOCUS[session]}
+${timeFactsFor(todayIST())}
 
 WHAT FIRED THIS ARTICLE:
 ${moveBlock}
@@ -1168,6 +1171,7 @@ async function generateGeoArticle({ geoEvents, prices }) {
 A geopolitical or macro event is breaking that directly affects MCX prices.
 
 TIME: ${timeStr} IST, ${dateStr}
+${timeFactsFor(todayIST())}
 
 BREAKING NEWS HEADLINES:
 ${headlines}
