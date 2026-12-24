@@ -87,6 +87,28 @@
   },
   {
     "type": "article",
+    "slug": "2026-12-24-mcx-close-24dec2026-gold-rally-gas-crash",
+    "href": "/articles/2026-12-24-mcx-close-24dec2026-gold-rally-gas-crash",
+    "title": "MCX Close 24 Dec: Gold Rally, Gas Crash on Risk-Off",
+    "description": "MCX Close 24 Dec 2026: Silver +1.72%, Gold +0.91% led defensives; NatGas -2.20% on EIA miss. COMEX Gold +0.78% confirms overnight bullish tone.",
+    "excerpt": "Risk-off sentiment dominated MCX on 24 December, with precious metals rallying while energy contracted. Silver led gains, closing +1.72% at ₹150210/kg, followed by Gold +0.91% at ₹125400/10g. The sess",
+    "date": "2026-12-23T18:30:00.000Z",
+    "edition": "evening-brief",
+    "tags": [
+      "MCX Close",
+      "Evening Brief",
+      "Gold Silver",
+      "Natural Gas",
+      "Overnight Watch"
+    ],
+    "commodity": "multi",
+    "commodities": [
+      "multi"
+    ],
+    "priceAtPublish": 0
+  },
+  {
+    "type": "article",
     "slug": "2026-12-23-mcx-silver-falls-2-45-as-industrial-demand-thrifts",
     "href": "/articles/2026-12-23-mcx-silver-falls-2-45-as-industrial-demand-thrifts",
     "title": "MCX Silver Falls 2.45% as Industrial Demand Thrifts",
