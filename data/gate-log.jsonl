@@ -823,3 +823,4 @@
 {"type":"generation_call","call":"consistency_check","promptVersion":null,"model":"claude-haiku-4-5-20251001","inputTokens":763,"outputTokens":98,"latencyMs":1503,"payloadHash":"536a643e2649b891","calledAt":"2026-12-24T04:01:36.473Z"}
 {"type":"generation_call","call":"arc_detection","promptVersion":null,"model":"claude-haiku-4-5-20251001","inputTokens":846,"outputTokens":180,"latencyMs":2126,"payloadHash":"42adfb8ceecd72ad","calledAt":"2026-12-24T04:01:37.978Z"}
 {"type":"gate_run","edition":174,"briefPath":"content/briefs/edition-174.mdx","clean":false,"issueCount":2,"blockerCount":0,"warningCount":2,"hasInternalError":false,"durationMs":2980,"checkedAt":"2026-12-24T04:01:43.204Z"}
+{"type":"gate_run","edition":null,"briefPath":"content/articles/2026-12-24-mcx-close-24dec2026-gold-rally-gas-crash.mdx","clean":false,"issueCount":2,"blockerCount":0,"warningCount":2,"hasInternalError":false,"durationMs":3104,"checkedAt":"2026-12-24T20:47:24.539Z"}
