@@ -1,5 +1,26 @@
 [
   {
+    "type": "brief",
+    "slug": "edition-174",
+    "href": "/briefs/edition-174",
+    "title": "Silver Breaks Higher as Gold Hits ₹125254 on Christmas Eve",
+    "description": "Silver led all commodities higher today as safe-haven demand and industrial buying converged, while crude fell sharply on supply concerns.",
+    "excerpt": "MCX Gold ₹125254 | Crude ₹7518 | USDINR ₹92.73 — Gold +0.79% | Crude -0.67% | Silver +1.07% Yesterday's Edge — Result: Edition #173 watched whether MCX NATGAS would close above 332. Rejected ✗, now at",
+    "date": "2026-12-24T04:01:08.167Z",
+    "edition": "174",
+    "tags": [
+      "MCX Silver",
+      "MCX Gold",
+      "MCX Crude"
+    ],
+    "commodities": [
+      "MCX Silver",
+      "MCX Gold",
+      "MCX Crude"
+    ],
+    "commodity": ""
+  },
+  {
     "type": "article",
     "slug": "2026-12-23-mcx-silver-falls-2-45-as-industrial-demand-thrifts",
     "href": "/articles/2026-12-23-mcx-silver-falls-2-45-as-industrial-demand-thrifts",
