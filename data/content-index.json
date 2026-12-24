@@ -1,6 +1,28 @@
 [
   {
     "type": "hawk-scan",
+    "slug": "2026-12-24-mcx-nat-gas-plunges-6-31-to-321-mmbtu-eia-storage-miss",
+    "href": "/articles/2026-12-24-mcx-nat-gas-plunges-6-31-to-321-mmbtu-eia-storage-miss",
+    "title": "MCX Nat Gas plunges 6.31% to ₹321/mmBtu — EIA storage miss",
+    "description": "MCX Nat Gas ₹321/mmBtu · –6.31% · PLUNGING. EIA storage report at 9:00 PM IST likely triggered wider-than-seasonal withdrawal signal.",
+    "excerpt": "MCX Natural Gas has collapsed 6.31% to ₹321/mmBtu, triggering Hawk-Scan just 33 minutes before MCX close, following the 9:00 PM IST EIA petroleum and natural gas storage report at 8:00 PM IST US time ",
+    "date": "2026-12-24T23:22:00.000Z",
+    "edition": "hawk-scan",
+    "tags": [
+      "MCX Nat Gas",
+      "MCX Silver",
+      "MCX Gold",
+      "Henry Hub",
+      "EIA Storage"
+    ],
+    "commodity": "MCX Nat Gas",
+    "commodities": [
+      "MCX Nat Gas"
+    ],
+    "priceAtPublish": 321
+  },
+  {
+    "type": "hawk-scan",
     "slug": "2026-12-24-mcx-nat-gas-plunges-6-69-to-320-mmbtu-breaks-below-20-day-sm",
     "href": "/articles/2026-12-24-mcx-nat-gas-plunges-6-69-to-320-mmbtu-breaks-below-20-day-sm",
     "title": "MCX Nat Gas plunges 6.69% to ₹320/mmBtu — breaks below 20-day SMA",
