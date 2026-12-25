@@ -1,5 +1,26 @@
 [
   {
+    "type": "article",
+    "slug": "2026-12-25-india-power-tariff-mcx-aluminium-cost",
+    "href": "/articles/2026-12-25-india-power-tariff-mcx-aluminium-cost",
+    "title": "How India's Power Tariffs Affect Domestic Aluminium Production Cost and MCX Prices",
+    "description": "Discover how India's power tariff affects MCX aluminium cost through smelting economics, import parity pricing, and the domestic production chain.",
+    "excerpt": "Understanding how India's power tariff affects MCX aluminium cost begins with one fact: electricity accounts for roughly 40% of the total cost of smelting aluminium. When state electricity boards revi",
+    "date": "2026-12-25",
+    "edition": "keyword-brief",
+    "tags": [
+      "aluminium",
+      "mcx",
+      "india",
+      "metals"
+    ],
+    "commodity": "aluminium",
+    "commodities": [
+      "aluminium"
+    ],
+    "priceAtPublish": 0
+  },
+  {
     "type": "hawk-scan",
     "slug": "2026-12-24-mcx-nat-gas-plunges-6-31-to-321-mmbtu-eia-storage-miss",
     "href": "/articles/2026-12-24-mcx-nat-gas-plunges-6-31-to-321-mmbtu-eia-storage-miss",
