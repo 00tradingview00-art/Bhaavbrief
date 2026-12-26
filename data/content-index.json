@@ -1,5 +1,27 @@
 [
   {
+    "type": "research",
+    "slug": "2026-12-26-weekly-catalyst",
+    "href": "/research/2026-12-26-weekly-catalyst",
+    "title": "Henry Hub's 11.8% Break vs MCX Gas: A Convergence Test Into Monday's Expiry",
+    "description": "Henry Hub collapsed 11.8% to $3.13 while MCX Nat Gas fell only 2.2% — and the MCX contract expires Monday, compressing that gap into two sessions.",
+    "excerpt": "One number dominates this week's board: Henry Hub at $3.13/mmBtu, down 11.80% from $3.54. That is not a drift — it is a single-session repricing of the US winter balance after an EIA storage report th",
+    "date": "2026-12-26",
+    "edition": "weekly-catalyst",
+    "tags": [
+      "weekly-catalyst",
+      "macro",
+      "gold",
+      "silver"
+    ],
+    "commodity": "gold",
+    "commodities": [
+      "gold",
+      "silver"
+    ],
+    "premium": true
+  },
+  {
     "type": "article",
     "slug": "2026-12-25-india-power-tariff-mcx-aluminium-cost",
     "href": "/articles/2026-12-25-india-power-tariff-mcx-aluminium-cost",
