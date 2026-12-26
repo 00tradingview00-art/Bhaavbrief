@@ -17,6 +17,7 @@
 import {
   MCX_CLOSE_MINUTES_IST_US_DST, MCX_CLOSE_MINUTES_IST_WINTER, formatMinutesIST, isUsDst,
 } from './mcxHours.js'
+import { eiaReleaseDaysBlock } from './upcomingEvents.mjs'
 
 const at = (h, m = 0) => h * 60 + m
 const WINTER_SPAN = 'from early November to mid-March'
@@ -26,6 +27,7 @@ const MCX_CLOSE = [MCX_CLOSE_MINUTES_IST_US_DST, MCX_CLOSE_MINUTES_IST_WINTER]
 const EVENTS = [
   {
     name: 'EIA petroleum and natural gas storage reports',
+    isEia: true,
     cue: /\bEIA\b|Petroleum Status Report|\b(?:storage|inventory) report/i,
     summerWinter: [at(20), at(21)],
     window: (t) => t >= at(17) && t < at(23),
@@ -85,12 +87,17 @@ export function evergreenTimeFacts() {
   ].join('\n')
 }
 
-/** Facts for a dated piece: the IST values in effect on `dateStr` (YYYY-MM-DD). */
-export function timeFactsFor(dateStr) {
+/**
+ * Facts for a dated piece: the IST values in effect on `dateStr` (YYYY-MM-DD).
+ * EIA is given with its release days, not just a time: handed a bare "9:00 PM",
+ * flash articles placed the report "today" on days when none was due.
+ */
+export function timeFactsFor(dateStr, now = new Date()) {
   const i = isUsDst(dateStr) ? 0 : 1
   return [
     `IST times in effect on ${dateStr} (use these exactly; do not work out your own):`,
-    ...EVENTS.map((e) => `- ${e.name}: ${label(e.summerWinter[i])} IST`),
+    ...EVENTS.filter((e) => !e.isEia).map((e) => `- ${e.name}: ${label(e.summerWinter[i])} IST`),
+    eiaReleaseDaysBlock(dateStr, now),
   ].join('\n')
 }
 

@@ -57,8 +57,19 @@ describe('time facts for prompts', () => {
   })
 
   it('gives a dated piece the values in effect on its date', () => {
-    expect(timeFactsFor('2026-07-15')).toContain('EIA petroleum and natural gas storage reports: 8:00 PM IST')
-    expect(timeFactsFor('2026-12-23')).toContain('EIA petroleum and natural gas storage reports: 9:00 PM IST')
+    expect(timeFactsFor('2026-07-15', new Date('2026-07-15T10:00:00+05:30'))).toMatch(/Petroleum[^\n]*8:00 pm IST \(TODAY\)/i)
     expect(timeFactsFor('2026-12-23')).toContain('MCX close (non-agri): 11:55 PM IST')
+  })
+
+  it('tells a flash writer that no EIA report is due (24 Dec 2026 articles said "today")', () => {
+    const facts = timeFactsFor('2026-12-24', new Date('2026-12-24T16:00:00+05:30'))
+    expect(facts).toMatch(/Petroleum[^\n]*30 December[^\n]*\(NOT today\)/i)
+    expect(facts).toMatch(/Gas[^\n]*31 December[^\n]*\(NOT today\)/i)
+    expect(facts).not.toContain('EIA petroleum and natural gas storage reports:')
+  })
+
+  it('gives the holiday time, not the usual one (gas at 10:30 PM on 23 Dec 2026)', () => {
+    const facts = timeFactsFor('2026-12-23', new Date('2026-12-23T10:00:00+05:30'))
+    expect(facts).toMatch(/Gas[^\n]*23 December[^\n]*10:30 pm IST \(TODAY\)/i)
   })
 })

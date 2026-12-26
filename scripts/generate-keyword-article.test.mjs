@@ -19,6 +19,8 @@ function runGenerator(bodyText) {
     'scripts/lib/mdxSafe.mjs',
     'scripts/lib/dutyFactsCheck.mjs',
     'scripts/lib/releaseTimesCheck.mjs',
+    'scripts/lib/upcomingEvents.mjs',
+    'scripts/lib/eventRules.mjs',
     'scripts/lib/mcxHours.js',
     'data/commodity-constants.json',
   ]) {
