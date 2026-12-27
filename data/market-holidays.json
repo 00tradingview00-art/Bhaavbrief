@@ -94,5 +94,81 @@
   {
     "date": "2026-12-25",
     "description": "Christmas"
+  },
+  {
+    "date": "2027-01-26",
+    "description": "Republic Day"
+  },
+  {
+    "date": "2027-03-06",
+    "description": "Mahashivratri"
+  },
+  {
+    "date": "2027-03-10",
+    "description": "Id-Ul-Fitr (Ramadan Eid)"
+  },
+  {
+    "date": "2027-03-22",
+    "description": "Holi (2nd day)"
+  },
+  {
+    "date": "2027-03-26",
+    "description": "Good Friday"
+  },
+  {
+    "date": "2027-04-14",
+    "description": "Dr. Baba Saheb Ambedkar Jayanti"
+  },
+  {
+    "date": "2027-04-15",
+    "description": "Shri Ram Navami"
+  },
+  {
+    "date": "2027-04-19",
+    "description": "Shri Mahavir Jayanti"
+  },
+  {
+    "date": "2027-05-01",
+    "description": "Maharashtra Day"
+  },
+  {
+    "date": "2027-05-17",
+    "description": "Bakri Id"
+  },
+  {
+    "date": "2027-06-16",
+    "description": "Muharram"
+  },
+  {
+    "date": "2027-08-15",
+    "description": "Independence Day"
+  },
+  {
+    "date": "2027-09-04",
+    "description": "Ganesh Chaturthi"
+  },
+  {
+    "date": "2027-10-02",
+    "description": "Mahatma Gandhi Jayanti"
+  },
+  {
+    "date": "2027-10-09",
+    "description": "Dussehra"
+  },
+  {
+    "date": "2027-10-29",
+    "description": "Diwali Laxmi Pujan*"
+  },
+  {
+    "date": "2027-10-30",
+    "description": "Diwali-Balipratipada"
+  },
+  {
+    "date": "2027-11-14",
+    "description": "Guru Nanak Jayanti"
+  },
+  {
+    "date": "2027-12-25",
+    "description": "Christmas"
   }
 ]

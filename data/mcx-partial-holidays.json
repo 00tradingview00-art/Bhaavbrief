@@ -68,5 +68,45 @@
     "date": "2026-11-24",
     "reopensAtIST": "17:00",
     "description": "Prakash Gurpurb Sri Guru Nanak Dev — morning session closed; evening session trades normally from 5 PM"
+  },
+  {
+    "date": "2027-01-01",
+    "closesAtIST": "17:00",
+    "description": "New Year's Day — morning session trades normally; evening session (5 PM onward) closed"
+  },
+  {
+    "date": "2027-03-10",
+    "reopensAtIST": "17:00",
+    "description": "Id-Ul-Fitr (Ramadan Eid) — morning session closed; evening session trades normally from 5 PM"
+  },
+  {
+    "date": "2027-03-22",
+    "reopensAtIST": "17:00",
+    "description": "Holi (2nd day) — morning session closed; evening session trades normally from 5 PM"
+  },
+  {
+    "date": "2027-04-14",
+    "reopensAtIST": "17:00",
+    "description": "Dr. Baba Saheb Ambedkar Jayanti — morning session closed; evening session trades normally from 5 PM"
+  },
+  {
+    "date": "2027-04-15",
+    "reopensAtIST": "17:00",
+    "description": "Shri Ram Navami — morning session closed; evening session trades normally from 5 PM"
+  },
+  {
+    "date": "2027-04-19",
+    "reopensAtIST": "17:00",
+    "description": "Shri Mahavir Jayanti — morning session closed; evening session trades normally from 5 PM"
+  },
+  {
+    "date": "2027-05-17",
+    "reopensAtIST": "17:00",
+    "description": "Bakri Id — morning session closed; evening session trades normally from 5 PM"
+  },
+  {
+    "date": "2027-06-16",
+    "reopensAtIST": "17:00",
+    "description": "Muharram — morning session closed; evening session trades normally from 5 PM"
   }
 ]

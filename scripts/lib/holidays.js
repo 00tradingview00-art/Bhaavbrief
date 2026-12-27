@@ -27,8 +27,8 @@ const CANDIDATE_FILES = [
 // evening session; New Year's Day is the reverse (morning open, evening
 // closed); the Diwali Laxmi Pujan Muhurat session briefly opens an otherwise-
 // closed Sunday. NSE's holiday-master API (scripts/fetch-holidays.js) only
-// reports date + description, not session splits, and that script overwrites
-// market-holidays.json wholesale every week — so these session overrides live
+// reports date + description, not session splits, and that script rewrites
+// market-holidays.json every week — so these session overrides live
 // in their own file, which the weekly fetch never touches, and which must be
 // re-checked against MCX's annual trading-holiday circular every year.
 const PARTIAL_HOLIDAY_CANDIDATE_FILES = [
