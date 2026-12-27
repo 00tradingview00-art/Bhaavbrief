@@ -14,6 +14,7 @@
 import fs   from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
+import { sendCampaignOnce } from './lib/brevoCampaign.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -26,7 +27,6 @@ if (fs.existsSync(envFile)) {
   }
 }
 
-const BREVO_API  = 'https://api.brevo.com/v3'
 const API_KEY    = process.env.BREVO_API_KEY
 const LIST_ID    = Number(process.env.BREVO_LIST_ID ?? 2)
 const FROM_EMAIL = process.env.SENDER_EMAIL ?? 'brief@bhaavbrief.in'
@@ -148,77 +148,16 @@ function mdxToHtml(content, title, edition, date) {
 
 // ─── Send via Brevo ───────────────────────────────────────────────────────────
 
-/** Find an existing Brevo campaign by name. Returns the campaign object or null. */
-async function findExistingCampaign(name) {
-  try {
-    const res = await fetch(`${BREVO_API}/emailCampaigns?limit=50&sort=desc`, {
-      headers: { 'api-key': API_KEY },
-    })
-    if (!res.ok) return null
-    const { campaigns } = await res.json()
-    return campaigns?.find(c => c.name === name) ?? null
-  } catch { return null }
-}
-
 async function sendCampaign(subject, htmlContent, previewText, edition) {
-  const campaignName = `BhaavBrief E${String(edition).padStart(3, '0')} — ${subject}`
-
-  // Idempotency: check if this campaign was already created (covers double-send retries)
-  const existing = await findExistingCampaign(campaignName)
-  if (existing) {
-    if (existing.status === 'sent' || existing.status === 'queued') {
-      console.log(`Campaign already sent/queued (ID ${existing.id}, status: ${existing.status}) — skipping`)
-      return existing.id
-    }
-    // Draft exists — just send it
-    console.log(`Draft campaign found (ID ${existing.id}) — sending now`)
-    const sendRes = await fetch(`${BREVO_API}/emailCampaigns/${existing.id}/sendNow`, {
-      method: 'POST',
-      headers: { 'api-key': API_KEY },
-    })
-    if (!sendRes.ok) {
-      const e = await sendRes.json()
-      throw new Error(`Send failed: ${JSON.stringify(e)}`)
-    }
-    console.log(`Newsletter sent — Campaign ID: ${existing.id}`)
-    return existing.id
-  }
-
-  // Create new campaign
-  const createRes = await fetch(`${BREVO_API}/emailCampaigns`, {
-    method: 'POST',
-    headers: { 'api-key': API_KEY, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      name:        campaignName,
-      subject,
-      previewText,
-      sender:      { name: 'BhaavBrief', email: FROM_EMAIL },
-      type:        'classic',
-      htmlContent,
-      recipients:  { listIds: [LIST_ID] },
-    }),
-  })
-
-  if (!createRes.ok) {
-    const e = await createRes.json()
-    throw new Error(`Create campaign failed: ${JSON.stringify(e)}`)
-  }
-
-  const { id } = await createRes.json()
-  console.log(`Campaign created: ID ${id}`)
-
-  const sendRes = await fetch(`${BREVO_API}/emailCampaigns/${id}/sendNow`, {
-    method: 'POST',
-    headers: { 'api-key': API_KEY },
-  })
-
-  if (!sendRes.ok) {
-    const e = await sendRes.json()
-    throw new Error(`Send failed: ${JSON.stringify(e)}`)
-  }
-
-  console.log(`Newsletter sent — Campaign ID: ${id}`)
-  return id
+  return sendCampaignOnce({
+    name:        `BhaavBrief E${String(edition).padStart(3, '0')} — ${subject}`,
+    subject,
+    previewText,
+    sender:      { name: 'BhaavBrief', email: FROM_EMAIL },
+    type:        'classic',
+    htmlContent,
+    recipients:  { listIds: [LIST_ID] },
+  }, { apiKey: API_KEY })
 }
 
 // ─── Main ─────────────────────────────────────────────────────────────────────

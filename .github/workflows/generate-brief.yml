@@ -31,7 +31,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
-    timeout-minutes: 20
+    # Room for the newsletter and alert retries: a timed-out job sends no alert.
+    timeout-minutes: 35
 
     steps:
       - name: Checkout main
@@ -251,6 +252,7 @@ jobs:
           fi
 
       - name: Wait for Vercel deploy then send newsletter
+        id: newsletter
         if: steps.commit.outputs.published == 'true' && steps.humangate.outputs.staged != 'true'
         continue-on-error: true
         env:
@@ -343,6 +345,16 @@ jobs:
           done
           echo "::warning::Could not push the rejected-run gate-log entry"
 
+      # The newsletter step is continue-on-error so a Brevo problem can't stop the
+      # Instagram post or history steps. That also hid the failure: on 24 Dec 2026
+      # no email went out and the run was still green. Fail here, after everything
+      # else has run, so the run shows red and the alert below is sent.
+      - name: Fail the run if the newsletter was not sent
+        if: steps.newsletter.outcome == 'failure'
+        run: |
+          echo "::error::The brief was published but the newsletter was NOT sent"
+          exit 1
+
       - name: Alert on failure
         # Alert on generation/commit failure, or a gate-internal failure (exit
         # code 2 from the gate or the lint — see validate-brief.mjs's exit-code
@@ -354,13 +366,25 @@ jobs:
         # if the step never ran (e.g. an earlier step failed), which correctly falls
         # through to alerting.
         if: failure() && steps.gate.outputs.rejected != 'true' && steps.snapshot.outputs.exit_code != '3'
+        env:
+          NEWSLETTER_FAILED: ${{ steps.newsletter.outcome == 'failure' }}
+          EDITION:           ${{ steps.edition.outputs.number }}
         run: |
-          curl -s -X POST https://api.brevo.com/v3/smtp/email \
+          SUBJECT="Daily brief pipeline failed"
+          DETAIL="Today's brief may not have been sent to subscribers. Trigger the workflow manually if needed."
+          LINK="generate-brief.yml"
+          if [ "$NEWSLETTER_FAILED" = "true" ]; then
+            SUBJECT="Brief published but newsletter NOT sent"
+            DETAIL="Today's brief is live on the site, but Brevo did not accept the email after several tries. To send it, run Send Newsletter with brief file content/briefs/edition-$(printf '%03d' "$EDITION").mdx"
+            LINK="send-newsletter.yml"
+          fi
+          # Retried, because the same Brevo outage can hit this email too.
+          curl -sS --fail --max-time 30 --retry 5 --retry-delay 30 --retry-all-errors -X POST https://api.brevo.com/v3/smtp/email \
             -H "api-key: ${{ secrets.BREVO_API_KEY }}" \
             -H "Content-Type: application/json" \
             -d '{
               "sender": { "name": "BhaavBrief Bot", "email": "${{ secrets.SENDER_EMAIL }}" },
               "to": [{ "email": "00tradingview00@gmail.com" }],
-              "subject": "ACTION REQUIRED: Daily brief pipeline failed — '"$(TZ=Asia/Kolkata date +'%d %b %Y')"'",
-              "htmlContent": "<p>The <strong>Generate Daily Brief</strong> workflow failed on <strong>'"$(TZ=Asia/Kolkata date +'%d %b %Y, %I:%M %p IST')"'</strong>.</p><p>Today'\''s brief may not have been sent to subscribers. Trigger the workflow manually if needed.</p><p><a href=\"https://github.com/${{ github.repository }}/actions/workflows/generate-brief.yml\">Re-run workflow →</a></p>"
+              "subject": "ACTION REQUIRED: '"$SUBJECT"' — '"$(TZ=Asia/Kolkata date +'%d %b %Y')"'",
+              "htmlContent": "<p>The <strong>Generate Daily Brief</strong> workflow failed on <strong>'"$(TZ=Asia/Kolkata date +'%d %b %Y, %I:%M %p IST')"'</strong>.</p><p>'"$DETAIL"'</p><p><a href=\"https://github.com/${{ github.repository }}/actions/workflows/'"$LINK"'\">Open workflow →</a></p>"
             }'
