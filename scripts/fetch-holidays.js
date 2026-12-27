@@ -2,7 +2,8 @@
 /**
  * Fetches MCX market holidays from NSE Holiday API (CBM segment = commodity/bond market).
  * MCX follows the same regulatory holidays as NSE's commodity segment.
- * Saves to data/market-holidays.json for use by brief generators.
+ * Merges into data/market-holidays.json for use by brief generators. Years entered
+ * from MCX's own circular are never changed (scripts/lib/holidayMerge.mjs).
  *
  * Run: node scripts/fetch-holidays.js
  * Scheduled: weekly via GitHub Actions
@@ -11,6 +12,7 @@
 import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
+import { mergeHolidays } from './lib/holidayMerge.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.join(__dirname, '..')
@@ -55,7 +57,9 @@ async function fetchHolidays() {
 async function main() {
   console.log('Fetching MCX/NSE holiday list...')
   try {
-    const holidays = await fetchHolidays()
+    const fetched = await fetchHolidays()
+    const existing = fs.existsSync(OUT_FILE) ? JSON.parse(fs.readFileSync(OUT_FILE, 'utf8')) : []
+    const holidays = mergeHolidays(existing, fetched)
     fs.writeFileSync(OUT_FILE, JSON.stringify(holidays, null, 2), 'utf8')
     console.log(`Saved ${holidays.length} holidays to data/market-holidays.json`)
     const upcoming = holidays.filter(h => h.date >= new Date().toISOString().slice(0, 10)).slice(0, 5)
