@@ -7,6 +7,8 @@ export default defineConfig({
     // this, `npm test` ran 7 stale copies too (415 files, spurious failures).
     exclude: ['**/node_modules/**', '.claude/**'],
   },
+  // tsconfig keeps JSX as is for Next.js; component tests need it compiled.
+  oxc: { jsx: { runtime: 'automatic' } },
   resolve: {
     alias: {
       '@': path.resolve(__dirname, '.'),
