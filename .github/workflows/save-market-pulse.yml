@@ -1,0 +1,64 @@
+name: Save Market Pulse reading
+
+# Started once a night by the Vercel cron /api/cron/iv-snapshot, with the
+# composite reading it has just calculated. Commits it to
+# data/market-pulse-history.json, the history behind the homepage's Market Pulse.
+# No schedule of its own: GitHub's run hours late, and the reading comes from
+# the cron.
+
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: Trading day, YYYY-MM-DD
+        required: true
+      ivix:
+        description: Composite iVIX, percent
+        required: true
+      vol_premium:
+        description: Composite vol premium (optional)
+        required: false
+
+concurrency:
+  group: save-market-pulse
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      # Inputs go through env, never into the script text.
+      - name: Save the reading
+        env:
+          PULSE_DATE:        ${{ inputs.date }}
+          PULSE_IVIX:        ${{ inputs.ivix }}
+          PULSE_VOL_PREMIUM: ${{ inputs.vol_premium }}
+        run: node scripts/save-market-pulse.mjs
+
+      - name: Commit
+        env:
+          PULSE_DATE: ${{ inputs.date }}
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/market-pulse-history.json
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -q -m "chore: market pulse reading ${PULSE_DATE}"
+          # Other workflows commit to main constantly: rebase and retry.
+          for i in 1 2 3; do
+            git pull --rebase -q origin main && git push -q && exit 0
+            sleep $((i * 5))
+          done
+          exit 1

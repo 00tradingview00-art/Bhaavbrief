@@ -1,54 +1,24 @@
-import { unstable_cache } from 'next/cache'
-import { redisCommand } from './redis'
+import history from '@/data/market-pulse-history.json'
 import { tradingSessionDate } from './tradingCalendar'
 
-// Sole reader of the composite history hashes written by
-// app/api/cron/iv-snapshot/route.ts: `iv-hist:COMPOSITE` and
-// `volpremium-hist:COMPOSITE`, the 5-commodity composites of the full-chain
-// ivix/volPremium that Market Pulse renders live. NOT the same series as the
-// per-instrument `iv-hist:{instrument}` keys behind the Pro-gated IV Rank
+// Sole reader of data/market-pulse-history.json, the 5-commodity composite iVIX
+// that Market Pulse renders live, one close per trading day. NOT the same series
+// as the per-instrument `iv-hist:{instrument}` keys behind the Pro-gated IV Rank
 // feature — those are a single-strike ATM IV, a different metric.
 //
-// The store is nowhere near long enough for a regime label or a percentile
-// claim (see MarketPulsePanel's own comment on why those stay off a free
-// page), but a day-over-day read needs exactly ONE prior session, which has
-// existed since 2026-09-26. Hence `priorSessionReading` below: the previous
-// session's close, and nothing derived from the distribution.
+// save-market-pulse.yml adds a day each night with the values from
+// app/api/cron/iv-snapshot. A committed file rather than Redis: it is one public
+// number a day, and Redis lost every session from 2026-12-21 at its request
+// limit. Entries also carry the composite vol premium, which nothing displays.
+//
+// The series is not long enough for a regime label or a percentile claim (see
+// MarketPulsePanel's own comment on why those stay off a free page).
 
 export interface HistoryPoint { date: string; value: number }
 
-function parseHistHash(raw: string[] | null): HistoryPoint[] {
-  const points: HistoryPoint[] = []
-  if (!raw) return points
-  for (let i = 0; i < raw.length; i += 2) {
-    const value = parseFloat(raw[i + 1])
-    if (!isNaN(value)) points.push({ date: raw[i], value })
-  }
-  points.sort((a, b) => a.date.localeCompare(b.date))
-  return points
-}
-
-// Kept for an hour in Next's shared data cache: the cron adds one value a day,
-// and the homepage re-renders every minute. A failed read throws inside the
-// cached function, so an outage is never cached as "no history" and the last
-// good copy keeps being served while Redis is refusing requests.
-const readIvixHistory = unstable_cache(
-  async (): Promise<HistoryPoint[]> => parseHistHash(await redisCommand('hgetall', 'iv-hist:COMPOSITE') as string[] | null),
-  ['composite-ivix-history'],
-  { revalidate: 3600 },
-)
-
-// Composite iVIX closes, oldest first. Never throws: with Redis unreachable and
-// nothing cached, the panel renders as it does before any history exists.
-// `volpremium-hist:COMPOSITE` is still written daily (it is the only record of
-// that series) but nothing displays it, so it isn't read here.
-export async function getCompositeHistory(): Promise<HistoryPoint[]> {
-  try {
-    return await readIvixHistory()
-  } catch (e) {
-    console.error('[compositeHistory] iv-hist:COMPOSITE read failed:', (e as Error).message)
-    return []
-  }
+/** Composite iVIX closes, oldest first. */
+export function getCompositeHistory(): HistoryPoint[] {
+  return history.map(({ date, ivix }) => ({ date, value: ivix }))
 }
 
 // The newest stored session STRICTLY BEFORE the session the live panel

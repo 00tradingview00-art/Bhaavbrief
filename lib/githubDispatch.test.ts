@@ -38,6 +38,12 @@ describe('dispatchWorkflow', () => {
     expect(init.headers.Authorization).toBe('Bearer pat')
   })
 
+  it('passes inputs through to the workflow', async () => {
+    fetchMock.mockResolvedValue(new Response(null, { status: 204 }))
+    await dispatchWorkflow(req('Bearer cron'), 'x.yml', 'x', { date: '2026-12-28' })
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({ ref: 'main', inputs: { date: '2026-12-28' } })
+  })
+
   it('surfaces a GitHub failure as 502 so the timer service shows it as failed', async () => {
     fetchMock.mockResolvedValue(new Response('rate limited', { status: 403 }))
     expect((await dispatchWorkflow(req('Bearer cron'), 'x.yml', 'x')).status).toBe(502)

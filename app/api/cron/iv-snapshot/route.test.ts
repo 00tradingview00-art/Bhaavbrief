@@ -3,12 +3,15 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 const redisCommand = vi.fn(async (...args: string[]) => (void args, null as unknown))
 vi.mock('@/lib/redis', () => ({ redisCommand: (...a: string[]) => redisCommand(...a) }))
 
+const dispatchWorkflow = vi.fn()
+vi.mock('@/lib/githubDispatch', () => ({ dispatchWorkflow: (...a: unknown[]) => dispatchWorkflow(...a) }))
+
 const getOptionsChain = vi.fn()
 vi.mock('@/lib/options', () => ({
   getOptionsChain: (...a: unknown[]) => getOptionsChain(...a),
-  MCX_INSTRUMENTS: { GOLD: { label: 'Gold' } },
+  MCX_INSTRUMENTS: { GOLD: { label: 'Gold' }, SILVER: { label: 'Silver' }, COPPER: { label: 'Copper' } },
 }))
-vi.mock('@/lib/terminalData', () => ({ CORE_INSTRUMENTS: ['GOLD'] }))
+vi.mock('@/lib/terminalData', () => ({ CORE_INSTRUMENTS: ['GOLD', 'SILVER', 'COPPER'] }))
 
 import { GET } from './route'
 
@@ -29,7 +32,9 @@ const hsetCalls = () => redisCommand.mock.calls.filter(c => c[0] === 'hset' && S
 
 beforeEach(() => {
   vi.clearAllMocks()
+  redisCommand.mockImplementation(async () => null)
   process.env.CRON_SECRET = 'cron'
+  dispatchWorkflow.mockResolvedValue(new Response(null, { status: 200 }))
   vi.useFakeTimers()
 })
 afterEach(() => vi.useRealTimers())
@@ -59,7 +64,7 @@ describe('iv-snapshot session dating', () => {
       expiries: ['2026-09-25', '2026-10-26'],
     }))
     await GET(authed())
-    expect(getOptionsChain).toHaveBeenLastCalledWith('GOLD', '2026-10-26')
+    expect(getOptionsChain).toHaveBeenNthCalledWith(2, 'GOLD', '2026-10-26')
     expect(hsetCalls()[0]).toEqual(['hset', 'iv-hist:GOLD', '2026-09-25', '24'])
   })
 
@@ -93,5 +98,34 @@ describe('iv-snapshot session dating', () => {
     const body = await (await GET(authed())).json()
     expect(hsetCalls()).toHaveLength(0)
     expect(String(body.results.GOLD)).toBe('skipped (no futures price, no prior history to carry forward)')
+  })
+})
+
+describe('composite reading for the history file', () => {
+  const reading = { date: '2026-09-25', ivix: '24', vol_premium: '1' }
+
+  it('is handed to the save job even when Redis refuses everything', async () => {
+    vi.setSystemTime(new Date('2026-09-25T19:10:00Z'))
+    getOptionsChain.mockResolvedValue(liveChain(24))
+    redisCommand.mockRejectedValue(new Error('max requests limit exceeded'))
+    const body = await (await GET(authed())).json()
+    expect(dispatchWorkflow).toHaveBeenCalledExactlyOnceWith(expect.any(Request), 'save-market-pulse.yml', 'iv-snapshot', reading)
+    expect(body.results.COMPOSITE_FILE).toBe('save started')
+  })
+
+  it('is not saved when too few commodities have one', async () => {
+    vi.setSystemTime(new Date('2026-09-25T19:10:00Z'))
+    getOptionsChain.mockImplementation(async (i: string) => ({ ...liveChain(24), ivix: i === 'GOLD' ? 24 : null }))
+    await GET(authed())
+    expect(dispatchWorkflow).not.toHaveBeenCalled()
+  })
+
+  it('says so when the save job could not be started', async () => {
+    vi.setSystemTime(new Date('2026-09-25T19:10:00Z'))
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    getOptionsChain.mockResolvedValue(liveChain(24))
+    dispatchWorkflow.mockRejectedValue(new Error('timeout'))
+    const body = await (await GET(authed())).json()
+    expect(body.results.COMPOSITE_FILE).toBe('save NOT started')
   })
 })
