@@ -33,7 +33,7 @@ const nextConfig = {
   //   day" (scripts/lib/holidays.js);
   // - the daily history files, for /api/pro/data (lib/correlation.ts).
   outputFileTracingIncludes: {
-    '/**': ['./data/market-holidays.json'],
+    '/**': ['./data/market-holidays.json', './data/mcx-partial-holidays.json', './data/mcx-open-days.json'],
     '/api/pro/data': ['./data/history/**'],
   },
   images: {
