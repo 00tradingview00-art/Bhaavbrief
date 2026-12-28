@@ -1,8 +1,6 @@
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
 vi.mock('next/cache', () => ({ unstable_cache: (fn: unknown) => fn }))
-const redis = vi.hoisted(() => ({ redisCommand: vi.fn() }))
-vi.mock('./redis', () => redis)
 
 import { averageByDate, getPulseHistory, markGaps } from './pulseHistory'
 
@@ -33,26 +31,15 @@ describe('getPulseHistory', () => {
   // 12:00 IST on Wed 23 Dec 2026.
   const now = new Date('2026-12-23T06:30:00Z')
 
-  test('with Redis and Kite unreachable, only the USD/INR series is left', async () => {
+  test('with Kite unreachable, the iVIX and USD/INR series are still there', async () => {
     vi.spyOn(console, 'error').mockImplementation(() => {})
     vi.stubEnv('KITE_API_KEY', '')
-    redis.redisCommand.mockRejectedValue(new Error('max requests limit exceeded'))
     const h = await getPulseHistory(now)
-    expect(h.ivix).toEqual([])
     expect(h.delivered).toEqual([])
-    expect(h.priorIvix).toBeNull()
+    expect(h.ivix.length).toBeGreaterThan(5)
+    expect(h.priorIvix!.date < '2026-12-23').toBe(true)
     expect(h.usdinr.length).toBeGreaterThan(5)
     expect(h.usdinr.length).toBeLessThanOrEqual(60)
     expect(h.usdinr.some(p => p.date === '2026-12-23')).toBe(false) // session still open
-  })
-
-  test('one Redis command gives both the iVIX series and the previous close', async () => {
-    vi.spyOn(console, 'error').mockImplementation(() => {})
-    vi.stubEnv('KITE_API_KEY', '')
-    redis.redisCommand.mockReset().mockResolvedValue(['2026-12-22', '41.5', '2026-12-21', '40.2'])
-    const h = await getPulseHistory(now)
-    expect(h.ivix.map(p => p.value)).toEqual([40.2, 41.5])
-    expect(h.priorIvix).toEqual({ date: '2026-12-22', value: 41.5 })
-    expect(redis.redisCommand).toHaveBeenCalledTimes(1)
   })
 })

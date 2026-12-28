@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { getOptionsChain, MCX_INSTRUMENTS } from '@/lib/options'
 import { redisCommand } from '@/lib/redis'
+import { dispatchWorkflow } from '@/lib/githubDispatch'
 import { tradingSessionDate } from '@/lib/tradingCalendar'
 import { CORE_INSTRUMENTS, type CoreInstrument } from '@/lib/terminalData'
 import { implausibleIVReason, snapshotExpiry, carryForwardTooOld } from '@/lib/ivSnapshotRules'
@@ -30,10 +31,10 @@ export const dynamic  = 'force-dynamic'
  * `volpremium-hist:COMPOSITE` — of the full-chain `ivix`/`volPremium` values
  * `getOptionsChain()` already computes (a different metric from the
  * single-strike ATM IV above; this is the number the free Market Pulse panel
- * displays live, now given a real history). Read back by
- * lib/compositeHistory.ts for Market Pulse's day-over-day change line —
- * the previous session's close only, not a distribution claim; the series is
- * still too short for a regime label or a percentile.
+ * displays live, now given a real history). The history the site reads is
+ * data/market-pulse-history.json: this route hands the same values to
+ * save-market-pulse.yml, which commits them. The Redis copy is a backup; it
+ * lost every session from 2026-12-21 while the monthly request limit was hit.
  */
 
 type ATMSource = 'live' | 'stale-traded'
@@ -236,8 +237,10 @@ export async function GET(req: Request) {
     }
   }
 
+  let compositeReading: { ivix: string; volPremium: string } | null = null
   if (compositeIvixValues.length >= MIN_COMPOSITE_CONTRIBUTORS) {
     const compositeIvix = compositeIvixValues.reduce((s, v) => s + v, 0) / compositeIvixValues.length
+    compositeReading = { ivix: String(compositeIvix), volPremium: '' }
     await redisCommand('hset', 'iv-hist:COMPOSITE', date, String(compositeIvix)).catch(() => {})
     results.COMPOSITE_IVIX = `${compositeIvix.toFixed(2)} (${compositeIvixValues.length}/${CORE_INSTRUMENTS.length} contributors)`
   } else {
@@ -246,10 +249,21 @@ export async function GET(req: Request) {
 
   if (compositeVolPremiumValues.length >= MIN_COMPOSITE_CONTRIBUTORS) {
     const compositeVolPremium = compositeVolPremiumValues.reduce((s, v) => s + v, 0) / compositeVolPremiumValues.length
+    if (compositeReading) compositeReading.volPremium = String(compositeVolPremium)
     await redisCommand('hset', 'volpremium-hist:COMPOSITE', date, String(compositeVolPremium)).catch(() => {})
     results.COMPOSITE_VOL_PREMIUM = `${compositeVolPremium.toFixed(2)} (${compositeVolPremiumValues.length}/${CORE_INSTRUMENTS.length} contributors)`
   } else {
     results.COMPOSITE_VOL_PREMIUM = `skipped (only ${compositeVolPremiumValues.length}/${CORE_INSTRUMENTS.length} contributors, need ${MIN_COMPOSITE_CONTRIBUTORS})`
+  }
+
+  if (compositeReading) {
+    const saved = await dispatchWorkflow(req, 'save-market-pulse.yml', 'iv-snapshot', {
+      date, ivix: compositeReading.ivix, vol_premium: compositeReading.volPremium,
+    }).then(res => res.ok, (e: Error) => {
+      console.error('[cron/iv-snapshot] could not start save-market-pulse.yml:', e.message)
+      return false
+    })
+    results.COMPOSITE_FILE = saved ? 'save started' : 'save NOT started'
   }
 
   console.log('[cron/iv-snapshot]', date, results)

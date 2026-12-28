@@ -107,9 +107,13 @@ fi
 #   data/flash-state.json       — not imported anywhere under app/lib/components.
 #   data/follower-history.json — not imported anywhere under app/lib/components.
 #   data/keyword-coverage.json — not imported anywhere under app/lib/components.
+#   data/market-pulse-history.json — lib/compositeHistory.ts bundles it for the
+#                                  homepage chart; one value a night, which can
+#                                  wait for the next build (the morning brief's
+#                                  at the latest).
 #   scripts/seen-macro.json       — only read by scripts/site-guardian.mjs itself.
 #   scripts/seen-geopolitical.json — only read by scripts/site-guardian.mjs itself.
-SAFE_PATHS_REGEX='^(data/(market-snapshot\.json|mcx-last-prices\.json|gate-log\.jsonl|last-article-title\.txt|guardian-report\.json|site-stats\.json|flash-state\.json|follower-history\.json|keyword-coverage\.json)|scripts/seen-(macro|geopolitical)\.json)$'
+SAFE_PATHS_REGEX='^(data/(market-snapshot\.json|mcx-last-prices\.json|gate-log\.jsonl|last-article-title\.txt|guardian-report\.json|site-stats\.json|flash-state\.json|follower-history\.json|keyword-coverage\.json|market-pulse-history\.json)|scripts/seen-(macro|geopolitical)\.json)$'
 
 # Intraday snapshot commits ("chore: snapshot HH:MM UTC", from
 # intelligence-engine.yml every 30 min and the "(no new brief)" runs) rewrite

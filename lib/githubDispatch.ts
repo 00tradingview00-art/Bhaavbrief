@@ -27,7 +27,7 @@ export function githubHeaders(pat: string): Record<string, string> {
   }
 }
 
-export async function dispatchWorkflow(req: Request, workflow: string, tag: string): Promise<NextResponse> {
+export async function dispatchWorkflow(req: Request, workflow: string, tag: string, inputs?: Record<string, string>): Promise<NextResponse> {
   if (!cronAuthorized(req)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
@@ -41,7 +41,7 @@ export async function dispatchWorkflow(req: Request, workflow: string, tag: stri
   const res = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${workflow}/dispatches`, {
     method: 'POST',
     headers: { ...githubHeaders(pat), 'Content-Type': 'application/json' },
-    body: JSON.stringify({ ref: 'main' }),
+    body: JSON.stringify({ ref: 'main', ...(inputs && { inputs }) }),
   })
 
   if (!res.ok) {

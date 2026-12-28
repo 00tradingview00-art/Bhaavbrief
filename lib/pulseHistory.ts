@@ -76,13 +76,11 @@ const readDeliveredHistory = unstable_cache(
 )
 
 export async function getPulseHistory(now = new Date()): Promise<PulseHistory> {
-  const [ivix, delivered] = await Promise.all([
-    getCompositeHistory(),
-    readDeliveredHistory().catch((e: Error) => {
-      console.error('[pulseHistory] delivered volatility history failed:', e.message)
-      return [] as HistoryPoint[]
-    }),
-  ])
+  const ivix = getCompositeHistory()
+  const delivered = await readDeliveredHistory().catch((e: Error) => {
+    console.error('[pulseHistory] delivered volatility history failed:', e.message)
+    return [] as HistoryPoint[]
+  })
   // Today's price file is a mid-session reading, not a close.
   const session = tradingSessionDate(now)
   const usdinr = getDailyCloses('usdinr', MAX_POINTS + 1).filter(c => c.date !== session)
