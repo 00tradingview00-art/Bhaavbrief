@@ -110,12 +110,29 @@ describe('loadSnapshot', () => {
     expect(await loadSnapshot()).toBeNull()
   })
 
-  test('reads from Redis when available, without touching the file', async () => {
-    const snap = makeSnapshot()
-    const existsSync = vi.spyOn(fs, 'existsSync')
-    vi.spyOn(redisModule, 'redisCommand').mockResolvedValue(JSON.stringify(snap))
-    expect(await loadSnapshot()).toEqual(snap)
-    expect(existsSync).not.toHaveBeenCalled()
+  function mockCopies(redis: Snapshot, file: Snapshot) {
+    vi.spyOn(redisModule, 'redisCommand').mockResolvedValue(JSON.stringify(redis))
+    vi.spyOn(fs, 'existsSync').mockReturnValue(true)
+    vi.spyOn(fs, 'readFileSync').mockReturnValue(JSON.stringify(file))
+  }
+
+  test('uses the Redis copy when it is newer than the file', async () => {
+    const redis = makeSnapshot({ generatedAt: '2026-07-17T06:00:00.000Z' })
+    mockCopies(redis, makeSnapshot())
+    expect(await loadSnapshot()).toEqual(redis)
+  })
+
+  test('regression: uses the file when the Redis copy has stopped updating', async () => {
+    const file = makeSnapshot({ generatedAt: '2026-12-28T04:01:00.000Z' })
+    mockCopies(makeSnapshot({ generatedAt: '2026-12-21T10:58:00.000Z' }), file)
+    expect(await loadSnapshot()).toEqual(file)
+  })
+
+  test('uses the Redis copy when the file is missing', async () => {
+    const redis = makeSnapshot()
+    vi.spyOn(redisModule, 'redisCommand').mockResolvedValue(JSON.stringify(redis))
+    vi.spyOn(fs, 'existsSync').mockReturnValue(false)
+    expect(await loadSnapshot()).toEqual(redis)
   })
 
   test('falls back to the file when the Redis read fails', async () => {

@@ -69,20 +69,31 @@ export interface Snapshot {
   }
 }
 
-// Redis first — written by scripts/fetch-snapshot.mjs on every successful
-// run, so this reflects the latest prices without needing a Vercel deploy.
-// Falls back to the git-committed file (unconfigured Redis, outage, or
-// nothing written yet) — same never-throws-returns-null contract as before.
-export async function loadSnapshot(): Promise<Snapshot | null> {
+async function readRedisSnapshot(): Promise<Snapshot | null> {
   try {
     const cached = await redisCommand('GET', REDIS_SNAPSHOT_KEY)
-    if (cached && typeof cached === 'string') return JSON.parse(cached) as Snapshot
-  } catch { /* fall through to file */ }
+    return typeof cached === 'string' ? JSON.parse(cached) as Snapshot : null
+  } catch { return null }
+}
+
+function readFileSnapshot(): Snapshot | null {
   try {
     const file = path.join(process.cwd(), 'data/market-snapshot.json')
     if (!fs.existsSync(file)) return null
     return JSON.parse(fs.readFileSync(file, 'utf8')) as Snapshot
   } catch { return null }
+}
+
+// Returns whichever copy is newer. scripts/fetch-snapshot.mjs writes both on
+// every successful run. Redis is normally ahead, because the file only updates
+// with a deploy. But when Redis refuses writes and still answers reads, its copy
+// stops moving: from 2026-12-21 pages showed a week-old snapshot this way while
+// the file was current. Never throws; null when neither copy is readable.
+export async function loadSnapshot(): Promise<Snapshot | null> {
+  const fromRedis = await readRedisSnapshot()
+  const fromFile  = readFileSnapshot()
+  if (!fromRedis || !fromFile) return fromRedis ?? fromFile
+  return Date.parse(fromFile.generatedAt) > Date.parse(fromRedis.generatedAt) ? fromFile : fromRedis
 }
 
 export function snapshotAgeMinutes(snap: Snapshot): number {
