@@ -7,7 +7,7 @@
       "source_url": "https://ir.eia.gov/ngs/ngs.html",
       "frequency": "weekly",
       "cadence_type": "rule_based",
-      "next_release_utc": "2026-12-24T15:30:00.000Z",
+      "next_release_utc": "2026-12-31T15:30:00.000Z",
       "affected_contracts": [
         "natgas"
       ],
@@ -128,7 +128,7 @@
       "source_url": "https://www.eia.gov/petroleum/supply/weekly/",
       "frequency": "weekly",
       "cadence_type": "rule_based",
-      "next_release_utc": "2026-12-23T15:30:00.000Z",
+      "next_release_utc": "2026-12-30T15:30:00.000Z",
       "affected_contracts": [
         "crude"
       ],
@@ -479,7 +479,7 @@
       "source_url": "https://rigcount.bakerhughes.com/",
       "frequency": "weekly",
       "cadence_type": "rule_based",
-      "next_release_utc": "2026-12-25T17:00:00.000Z",
+      "next_release_utc": "2027-01-01T17:00:00.000Z",
       "affected_contracts": [
         "crude",
         "natgas"
@@ -501,7 +501,7 @@
       "source_url": "https://www.cpc.ncep.noaa.gov/",
       "frequency": "daily",
       "cadence_type": "rule_based",
-      "next_release_utc": "2026-12-23T20:00:00.000Z",
+      "next_release_utc": "2026-12-28T20:00:00.000Z",
       "affected_contracts": [
         "natgas"
       ],
@@ -682,7 +682,7 @@
       "source_url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/",
       "frequency": "weekly",
       "cadence_type": "rule_based",
-      "next_release_utc": "2026-12-25T19:30:00.000Z",
+      "next_release_utc": "2027-01-01T19:30:00.000Z",
       "affected_contracts": [
         "gold",
         "silver",
@@ -706,6 +706,10 @@
       "description_educational": "A weekly snapshot of futures positioning by trader category (commercial, managed money, etc.) on the international benchmark contracts — context on how crowded a positioning is, not a signal of future direction.",
       "recent_values": {
         "gold": [
+          {
+            "period": "2026-12-21",
+            "value": 169813
+          },
           {
             "period": "2026-12-16",
             "value": 168557
@@ -797,13 +801,13 @@
           {
             "period": "2026-07-21",
             "value": 183910
-          },
-          {
-            "period": "2026-07-14",
-            "value": 186682
           }
         ],
         "silver": [
+          {
+            "period": "2026-12-21",
+            "value": 11837
+          },
           {
             "period": "2026-12-16",
             "value": 13527
@@ -895,13 +899,13 @@
           {
             "period": "2026-07-21",
             "value": 23465
-          },
-          {
-            "period": "2026-07-14",
-            "value": 25074
           }
         ],
         "copper": [
+          {
+            "period": "2026-12-21",
+            "value": 13788
+          },
           {
             "period": "2026-12-16",
             "value": 13729
@@ -993,13 +997,13 @@
           {
             "period": "2026-07-21",
             "value": 73977
-          },
-          {
-            "period": "2026-07-14",
-            "value": 64385
           }
         ],
         "crude": [
+          {
+            "period": "2026-12-21",
+            "value": 30039
+          },
           {
             "period": "2026-12-16",
             "value": 28824
@@ -1091,13 +1095,13 @@
           {
             "period": "2026-07-21",
             "value": 81689
-          },
-          {
-            "period": "2026-07-14",
-            "value": 62683
           }
         ],
         "natgas": [
+          {
+            "period": "2026-12-21",
+            "value": -233186
+          },
           {
             "period": "2026-12-16",
             "value": -245678
@@ -1189,10 +1193,6 @@
           {
             "period": "2026-07-21",
             "value": -171138
-          },
-          {
-            "period": "2026-07-14",
-            "value": -178612
           }
         ]
       }
@@ -1287,7 +1287,7 @@
       "source_url": "https://www.mcxindia.com/market-data/contract-expiry-calendar",
       "frequency": "monthly",
       "cadence_type": "mcx_expiry",
-      "next_release_utc": "2026-12-28T17:55:00Z",
+      "next_release_utc": "2027-01-25T17:55:00Z",
       "affected_contracts": [
         "natgas"
       ],
