@@ -1,5 +1,26 @@
 [
   {
+    "type": "brief",
+    "slug": "edition-175",
+    "href": "/briefs/edition-175",
+    "title": "NatGas Drops 4.8% as Warm Weather Hits Winter Demand",
+    "description": "MCX NatGas fell sharply on weaker heating demand signals, while gold slid and crude bucked the trend with a modest gain.",
+    "excerpt": "MCX Gold ₹123933 | Crude ₹7549 | USDINR ₹93.09 — Gold -1.13% | Crude +0.64% | Silver -1.47% Yesterday's Edge — Result: Edition #174 watched whether COMEX SILVER would close above 41.98. Rejected ✗, no",
+    "date": "2026-12-28T04:01:05.588Z",
+    "edition": "175",
+    "tags": [
+      "MCX NatGas",
+      "MCX Gold",
+      "MCX Crude"
+    ],
+    "commodities": [
+      "MCX NatGas",
+      "MCX Gold",
+      "MCX Crude"
+    ],
+    "commodity": ""
+  },
+  {
     "type": "research",
     "slug": "2026-12-26-weekly-catalyst",
     "href": "/research/2026-12-26-weekly-catalyst",
@@ -4637,7 +4658,7 @@
     "href": "/articles/2026-09-24-hawk-scan-mcx-nat-gas-9-34-to-317-storage-draw-signal",
     "title": "MCX Nat Gas: +9.34% to ₹317 — storage draw signal",
     "description": "MCX Natural Gas spiked 9.34% to ₹317/mmBtu. Henry Hub at $3.37 tracking EIA storage data.",
-    "excerpt": "TRIGGER MCX Natural Gas has surged 9.34% to ₹317.10/mmBtu as Henry Hub ($3.37) broke above the $3.25 pivot — likely triggered by a larger-than-seasonal EIA storage draw reported Thursday evening (8:30",
+    "excerpt": "TRIGGER MCX Natural Gas has surged 9.34% to ₹317.10/mmBtu as Henry Hub ($3.37) broke above the $3.25 pivot — likely triggered by a larger-than-seasonal EIA storage draw reported Thursday evening (8:00",
     "date": "2026-09-24T23:11:00.000Z",
     "edition": "hawk-scan",
     "tags": [
