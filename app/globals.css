@@ -797,6 +797,10 @@ body {
 /* ── Phone-only fixes (design audit, 23 Dec 2026) ──────────────────────────
    The owner asked for the desktop site to stay as it is, so everything here
    is either inside the phone media query or hidden above it. */
+.bb-phone-only { display: none; }
+
 @media (max-width: 767px) {
+  .bb-phone-only { display: block; }
+
   button.bb-bottom-nav__item { padding: 0; border: 0; background: none; font-family: inherit; cursor: pointer; }
 }
