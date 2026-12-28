@@ -11,6 +11,7 @@ import {
 } from '@/lib/subscription'
 import { createHash } from 'crypto'
 import {
+  SUBSCRIPTION_ID_PREFIX,
   WEBHOOK_MAX_AGE_MS,
   expiryFromPlan,
   isWebhookTimestampFresh,
@@ -112,6 +113,15 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     body = JSON.parse(rawBody.toString('utf8'))
   } catch {
     return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 })
+  }
+
+  // Events for subscriptions this site didn't create are acknowledged and
+  // dropped before any Redis call. They were always ignored in the end, but
+  // only after about five Redis commands each. An event with no ID at all
+  // still takes the full path below, so nothing unexpected is lost silently.
+  const eventSubId = body.data?.subscription_details?.subscription_id ?? body.data?.subscription_id
+  if (eventSubId && !eventSubId.startsWith(SUBSCRIPTION_ID_PREFIX)) {
+    return NextResponse.json({ ok: true })
   }
 
   if (!isWebhookTimestampFresh(timestamp)) {

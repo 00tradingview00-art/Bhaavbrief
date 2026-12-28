@@ -57,6 +57,7 @@ import { POST as webhook } from './webhook/route'
 import { POST as cancel } from './cancel/route'
 import { POST as changePlan } from './change-plan/route'
 import { isProUser } from '@/lib/subscription'
+import { redisCommand } from '@/lib/redis'
 
 const SECRET = 'test_secret'
 const USER = 'user_1'
@@ -118,50 +119,75 @@ beforeEach(() => {
 describe('webhook only acts on the subscription it belongs to', () => {
   it('a CANCELLED event for an old subscription does not revoke the current paid plan', async () => {
     // User switched plans: old sub_A was cancelled, new sub_B is active and paid.
-    seedActive('sub_B')
-    const res = await webhook(signedRequest(statusEvent('sub_A', 'CANCELLED')))
+    seedActive('bb_sub_B')
+    const res = await webhook(signedRequest(statusEvent('bb_sub_A', 'CANCELLED')))
     expect(res.status).toBe(200)
     expect(await isProUser(USER)).toBe(true)
     expect(store.get(`sub:${USER}:status`)).toBe('active')
   })
 
   it('a late PAYMENT_SUCCESS for a cancelled subscription does not turn Pro back on', async () => {
-    seedActive('sub_A', 1 * DAY)
+    seedActive('bb_sub_A', 1 * DAY)
     await cancel()
     // Period runs out.
     store.set(`sub:${USER}:expires_at`, new Date(Date.now() - DAY).toISOString())
     expect(await isProUser(USER)).toBe(false)
 
-    await webhook(signedRequest(paymentEvent('sub_A')))
+    await webhook(signedRequest(paymentEvent('bb_sub_A')))
     expect(await isProUser(USER)).toBe(false)
   })
 
   it('a brand-new subscription still activates normally', async () => {
-    const res = await webhook(signedRequest(paymentEvent('sub_NEW')))
+    const res = await webhook(signedRequest(paymentEvent('bb_sub_NEW')))
     expect(res.status).toBe(200)
     expect(await isProUser(USER)).toBe(true)
-    expect(store.get(`sub:${USER}:merchant_sub_id`)).toBe('sub_NEW')
+    expect(store.get(`sub:${USER}:merchant_sub_id`)).toBe('bb_sub_NEW')
+  })
+})
+
+describe('events for subscriptions this site did not create', () => {
+  it('are acknowledged without touching Redis or the user, even with a matching user tag', async () => {
+    seedActive('bb_sub_A')
+    for (const event of [paymentEvent('SUB_1_other'), statusEvent('SUB_1_other', 'EXPIRED')]) {
+      const res = await webhook(signedRequest(event))
+      expect(res.status).toBe(200)
+      expect(await res.json()).toEqual({ ok: true })
+    }
+    expect(redisCommand).not.toHaveBeenCalled()
+    expect(store.get(`sub:${USER}:status`)).toBe('active')
+  })
+
+  it('still need a valid signature', async () => {
+    const req = signedRequest(paymentEvent('SUB_1_other'))
+    req.headers.set('x-webhook-signature', 'wrong')
+    expect((await webhook(req)).status).toBe(401)
+  })
+
+  it('an event with no subscription ID still takes the normal path', async () => {
+    const res = await webhook(signedRequest({ type: 'SUBSCRIPTION_STATUS_CHANGED', data: {} }))
+    expect(res.status).toBe(200)
+    expect(redisCommand).toHaveBeenCalled()
   })
 })
 
 describe('webhook replay protection', () => {
   it('rejects a correctly-signed event whose timestamp is days old', async () => {
     const fourDaysAgo = String(Date.now() - 4 * DAY)
-    const res = await webhook(signedRequest(paymentEvent('sub_X'), fourDaysAgo))
+    const res = await webhook(signedRequest(paymentEvent('bb_sub_X'), fourDaysAgo))
     expect(res.status).toBe(401)
     expect(await isProUser(USER)).toBe(false)
   })
 
   it('accepts a second-resolution timestamp as well as milliseconds', async () => {
     const seconds = String(Math.floor(Date.now() / 1000))
-    const res = await webhook(signedRequest(paymentEvent('sub_X'), seconds))
+    const res = await webhook(signedRequest(paymentEvent('bb_sub_X'), seconds))
     expect(res.status).toBe(200)
     expect(await isProUser(USER)).toBe(true)
   })
 
   it('processes an identical delivery only once', async () => {
     const ts = String(Date.now())
-    const event = paymentEvent('sub_X') // built once so the replay is byte-identical
+    const event = paymentEvent('bb_sub_X') // built once so the replay is byte-identical
     const first = await webhook(signedRequest(event, ts))
     expect(await first.json()).toEqual({ ok: true })
 
@@ -180,7 +206,7 @@ describe('webhook replay protection', () => {
     const real = mocked.getMockImplementation()!
     mocked.mockImplementationOnce(real)                         // de-dupe claim is stored for real
     mocked.mockImplementationOnce(async () => { throw new Error('redis down') })
-    const event = paymentEvent('sub_Y') // identical retry — only passes if the claim was released
+    const event = paymentEvent('bb_sub_Y') // identical retry — only passes if the claim was released
     const failed = await webhook(signedRequest(event, ts))
     expect(failed.status).toBe(500)
 
@@ -192,23 +218,23 @@ describe('webhook replay protection', () => {
 
 describe('cancelling keeps access until the paid period ends', () => {
   it('cancel keeps Pro until expiry and stops renewal at Cashfree', async () => {
-    seedActive('sub_A')
+    seedActive('bb_sub_A')
     const res = await cancel()
     expect(res.status).toBe(200)
-    expect(cancelCashfreeSubscription).toHaveBeenCalledWith('sub_A')
+    expect(cancelCashfreeSubscription).toHaveBeenCalledWith('bb_sub_A')
     expect(store.get(`sub:${USER}:status`)).toBe('cancelling')
     expect(await isProUser(USER)).toBe(true)
   })
 
   it('Pro ends once the paid period has passed', async () => {
-    seedActive('sub_A')
+    seedActive('bb_sub_A')
     await cancel()
     store.set(`sub:${USER}:expires_at`, new Date(Date.now() - 1000).toISOString())
     expect(await isProUser(USER)).toBe(false)
   })
 
   it('a second cancel does not call Cashfree again', async () => {
-    seedActive('sub_A')
+    seedActive('bb_sub_A')
     await cancel()
     const again = await cancel()
     expect(again.status).toBe(400)
@@ -216,15 +242,15 @@ describe('cancelling keeps access until the paid period ends', () => {
   })
 
   it("Cashfree's own CANCELLED event for the current subscription keeps access to period end", async () => {
-    seedActive('sub_A')
-    await webhook(signedRequest(statusEvent('sub_A', 'CUSTOMER_CANCELLED')))
+    seedActive('bb_sub_A')
+    await webhook(signedRequest(statusEvent('bb_sub_A', 'CUSTOMER_CANCELLED')))
     expect(store.get(`sub:${USER}:status`)).toBe('cancelling')
     expect(await isProUser(USER)).toBe(true)
   })
 
   it('an EXPIRED event for the current subscription ends access', async () => {
-    seedActive('sub_A')
-    await webhook(signedRequest(statusEvent('sub_A', 'EXPIRED')))
+    seedActive('bb_sub_A')
+    await webhook(signedRequest(statusEvent('bb_sub_A', 'EXPIRED')))
     expect(await isProUser(USER)).toBe(false)
   })
 })
@@ -238,21 +264,21 @@ describe('change plan', () => {
   }
 
   it('keeps Pro while the user checks out the new plan, then the new plan takes over', async () => {
-    seedActive('sub_A')
+    seedActive('bb_sub_A')
     const res = await changePlan(changeRequest('yearly'))
     expect(res.status).toBe(200)
     expect(await isProUser(USER)).toBe(true) // no gap while checking out
 
     // New plan paid → activates; the old sub's CANCELLED event arriving
     // afterwards must not touch it.
-    await webhook(signedRequest(paymentEvent('sub_B')))
-    await webhook(signedRequest(statusEvent('sub_A', 'CANCELLED')))
-    expect(store.get(`sub:${USER}:merchant_sub_id`)).toBe('sub_B')
+    await webhook(signedRequest(paymentEvent('bb_sub_B')))
+    await webhook(signedRequest(statusEvent('bb_sub_A', 'CANCELLED')))
+    expect(store.get(`sub:${USER}:merchant_sub_id`)).toBe('bb_sub_B')
     expect(store.get(`sub:${USER}:status`)).toBe('active')
   })
 
   it('does not call Cashfree cancel again when the plan is already cancelling', async () => {
-    seedActive('sub_A')
+    seedActive('bb_sub_A')
     await cancel()
     const res = await changePlan(changeRequest('yearly'))
     expect(res.status).toBe(200)
@@ -282,40 +308,40 @@ describe('a renewal payment extends access by a full period', () => {
   }
 
   it('with no next_schedule_date, expiry moves a period past the charged date', async () => {
-    seedActive('sub_A', 3 * DAY)
+    seedActive('bb_sub_A', 3 * DAY)
     const periodEnd = new Date(store.get(`sub:${USER}:expires_at`)!)
-    await webhook(signedRequest(renewalEvent('sub_A', periodEnd)))
+    await webhook(signedRequest(renewalEvent('bb_sub_A', periodEnd)))
     const expires = new Date(store.get(`sub:${USER}:expires_at`)!)
     expect(expires.getTime()).toBeGreaterThanOrEqual(periodEnd.getTime() + 28 * DAY)
   })
 
   it('when next_schedule_date still points at the charged date, expiry still moves forward', async () => {
-    seedActive('sub_A', 3 * DAY)
+    seedActive('bb_sub_A', 3 * DAY)
     const periodEnd = new Date(store.get(`sub:${USER}:expires_at`)!)
-    await webhook(signedRequest(renewalEvent('sub_A', periodEnd, periodEnd.toISOString())))
+    await webhook(signedRequest(renewalEvent('bb_sub_A', periodEnd, periodEnd.toISOString())))
     const expires = new Date(store.get(`sub:${USER}:expires_at`)!)
     expect(expires.getTime()).toBeGreaterThanOrEqual(periodEnd.getTime() + 28 * DAY)
   })
 
   it('a correct next_schedule_date is used as-is', async () => {
-    seedActive('sub_A', 3 * DAY)
+    seedActive('bb_sub_A', 3 * DAY)
     const periodEnd = new Date(store.get(`sub:${USER}:expires_at`)!)
     const next = new Date(periodEnd.getTime() + 30 * DAY).toISOString()
-    await webhook(signedRequest(renewalEvent('sub_A', periodEnd, next)))
+    await webhook(signedRequest(renewalEvent('bb_sub_A', periodEnd, next)))
     expect(new Date(store.get(`sub:${USER}:expires_at`)!).getTime()).toBeGreaterThanOrEqual(new Date(next).getTime())
   })
 
   it('a payment never shortens existing access', async () => {
-    seedActive('sub_A', 40 * DAY)
+    seedActive('bb_sub_A', 40 * DAY)
     const before = store.get(`sub:${USER}:expires_at`)!
-    await webhook(signedRequest(renewalEvent('sub_A', new Date(), new Date(Date.now() + DAY).toISOString())))
+    await webhook(signedRequest(renewalEvent('bb_sub_A', new Date(), new Date(Date.now() + DAY).toISOString())))
     expect(new Date(store.get(`sub:${USER}:expires_at`)!).getTime()).toBeGreaterThanOrEqual(new Date(before).getTime())
   })
 
   it('a later ACTIVE status event with an older schedule date does not cut the renewed period short', async () => {
-    seedActive('sub_A', 34 * DAY) // already renewed into next month
+    seedActive('bb_sub_A', 34 * DAY) // already renewed into next month
     const before = store.get(`sub:${USER}:expires_at`)!
-    await webhook(signedRequest(statusEvent('sub_A', 'ACTIVE', {
+    await webhook(signedRequest(statusEvent('bb_sub_A', 'ACTIVE', {
       next_schedule_date: new Date(Date.now() + 3 * DAY).toISOString(),
     })))
     expect(new Date(store.get(`sub:${USER}:expires_at`)!).getTime()).toBeGreaterThanOrEqual(new Date(before).getTime())

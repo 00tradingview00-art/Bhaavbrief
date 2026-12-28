@@ -55,6 +55,11 @@ export function cashfreeCheckoutMode(): 'sandbox' | 'production' {
     : 'sandbox'
 }
 
+// Every subscription this site creates has an ID starting with this (see
+// app/api/cashfree/checkout). The Cashfree account can also deliver events for
+// subscriptions created elsewhere, and the webhook uses this to tell them apart.
+export const SUBSCRIPTION_ID_PREFIX = 'bb_'
+
 export interface CreateSubscriptionParams {
   subscriptionId: string
   plan: Plan

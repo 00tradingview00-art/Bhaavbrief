@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth, currentUser } from '@clerk/nextjs/server'
 import {
+  SUBSCRIPTION_ID_PREFIX,
   cashfreeCheckoutMode,
   createCashfreeSubscription,
   type CreateSubscriptionParams,
@@ -66,7 +67,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     'BhaavBrief user'
 
   // Merchant subscription_id: alphanumeric + underscore; unique per attempt
-  const subscriptionId = `bb_${userId.replace(/[^a-zA-Z0-9]/g, '').slice(-12)}_${plan}_${Date.now()}`
+  const subscriptionId = `${SUBSCRIPTION_ID_PREFIX}${userId.replace(/[^a-zA-Z0-9]/g, '').slice(-12)}_${plan}_${Date.now()}`
 
   const params: CreateSubscriptionParams = {
     subscriptionId,
