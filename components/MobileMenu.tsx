@@ -17,16 +17,17 @@ const FOOTER_LINKS = [
   { href: '/feedback', label: 'Feedback'       },
 ]
 
-// BottomNav.tsx only covers 5 destinations (Brief/Markets/Calendar/Alerts/
-// Account) — everything else desktop's Nav.tsx links to (Briefs archive,
-// Options, Tools, Feed, Learn) has to live here or it's unreachable on
-// mobile.
+// BottomNav.tsx covers Brief/Markets/Options/Calendar; its "More" button opens
+// this drawer. Everything else has to be listed here (Account is the
+// AuthNavChip above the links) or it's unreachable on mobile.
 const PRIMARY_LINKS = [
   { href: '/briefs', label: 'Brief archive' },
   { href: '/options', label: 'Options' },
   { href: '/tools',   label: 'Tools'   },
   { href: '/news',    label: 'Feed'    },
   { href: '/learn',   label: 'Learn'   },
+  { href: '/alerts',  label: 'Alerts'  },
+  { href: '/learn/mcx-holidays', label: 'MCX holidays' },
 ]
 
 // Mobile-only overflow drawer for whatever doesn't fit in the 5-item bottom
