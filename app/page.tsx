@@ -17,7 +17,7 @@ import MacroCard from '@/components/terminal/MacroCard'
 import CorrelationHeatmap from '@/components/terminal/CorrelationHeatmap'
 import { getCorrelationMatrix } from '@/lib/correlation'
 import { getTerminalData, CORE_INSTRUMENTS, GATEWAY_META } from '@/lib/terminalData'
-import { getCompositePriorSession } from '@/lib/compositeHistory'
+import { getPulseHistory } from '@/lib/pulseHistory'
 import { getSparklineCloses } from '@/lib/history'
 import IVTermStructureChart from '@/components/terminal/IVTermStructureChartLazy'
 
@@ -116,10 +116,9 @@ export default async function HomePage() {
   const snap   = await loadSnapshot()
   const prices = snap ? snapshotToPriceData(snap) : null
   const terminalData = await getTerminalData()
-  // Previous session's stored composite closes, for Market Pulse's
-  // day-over-day change line. Resolves to nulls rather than throwing when
-  // the IV store is unreachable.
-  const compositeHistory = await getCompositePriorSession()
+  // Market Pulse's charts and change line. Empty series, never a throw, when a
+  // source is unreachable.
+  const pulseHistory = await getPulseHistory()
   const macroMetrics = computeMacro(snap)
   // Only the matrix's labels/sample size go into this shared ISR page. This
   // route never calls auth() (that would force it off ISR), so it can't know
@@ -192,7 +191,7 @@ export default async function HomePage() {
         }}>
           Market Pulse
         </div>
-        <MarketPulsePanel terminalData={terminalData} prices={prices} history={compositeHistory} />
+        <MarketPulsePanel terminalData={terminalData} prices={prices} history={pulseHistory} />
       </section>
 
       {/* ══════════════════════════════════════════════════════════════════════

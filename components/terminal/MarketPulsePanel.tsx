@@ -1,24 +1,17 @@
 import type { CoreInstrument, TerminalInstrumentData } from '@/lib/terminalData'
 import type { PriceData } from '@/lib/prices'
-import type { CompositePriorSession, HistoryPoint } from '@/lib/compositeHistory'
+import type { HistoryPoint } from '@/lib/compositeHistory'
+import type { PulseHistory } from '@/lib/pulseHistory'
 import { compositePulse, pricingLine } from '@/lib/compositePulse'
+import { sessionLabel } from '@/lib/sessionLabel'
+import PulseHistoryChart from './PulseHistoryChart'
+import UsdInrReading from './UsdInrReading'
 
 interface Props {
   terminalData: Record<CoreInstrument, TerminalInstrumentData | null>
   prices:       PriceData | null
-  // Previous session's stored composite closes, or nulls when the store is
-  // empty/unreachable — see lib/compositeHistory.ts.
-  history:      CompositePriorSession
-}
-
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-
-// A stored YYYY-MM-DD session key is already an IST trading date — label it
-// directly rather than round-tripping it through a Date, which would shift it
-// a day under the UTC-default serverless runtime.
-function sessionLabel(date: string): string {
-  const [, month, day] = date.split('-')
-  return `${Number(day)} ${MONTHS[Number(month) - 1] ?? ''}`.trim()
+  // Each series is empty when its source is unreachable — see lib/pulseHistory.ts.
+  history:      PulseHistory
 }
 
 // Day-over-day move, written as the previous close itself rather than as a
@@ -52,12 +45,10 @@ function ChangeLine({ current, prior }: {
 }
 
 // Market Pulse ships numeric facts only — no "why" narrative. A composite
-// iVIX regime read (Calm/Elevated/Stress) would need a real historical
-// distribution to compare today's reading against; no such series exists
-// here without pulling in the Redis iv-hist store used by the Pro-gated IV
-// Rank feature (app/tools/mcx-iv-rank), which is itself a paid feature this
-// page shouldn't give away for free. So: today's two composite levels only,
-// not a regime label or a 30-day range claim.
+// iVIX regime read (Calm/Elevated/Stress) would need a longer stored series
+// than exists so far. Each tile charts its composite's past closes with their
+// low and high, and draws no conclusion from them. Per-commodity history stays
+// off this page: it is the Pro-gated IV Rank feature (app/tools/mcx-iv-rank).
 //
 // Tile 2 shows what the commodities actually moved rather than the premium
 // (the gap between the two tiles) that used to sit there: a reader has no way
@@ -68,10 +59,6 @@ function ChangeLine({ current, prior }: {
 export default function MarketPulsePanel({ terminalData, prices, history }: Props) {
   const { ivix: compositeIvix, delivered, premium } = compositePulse(terminalData)
   const pricing = pricingLine(premium)
-
-  const usdinr = prices?.usdinr ?? 0
-  const usdinrPct = prices?.usdinrChangePct ?? 0
-  const usdinrUp = usdinrPct >= 0
 
   return (
     <div className="terminal-pulse-grid" style={{
@@ -85,10 +72,11 @@ export default function MarketPulsePanel({ terminalData, prices, history }: Prop
         <div style={{ fontFamily: 'var(--font-sans)', fontVariantNumeric: 'tabular-nums', fontSize: 22, fontWeight: 600, color: 'var(--ink)' }}>
           {compositeIvix !== null ? compositeIvix.toFixed(1) + '%' : '—'}
         </div>
-        <ChangeLine current={compositeIvix} prior={history.ivix} />
+        <ChangeLine current={compositeIvix} prior={history.priorIvix} />
         <div style={{ fontSize: 11, color: 'var(--ink-3)' }}>
           BhaavBrief&apos;s composite read on options-market volatility across MCX&apos;s core commodities
         </div>
+        <PulseHistoryChart name="MCX Composite iVIX" points={history.ivix} unit="%" decimals={1} />
       </div>
 
       <div style={{ background: 'var(--surface)', boxShadow: 'var(--shadow-sm)', padding: '18px 20px', display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -110,27 +98,15 @@ export default function MarketPulsePanel({ terminalData, prices, history }: Prop
           {pricing && `${pricing} `}Our estimate of how much these commodities have really
           moved, over the last 20 trading days
         </div>
+        <PulseHistoryChart name="What markets actually did" points={history.delivered} unit="%" decimals={1} />
       </div>
 
       <div style={{ background: 'var(--surface)', boxShadow: 'var(--shadow-sm)', padding: '18px 20px', display: 'flex', flexDirection: 'column', gap: 8 }}>
         <div style={{ fontFamily: 'var(--font-sans)', fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--ink-3)' }}>
           USD/INR
         </div>
-        <div style={{ fontFamily: 'var(--font-sans)', fontVariantNumeric: 'tabular-nums', fontSize: 22, fontWeight: 600, color: 'var(--ink)' }}>
-          {usdinr > 0 ? usdinr.toFixed(2) : '—'}
-        </div>
-        <div style={{ fontSize: 11, color: usdinr > 0 ? (usdinrUp ? 'var(--up)' : 'var(--down)') : 'var(--ink-3)' }}>
-          {usdinr > 0 ? (
-            <>
-              {usdinrUp ? '+' : ''}{usdinrPct.toFixed(2)}% —{' '}
-              {/* Matches components/markets/MarketsClient.tsx's exact wording for the
-                  same USDINR direction, so the same fact reads identically on both pages. */}
-              {usdinrUp
-                ? 'a weaker rupee amplifies MCX gains from global commodity price moves today.'
-                : 'a stronger rupee dampens MCX gains from global commodity price moves today.'}
-            </>
-          ) : 'Unavailable'}
-        </div>
+        <UsdInrReading initialPrices={prices} />
+        <PulseHistoryChart name="USD/INR" points={history.usdinr} decimals={2} />
       </div>
     </div>
   )
