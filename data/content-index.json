@@ -1,6 +1,27 @@
 [
   {
     "type": "hawk-scan",
+    "slug": "2026-12-28-mcx-nat-gas-crashes-15-57-to-275-supply-build-ahead-of-eia-s",
+    "href": "/articles/2026-12-28-mcx-nat-gas-crashes-15-57-to-275-supply-build-ahead-of-eia-s",
+    "title": "MCX Nat Gas crashes 15.57% to ₹275 — supply build ahead of EIA storage data",
+    "description": "MCX Nat Gas ₹275/mmBtu, -15.57%. NYMEX Henry Hub weakness on expected storage surplus.",
+    "excerpt": "TRIGGER MCX Natural Gas has collapsed 15.57% to ₹275/mmBtu — the sharpest single-session decline in 6 weeks — as NYMEX Henry Hub ($2.91) signals expectations of a larger-than-seasonal storage build ah",
+    "date": "2026-12-28T17:30:00.000Z",
+    "edition": "hawk-scan",
+    "tags": [
+      "MCX Nat Gas",
+      "MCX Crude",
+      "NYMEX",
+      "EIA Storage"
+    ],
+    "commodity": "MCX Nat Gas",
+    "commodities": [
+      "MCX Nat Gas"
+    ],
+    "priceAtPublish": 275
+  },
+  {
+    "type": "hawk-scan",
     "slug": "2026-12-28-mcx-nat-gas-plunges-15-72-to-275-mmbtu-largest-single-sessio",
     "href": "/articles/2026-12-28-mcx-nat-gas-plunges-15-72-to-275-mmbtu-largest-single-sessio",
     "title": "MCX Nat Gas plunges 15.72% to ₹275/mmBtu — largest single-session drop in 8 weeks",
