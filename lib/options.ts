@@ -1,4 +1,5 @@
 import { cache } from 'react'
+import { shareResult } from './shareResult'
 import { KiteClient, getFullMCXInstrumentsCached } from '@/lib/kite'
 import { black76, calculateIV, calculateMaxPain, type Greeks } from '@/lib/black76'
 import { computeIVIX, computeAAV }                from '@/lib/vix'
@@ -215,8 +216,8 @@ export function isMCXMarketOpen(): boolean {
 // fetches the same instrument's chain twice, once for its IV Rank listing
 // and again to seed the default volatility view), and each call is a real
 // Kite round-trip plus a full Black-76 solve across the strike chain, not a
-// cheap read. cache() only dedupes within one server render — it never
-// serves stale data across separate requests.
+// cheap read. cache() only dedupes within one server render; sharing across
+// requests is getOptionsChainShared's job, below.
 async function getOptionsChainUncached(instrument: string, requestedExpiry: string | null = null) {
   if (!MCX_INSTRUMENTS[instrument]) {
     throw new Error(`Invalid instrument. Valid: ${Object.keys(MCX_INSTRUMENTS).join(', ')}`)
@@ -435,7 +436,16 @@ async function getOptionsChainUncached(instrument: string, requestedExpiry: stri
   return result
 }
 
-export const getOptionsChain = cache(getOptionsChainUncached)
+// Kite allows about one quote request a second for the whole API key. Without
+// sharing, every visitor (or script) asking for a chain cost its own Kite call,
+// and on 2026-12-25 Kite refused 12,009 of them with a 429. One fetch per
+// instrument and expiry now serves everyone on this instance for 30s; if a
+// refresh fails, the last good chain is served until it is a minute old, and Kite
+// is left alone for 5s. After that minute the caller sees the error and uses its
+// own fallback, as before.
+const getOptionsChainShared = shareResult(getOptionsChainUncached, { freshMs: 30_000, staleOnErrorMs: 60_000, retryAfterMs: 5_000 })
+
+export const getOptionsChain = cache(getOptionsChainShared)
 
 // ── Futures-only instruments (no options chain) ─────────────────────────────
 // Deliberately NOT added to MCX_INSTRUMENTS above — that registry feeds 11
