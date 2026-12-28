@@ -1,6 +1,6 @@
 import { cache } from 'react'
 import { shareResult } from './shareResult'
-import { KiteClient, getFullMCXInstrumentsCached } from '@/lib/kite'
+import { KiteClient, getFullMCXInstrumentsCached, type MCXInstrument } from '@/lib/kite'
 import { black76, calculateIV, calculateMaxPain, type Greeks } from '@/lib/black76'
 import { computeIVIX, computeAAV }                from '@/lib/vix'
 import { REPO_RATE_PCT, REPO_RATE_ASOF }         from '@/lib/rbiRepoRate'
@@ -211,6 +211,15 @@ export function isMCXMarketOpen(): boolean {
   return isWithinMcxHours()
 }
 
+// The future behind an option series: the first one still alive through the
+// options' expiry, not simply the nearest one (see getOptionsChainUncached).
+export function optionSeriesFuture(instruments: MCXInstrument[], instrument: string, optionExpiry: string): MCXInstrument | undefined {
+  const optionExpiryDate = new Date(optionExpiry)
+  return instruments
+    .filter(i => i.name.toUpperCase() === instrument && i.instrument_type === 'FUT' && new Date(i.expiry) >= optionExpiryDate)
+    .sort((a, b) => new Date(a.expiry).getTime() - new Date(b.expiry).getTime())[0]
+}
+
 // Deduped per-request via React's cache() — a single page render can call
 // this more than once for the same instrument (e.g. app/tools/mcx-iv-rank
 // fetches the same instrument's chain twice, once for its IV Rank listing
@@ -256,10 +265,7 @@ async function getOptionsChainUncached(instrument: string, requestedExpiry: stri
   // ~77% against Put IV ~47% at the same strike — a mismatch the put-call
   // parity check downstream correctly refused to trust, hiding the chain's
   // live IV entirely. Requiring expiry >= activeExpiry picks Oct instead.
-  const activeExpiryDate = new Date(activeExpiry)
-  const nearFut = allInstruments
-    .filter(i => i.name.toUpperCase() === instrument && i.instrument_type === 'FUT' && new Date(i.expiry) >= activeExpiryDate)
-    .sort((a, b) => new Date(a.expiry).getTime() - new Date(b.expiry).getTime())[0]
+  const nearFut = optionSeriesFuture(allInstruments, instrument, activeExpiry)
 
   // Fetch quotes (future + active-expiry options, up to 500). The AAV
   // historical-candles fetch below only depends on `nearFut` (already

@@ -1,3 +1,4 @@
+import { unstable_cache } from 'next/cache'
 import { redisCommand } from './redis'
 import { tradingSessionDate } from './tradingCalendar'
 
@@ -27,24 +28,27 @@ function parseHistHash(raw: string[] | null): HistoryPoint[] {
   return points
 }
 
-// Per-key rather than one try/catch around both reads: one unreachable key
-// must not blank out the other tile's line. Never throws — a Redis outage
-// renders the panel exactly as it does before any history exists.
-async function readHist(key: string): Promise<HistoryPoint[]> {
+// Kept for an hour in Next's shared data cache: the cron adds one value a day,
+// and the homepage re-renders every minute. A failed read throws inside the
+// cached function, so an outage is never cached as "no history" and the last
+// good copy keeps being served while Redis is refusing requests.
+const readIvixHistory = unstable_cache(
+  async (): Promise<HistoryPoint[]> => parseHistHash(await redisCommand('hgetall', 'iv-hist:COMPOSITE') as string[] | null),
+  ['composite-ivix-history'],
+  { revalidate: 3600 },
+)
+
+// Composite iVIX closes, oldest first. Never throws: with Redis unreachable and
+// nothing cached, the panel renders as it does before any history exists.
+// `volpremium-hist:COMPOSITE` is still written daily (it is the only record of
+// that series) but nothing displays it, so it isn't read here.
+export async function getCompositeHistory(): Promise<HistoryPoint[]> {
   try {
-    return parseHistHash(await redisCommand('hgetall', key) as string[] | null)
+    return await readIvixHistory()
   } catch (e) {
-    console.error(`[compositeHistory] ${key} read failed:`, (e as Error).message)
+    console.error('[compositeHistory] iv-hist:COMPOSITE read failed:', (e as Error).message)
     return []
   }
-}
-
-export async function getCompositeHistory(): Promise<{ ivix: HistoryPoint[]; volPremium: HistoryPoint[] }> {
-  const [ivix, volPremium] = await Promise.all([
-    readHist('iv-hist:COMPOSITE'),
-    readHist('volpremium-hist:COMPOSITE'),
-  ])
-  return { ivix, volPremium }
 }
 
 // The newest stored session STRICTLY BEFORE the session the live panel
@@ -63,18 +67,4 @@ export function priorSessionReading(
   const cutoff = tradingSessionDate(now) ?? entries[entries.length - 1].date
   const prior = entries.filter(e => e.date < cutoff)
   return prior.length ? prior[prior.length - 1] : null
-}
-
-// iVIX only: Market Pulse's other composite tile shows delivered volatility,
-// which intentionally carries no change line (see MarketPulsePanel). The
-// volPremium series is still read by getCompositeHistory() and still written
-// daily by the cron — it is the only record of that history — it just has no
-// prior-session consumer.
-export interface CompositePriorSession {
-  ivix: HistoryPoint | null
-}
-
-export async function getCompositePriorSession(): Promise<CompositePriorSession> {
-  const history = await getCompositeHistory()
-  return { ivix: priorSessionReading(history.ivix) }
 }
