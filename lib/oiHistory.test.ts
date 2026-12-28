@@ -3,11 +3,18 @@ import { describe, test, expect, vi, beforeEach, afterEach } from 'vitest'
 vi.mock('./redis', () => ({
   redisCommand: vi.fn(),
 }))
+// No Next request context in a unit test: run the cached function directly.
+vi.mock('next/cache', () => ({ unstable_cache: (fn: unknown) => fn }))
 
 import { redisCommand } from './redis'
 import { buildOiSnapshotRows, getOIHistory } from './oiHistory'
 
 const mockRedis = vi.mocked(redisCommand)
+
+// MGET mock: `days` maps an oi-snap key to its stored JSON.
+function mockDays(days: Record<string, string>) {
+  mockRedis.mockImplementation(async (_cmd: string, ...keys: string[]) => keys.map(k => days[k] ?? null))
+}
 
 beforeEach(() => {
   vi.clearAllMocks()
@@ -64,11 +71,11 @@ describe('getOIHistory', () => {
     // IST-anchored version must query 2026-09-03 instead.
     vi.useFakeTimers()
     vi.setSystemTime(new Date('2026-09-02T21:00:00.000Z'))
-    mockRedis.mockResolvedValue(null)
+    mockDays({})
 
     void getOIHistory('GOLD', 12000)
 
-    const queriedKeys = mockRedis.mock.calls.map(call => call[1])
+    const queriedKeys = mockRedis.mock.calls[0].slice(1)
     expect(queriedKeys).toContain('oi-snap:GOLD:2026-09-03')
     expect(queriedKeys).not.toContain('oi-snap:GOLD:2026-09-04')
   })
@@ -77,15 +84,10 @@ describe('getOIHistory', () => {
     vi.useFakeTimers()
     vi.setSystemTime(new Date('2026-09-02T10:00:00.000Z'))
 
-    mockRedis.mockImplementation(async (_cmd: string, key: string) => {
-      if (key === 'oi-snap:GOLD:2026-09-02') {
-        return JSON.stringify({ expiry: '2026-10-05', chain: [{ strike: 12000, ceOI: 500, peOI: 400 }] })
-      }
-      if (key === 'oi-snap:GOLD:2026-09-01') {
-        // Present that day, but a different strike — should not match.
-        return JSON.stringify({ expiry: '2026-10-05', chain: [{ strike: 12500, ceOI: 100, peOI: 100 }] })
-      }
-      return null
+    mockDays({
+      'oi-snap:GOLD:2026-09-02': JSON.stringify({ expiry: '2026-10-05', chain: [{ strike: 12000, ceOI: 500, peOI: 400 }] }),
+      // Present that day, but a different strike — should not match.
+      'oi-snap:GOLD:2026-09-01': JSON.stringify({ expiry: '2026-10-05', chain: [{ strike: 12500, ceOI: 100, peOI: 100 }] }),
     })
 
     const history = await getOIHistory('GOLD', 12000)
@@ -95,10 +97,22 @@ describe('getOIHistory', () => {
   test('skips malformed entries instead of throwing', async () => {
     vi.useFakeTimers()
     vi.setSystemTime(new Date('2026-09-02T10:00:00.000Z'))
-    mockRedis.mockImplementation(async (_cmd: string, key: string) =>
-      key === 'oi-snap:GOLD:2026-09-02' ? 'not-json' : null,
-    )
+    mockDays({ 'oi-snap:GOLD:2026-09-02': 'not-json' })
 
+    await expect(getOIHistory('GOLD', 12000)).resolves.toEqual([])
+  })
+
+  test('reads all 90 days with one Redis command', async () => {
+    mockDays({})
+    await getOIHistory('GOLD', 12000)
+    expect(mockRedis).toHaveBeenCalledTimes(1)
+    expect(mockRedis.mock.calls[0][0]).toBe('MGET')
+    expect(mockRedis.mock.calls[0]).toHaveLength(91)
+  })
+
+  test('returns no history, without throwing, when Redis is down', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    mockRedis.mockRejectedValue(new Error('max requests limit exceeded'))
     await expect(getOIHistory('GOLD', 12000)).resolves.toEqual([])
   })
 })

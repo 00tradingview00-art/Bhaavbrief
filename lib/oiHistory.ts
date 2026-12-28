@@ -1,3 +1,4 @@
+import { unstable_cache } from 'next/cache'
 import { redisCommand } from '@/lib/redis'
 
 export interface OIHistoryPoint {
@@ -52,6 +53,44 @@ export function istDateWindow(days: number): string[] {
   return Array.from({ length: days }, (_, i) => new Date(nowIST - i * 86400000).toISOString().slice(0, 10))
 }
 
+export const SNAPSHOT_WINDOW_DAYS = 90
+
+// One MGET for the whole window (one Redis command, where a GET per day cost
+// 90), kept for an hour in Next's shared data cache. New data arrives once a
+// day (the oi-snapshot cron, after the close), so an hour is recent enough.
+// `newestDate` is part of the cache key, so the window rolls over at IST
+// midnight. A failed read throws inside the cached function, so a Redis outage
+// is never cached as "no history".
+const readSnapshotWindow = unstable_cache(
+  async (instrument: string, newestDate: string): Promise<(string | null)[]> => {
+    const keys = datesBackFrom(newestDate, SNAPSHOT_WINDOW_DAYS).map(d => `oi-snap:${instrument}:${d}`)
+    return await redisCommand('MGET', ...keys) as (string | null)[]
+  },
+  ['oi-snap-window'],
+  { revalidate: 3600 },
+)
+
+function datesBackFrom(newestDate: string, days: number): string[] {
+  const newest = Date.parse(`${newestDate}T00:00:00Z`)
+  return Array.from({ length: days }, (_, i) => new Date(newest - i * 86400000).toISOString().slice(0, 10))
+}
+
+/**
+ * Raw oi-snap JSON for the last 90 IST dates, newest first (null = no snapshot
+ * that day). The single reader of that window, shared by the OI Buildup chart
+ * and the PCR trend (lib/pcrAnalysis.ts). Empty, never a throw, if Redis is down.
+ */
+export async function getSnapshotWindow(instrument: string): Promise<{ date: string; raw: string | null }[]> {
+  const newestDate = istDateWindow(1)[0]
+  try {
+    const raws = await readSnapshotWindow(instrument, newestDate)
+    return datesBackFrom(newestDate, SNAPSHOT_WINDOW_DAYS).map((date, i) => ({ date, raw: raws[i] ?? null }))
+  } catch (err) {
+    console.error('[oi-snap] failed to read history for', instrument, err)
+    return []
+  }
+}
+
 // Shared by app/api/options/oi-history/route.ts and any server component that
 // wants to seed OIBuildupChart's initial render (e.g. app/tools/mcx-iv-rank,
 // app/tools/mcx-open-interest) — mirrors lib/options.ts's getOptionsChain()
@@ -59,27 +98,17 @@ export function istDateWindow(days: number): string[] {
 // untruncated history; free/Pro slicing is a presentation concern the caller
 // decides, not this function's job.
 export async function getOIHistory(instrument: string, strike: number): Promise<OIHistoryPoint[]> {
-  const dates = istDateWindow(90)
-
-  // Fired concurrently, not sequentially — each redisCommand() call is
-  // individually timed out (lib/redis.ts), so one slow/stuck day can no
-  // longer stall the other 89 behind it.
-  const raws = await Promise.all(
-    dates.map(dateStr => redisCommand('get', `oi-snap:${instrument}:${dateStr}`).catch(() => null) as Promise<string | null>),
-  )
-
   const history: OIHistoryPoint[] = []
-  dates.forEach((dateStr, i) => {
-    const raw = raws[i]
-    if (!raw) return
+  for (const { date, raw } of await getSnapshotWindow(instrument)) {
+    if (!raw) continue
     try {
       const { chain } = JSON.parse(raw) as { expiry: string; chain: { strike: number; ceOI: number; peOI: number }[] }
       const row = chain.find(r => r.strike === strike)
-      if (row) history.push({ date: dateStr, ceOI: row.ceOI, peOI: row.peOI })
+      if (row) history.push({ date, ceOI: row.ceOI, peOI: row.peOI })
     } catch {
       // skip malformed entries
     }
-  })
+  }
 
   history.sort((a, b) => a.date.localeCompare(b.date))
   return history

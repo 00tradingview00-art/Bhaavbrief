@@ -3,11 +3,18 @@ import { describe, test, expect, vi, beforeEach, afterEach } from 'vitest'
 vi.mock('./redis', () => ({
   redisCommand: vi.fn(),
 }))
+// No Next request context in a unit test: run the cached function directly.
+vi.mock('next/cache', () => ({ unstable_cache: (fn: unknown) => fn }))
 
 import { redisCommand } from './redis'
 import { getPCRHistory } from './pcrAnalysis'
 
 const mockRedis = vi.mocked(redisCommand)
+
+// MGET mock: `days` maps an oi-snap key to its stored JSON.
+function mockDays(days: Record<string, string>) {
+  mockRedis.mockImplementation(async (_cmd: string, ...keys: string[]) => keys.map(k => days[k] ?? null))
+}
 
 beforeEach(() => {
   vi.clearAllMocks()
@@ -18,43 +25,21 @@ afterEach(() => {
 })
 
 describe('getPCRHistory', () => {
-  test('fires all 90 day lookups concurrently, not sequentially', () => {
-    // A sequential for-loop `await`s each redisCommand() call before making
-    // the next, so only the first call would exist synchronously. The
-    // Promise.all version invokes every mapped call synchronously (each
-    // async mock body runs up to its first await immediately) before this
-    // assertion runs.
-    const calls: string[] = []
-    mockRedis.mockImplementation(async (_cmd: string, key: string) => { calls.push(key); return null })
-
-    void getPCRHistory('GOLD')
-
-    expect(calls).toHaveLength(90)
-  })
-
-  test('one rejected lookup does not fail the whole batch', async () => {
-    vi.useFakeTimers()
-    vi.setSystemTime(new Date('2026-09-02T10:00:00.000Z'))
-
-    mockRedis.mockImplementation(async (_cmd: string, key: string) => {
-      if (key === 'oi-snap:GOLD:2026-09-01') throw new Error('upstream timeout')
-      if (key === 'oi-snap:GOLD:2026-09-02') return JSON.stringify({ pcr: 1.15 })
-      return null
-    })
-
-    const history = await getPCRHistory('GOLD')
-    expect(history).toEqual([{ date: '2026-09-02', pcr: 1.15 }])
+  test('reads all 90 days with one Redis command', async () => {
+    mockDays({})
+    await getPCRHistory('GOLD')
+    expect(mockRedis).toHaveBeenCalledTimes(1)
+    expect(mockRedis.mock.calls[0]).toHaveLength(91) // MGET + 90 keys
   })
 
   test('sorts ascending by date and skips days with no pcr field', async () => {
     vi.useFakeTimers()
     vi.setSystemTime(new Date('2026-09-03T10:00:00.000Z'))
 
-    mockRedis.mockImplementation(async (_cmd: string, key: string) => {
-      if (key === 'oi-snap:GOLD:2026-09-03') return JSON.stringify({ pcr: 1.3 })
-      if (key === 'oi-snap:GOLD:2026-09-02') return JSON.stringify({ expiry: '2026-10-05' }) // no pcr yet
-      if (key === 'oi-snap:GOLD:2026-09-01') return JSON.stringify({ pcr: 0.9 })
-      return null
+    mockDays({
+      'oi-snap:GOLD:2026-09-03': JSON.stringify({ pcr: 1.3 }),
+      'oi-snap:GOLD:2026-09-02': JSON.stringify({ expiry: '2026-10-05' }), // no pcr yet
+      'oi-snap:GOLD:2026-09-01': JSON.stringify({ pcr: 0.9 }),
     })
 
     const history = await getPCRHistory('GOLD')
@@ -67,9 +52,7 @@ describe('getPCRHistory', () => {
   test('skips malformed JSON instead of throwing', async () => {
     vi.useFakeTimers()
     vi.setSystemTime(new Date('2026-09-02T10:00:00.000Z'))
-    mockRedis.mockImplementation(async (_cmd: string, key: string) =>
-      key === 'oi-snap:GOLD:2026-09-02' ? 'not-json' : null,
-    )
+    mockDays({ 'oi-snap:GOLD:2026-09-02': 'not-json' })
 
     await expect(getPCRHistory('GOLD')).resolves.toEqual([])
   })
@@ -78,11 +61,11 @@ describe('getPCRHistory', () => {
     // 21:00 UTC = 02:30 IST the next calendar day.
     vi.useFakeTimers()
     vi.setSystemTime(new Date('2026-09-02T21:00:00.000Z'))
-    mockRedis.mockResolvedValue(null)
+    mockDays({})
 
     void getPCRHistory('GOLD')
 
-    const queriedKeys = mockRedis.mock.calls.map(call => call[1])
+    const queriedKeys = mockRedis.mock.calls[0].slice(1)
     expect(queriedKeys).toContain('oi-snap:GOLD:2026-09-03')
     expect(queriedKeys).not.toContain('oi-snap:GOLD:2026-09-04')
   })
