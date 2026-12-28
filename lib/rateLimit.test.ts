@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { getClientIp, checkRateLimit, checkFixedWindowRateLimit, rateLimitStatus, INCR_WITH_TTL_SCRIPT } from './rateLimit'
+import { getClientIp, checkRateLimit, checkFixedWindowRateLimit, rateLimitStatus } from './rateLimit'
 
 const fetchMock = vi.fn()
 
@@ -65,41 +65,36 @@ describe('checkRateLimit (sliding window)', () => {
   })
 })
 
-describe('checkFixedWindowRateLimit', () => {
-  it('fails open when Redis env is unset', async () => {
-    delete process.env.UPSTASH_REDIS_REST_URL
-    expect(await checkFixedWindowRateLimit('k', 10, 60)).toBe(true)
+describe('checkFixedWindowRateLimit (in-memory)', () => {
+  afterEach(() => { vi.useRealTimers() })
+
+  it('never calls Redis', async () => {
+    expect(await checkFixedWindowRateLimit('no-redis', 10, 60)).toBe(true)
+    expect(fetchMock).not.toHaveBeenCalled()
   })
 
-  it('fails open on a Redis error', async () => {
-    fetchMock.mockRejectedValue(new Error('down'))
-    expect(await checkFixedWindowRateLimit('k', 10, 60)).toBe(true)
+  it('allows up to the limit, then blocks', async () => {
+    for (let i = 0; i < 3; i++) expect(await checkFixedWindowRateLimit('block', 3, 60)).toBe(true)
+    expect(await checkFixedWindowRateLimit('block', 3, 60)).toBe(false)
   })
 
-  it('updates the counter and its TTL in one atomic EVAL call', async () => {
-    fetchMock.mockResolvedValueOnce(jsonRes(1))
-    expect(await checkFixedWindowRateLimit('rl:prices:1.2.3.4', 10, 60)).toBe(true)
-    expect(fetchMock).toHaveBeenCalledTimes(1)
-    const [url, init] = fetchMock.mock.calls[0]
-    expect(String(url)).toBe('https://redis.example')
-    expect(JSON.parse(String(init.body))).toEqual(['EVAL', INCR_WITH_TTL_SCRIPT, '1', 'rl:prices:1.2.3.4', '60'])
+  it('counts each key separately', async () => {
+    expect(await checkFixedWindowRateLimit('a', 1, 60)).toBe(true)
+    expect(await checkFixedWindowRateLimit('a', 1, 60)).toBe(false)
+    expect(await checkFixedWindowRateLimit('b', 1, 60)).toBe(true)
   })
 
-  it('fails open on an Upstash error reply instead of returning a 429 to everyone', async () => {
-    fetchMock.mockResolvedValueOnce(upstashError())
-    expect(await checkFixedWindowRateLimit('k', 10, 60)).toBe(true)
-
-    fetchMock.mockResolvedValueOnce(
-      new Response(JSON.stringify({ error: 'ERR max requests limit exceeded' }), { status: 200 }),
-    )
-    expect(await checkFixedWindowRateLimit('k', 10, 60)).toBe(true)
+  it('starts a new window once the old one ends', async () => {
+    vi.useFakeTimers()
+    expect(await checkFixedWindowRateLimit('reset', 1, 60)).toBe(true)
+    expect(await checkFixedWindowRateLimit('reset', 1, 60)).toBe(false)
+    vi.advanceTimersByTime(60_000)
+    expect(await checkFixedWindowRateLimit('reset', 1, 60)).toBe(true)
   })
 
-  it('allows under the limit, blocks once the count exceeds it', async () => {
-    fetchMock.mockResolvedValueOnce(jsonRes(9))
-    expect(await checkFixedWindowRateLimit('k', 10, 60)).toBe(true)
-
-    fetchMock.mockResolvedValueOnce(jsonRes(11))
-    expect(await checkFixedWindowRateLimit('k', 10, 60)).toBe(false)
+  it('stays bounded under a flood of distinct addresses, and keeps limiting recent ones', async () => {
+    for (let i = 0; i < 6_000; i++) await checkFixedWindowRateLimit(`flood:${i}`, 1, 60)
+    expect(await checkFixedWindowRateLimit('flood:5999', 1, 60)).toBe(false) // still tracked
+    expect(await checkFixedWindowRateLimit('flood:0', 1, 60)).toBe(true)     // evicted
   })
 })
