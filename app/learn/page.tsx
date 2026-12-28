@@ -189,6 +189,12 @@ const MORE_GUIDES = [
     tag: 'Beginner',
   },
   {
+    title: 'MCX Holidays 2027 and 2026',
+    desc: 'Is MCX open today? Every MCX holiday with morning and evening session status, and the next holiday coming up.',
+    href: '/learn/mcx-holidays',
+    tag: 'Reference',
+  },
+  {
     title: 'MCX Order Types — Limit, SL, SL-M Explained',
     desc: 'Market order, Limit order, SL, and SL-M explained for MCX India. The stop loss mistake most beginners make — and how to place the right order for every situation.',
     href: '/learn/mcx-order-types',
