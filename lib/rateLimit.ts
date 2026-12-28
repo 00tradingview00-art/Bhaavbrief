@@ -1,4 +1,8 @@
-// Sliding-window rate limiter via Upstash Redis REST API.
+// Rate limiting. Two kinds, on purpose:
+//  - checkFixedWindowRateLimit: in-memory, for the high-traffic public GET
+//    routes. Uses no Redis commands.
+//  - checkRateLimit / rateLimitStatus: shared sliding window in Upstash Redis,
+//    for the few low-traffic routes that cost money or send email.
 
 export function getClientIp(req: { headers: { get(name: string): string | null } }): string {
   // Vercel's edge appends the real connecting IP as the LAST entry in
@@ -62,35 +66,38 @@ export const INCR_WITH_TTL_SCRIPT =
   "if redis.call('TTL', KEYS[1]) < 0 then redis.call('EXPIRE', KEYS[1], ARGV[1]) end " +
   'return c'
 
+// Above this many tracked keys, expired windows are swept out so a long-lived
+// instance can't grow the map without bound.
+const MAX_TRACKED_KEYS = 5_000
+const windows = new Map<string, { count: number; resetAt: number }>()
+
 /**
- * Cheaper per-IP throttle for high-frequency public GET routes (prices,
- * options chain, etc.): one atomic INCR-with-TTL script instead of
- * checkRateLimit's 4-call sliding-window zset, since those routes can be
- * polled every 10s by many legitimate concurrent visitors. Fixed window (not
- * sliding), same fail-open posture as checkRateLimit: a Redis hiccup must
- * never turn into a site-wide 429 on these public routes.
+ * Per-IP throttle for high-frequency public GET routes (prices, options
+ * chain, etc.), counted in this server instance's memory.
+ *
+ * It used to run one Redis script per request, which was the largest share of
+ * the Upstash free plan's 500k commands a month and helped exhaust it on
+ * 2026-12-21. The trade-off: each warm instance counts separately, so a
+ * caller spread over N instances can reach N times the limit. That is fine
+ * for a flood guard on free, CDN-cached data. Don't use it where every
+ * request costs money (see rateLimitStatus above).
  */
 export async function checkFixedWindowRateLimit(key: string, limit: number, windowSeconds: number): Promise<boolean> {
-  const url   = process.env.UPSTASH_REDIS_REST_URL
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN
-  if (!url || !token) return true
-
-  try {
-    const res = await fetch(url, {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify(['EVAL', INCR_WITH_TTL_SCRIPT, '1', key, String(windowSeconds)]),
-      cache: 'no-store',
-    })
-    const count = await readCount(res)
-    // Fail open, as documented above. Upstash answers errors such as
-    // "ERR max requests limit exceeded" with an { error } body and no numeric
-    // result; that means "couldn't check", not "over the limit".
-    if (count === null) return true
-    return count <= limit
-  } catch {
-    return true
+  const now = Date.now()
+  const current = windows.get(key)
+  if (current && current.resetAt > now) {
+    current.count += 1
+    return current.count <= limit
   }
+
+  if (windows.size >= MAX_TRACKED_KEYS) {
+    for (const [k, w] of windows) if (w.resetAt <= now) windows.delete(k)
+    // Still full of live windows (a flood from many addresses): drop the oldest.
+    if (windows.size >= MAX_TRACKED_KEYS) windows.delete(windows.keys().next().value!)
+  }
+  windows.delete(key) // re-insert at the end, so the first key is the oldest window
+  windows.set(key, { count: 1, resetAt: now + windowSeconds * 1000 })
+  return 1 <= limit
 }
 
 // Numeric `result` of an Upstash REST reply, or null for an error reply
