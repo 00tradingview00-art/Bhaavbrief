@@ -124,7 +124,7 @@ const SCHEMA = {
 
 export default function ToolsPage() {
   return (
-    <main style={{ maxWidth: 860, margin: '0 auto', padding: '1.5rem 1rem 4rem', fontFamily: 'var(--font-sans)' }}>
+    <main className="bb-tools-page" style={{ maxWidth: 860, margin: '0 auto', padding: '1.5rem 1rem 4rem', fontFamily: 'var(--font-sans)' }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(SCHEMA) }} />
       <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.6rem', fontWeight: 700, color: 'var(--ink)', marginBottom: '0.25rem' }}>
         MCX Analytics Tools
@@ -134,7 +134,7 @@ export default function ToolsPage() {
       </p>
 
       {/* Pro Tools */}
-      <section style={{ marginBottom: '2.5rem' }}>
+      <section className="bb-tools-pro" style={{ marginBottom: '2.5rem' }}>
         <h2 style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--gold-dark)', marginBottom: '1rem' }}>
           Pro Tools
         </h2>
@@ -159,7 +159,7 @@ export default function ToolsPage() {
       <ProToolsBanner />
 
       {/* Free Tools */}
-      <section>
+      <section className="bb-tools-free">
         <h2 style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--up)', marginBottom: '1rem' }}>
           Free Data Tools
         </h2>

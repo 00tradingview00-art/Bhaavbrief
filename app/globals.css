@@ -802,5 +802,12 @@ body {
 @media (max-width: 767px) {
   .bb-phone-only { display: block; }
 
+  /* Free tools first. Visual order only; the page source is unchanged. */
+  .bb-tools-page { display: flex; flex-direction: column; }
+  .bb-tools-page > * { order: 3; }
+  .bb-tools-page > h1, .bb-tools-page > p { order: 0; }
+  .bb-tools-page > .bb-tools-free { order: 1; margin-bottom: 2.5rem; }
+  .bb-tools-page > .bb-tools-pro { order: 2; }
+
   button.bb-bottom-nav__item { padding: 0; border: 0; background: none; font-family: inherit; cursor: pointer; }
 }
