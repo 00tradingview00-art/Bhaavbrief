@@ -793,3 +793,10 @@ body {
 @media (min-width: 640px) {
   .terminal-pulse-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 }
+
+/* ── Phone-only fixes (design audit, 23 Dec 2026) ──────────────────────────
+   The owner asked for the desktop site to stay as it is, so everything here
+   is either inside the phone media query or hidden above it. */
+@media (max-width: 767px) {
+  button.bb-bottom-nav__item { padding: 0; border: 0; background: none; font-family: inherit; cursor: pointer; }
+}

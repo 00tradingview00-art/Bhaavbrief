@@ -3,6 +3,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
+import { OPEN_MENU_EVENT } from './menuEvent'
 import dynamic from 'next/dynamic'
 import AuthNavChip from './AuthNavChip'
 import MobileMenu from './MobileMenu'
@@ -30,6 +31,12 @@ export default function Nav() {
   // Close the drawer on route change (e.g. tapping a bottom-nav tab while
   // the drawer happens to be open from a previous page).
   useEffect(() => { setMenuOpen(false) }, [pathname])
+
+  useEffect(() => {
+    const open = () => setMenuOpen(true)
+    window.addEventListener(OPEN_MENU_EVENT, open)
+    return () => window.removeEventListener(OPEN_MENU_EVENT, open)
+  }, [])
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
