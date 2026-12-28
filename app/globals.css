@@ -802,6 +802,20 @@ body {
 @media (max-width: 767px) {
   .bb-phone-only { display: block; }
 
+  /* Breadcrumb links are flex items, so the 44px touch-target rule made them
+     tall with their text stuck to the top. Keep the target, centre the text. */
+  nav[aria-label="Breadcrumb"] a { display: inline-flex; align-items: center; }
+
+  /* Faint text failed the 4.5:1 minimum for small type. */
+  :root { --ink-3: #4F6382; --ink-4: #5F708C; }
+
+  /* The same two faint colours are also written inline across many pages.
+     Match only the text colour, not background-color or border-color. */
+  [style^="color:#8A8A7A" i], [style*=";color:#8A8A7A" i],
+  [style^="color: rgb(138, 138, 122)"], [style*="; color: rgb(138, 138, 122)"] { color: #6B6B5C !important; }
+  [style^="color:#C8720A" i], [style*=";color:#C8720A" i],
+  [style^="color: rgb(200, 114, 10)"], [style*="; color: rgb(200, 114, 10)"] { color: #9A5806 !important; }
+
   /* Free tools first. Visual order only; the page source is unchanged. */
   .bb-tools-page { display: flex; flex-direction: column; }
   .bb-tools-page > * { order: 3; }
