@@ -1,5 +1,26 @@
 [
   {
+    "type": "hawk-scan",
+    "slug": "2026-12-28-mcx-nat-gas-plunges-15-72-to-275-mmbtu-largest-single-sessio",
+    "href": "/articles/2026-12-28-mcx-nat-gas-plunges-15-72-to-275-mmbtu-largest-single-sessio",
+    "title": "MCX Nat Gas plunges 15.72% to ₹275/mmBtu — largest single-session drop in 8 weeks",
+    "description": "MCX Natural Gas ₹275/mmBtu, -15.72%. Trigger: Henry Hub weakness ahead of EIA storage data Thursday 31 Dec 9:00 pm IST.",
+    "excerpt": "TRIGGER MCX Natural Gas has collapsed 15.72% to ₹275/mmBtu, the steepest intraday drop since mid-November 2026, signalling a sharp reassessment of Henry Hub supply-demand balance heading into the fina",
+    "date": "2026-12-28T17:23:00.000Z",
+    "edition": "hawk-scan",
+    "tags": [
+      "MCX Nat Gas",
+      "MCX Crude",
+      "Natural Gas",
+      "EIA Storage"
+    ],
+    "commodity": "MCX Nat Gas",
+    "commodities": [
+      "MCX Nat Gas"
+    ],
+    "priceAtPublish": 275
+  },
+  {
     "type": "brief",
     "slug": "edition-175",
     "href": "/briefs/edition-175",
