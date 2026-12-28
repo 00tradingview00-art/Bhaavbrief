@@ -46,6 +46,12 @@ export interface ParsedBriefSections {
   edgeOfDay: string | null
   tomorrow: string | null
   whoIsAffectedRest: string
+  related: RelatedLink | null
+}
+
+export interface RelatedLink {
+  label: string
+  href: string
 }
 
 export interface PriceBridgeRow {
@@ -159,6 +165,15 @@ function parseMarketIsSayingRows(body: string): MarketIsSayingRow[] {
   })
 }
 
+// generate-brief.js ends each edition with "[Related: label](href)". It has to
+// come off before "Tomorrow" is read: that match runs to the end of the text,
+// and the callout prints it as plain text, so readers saw the raw markdown.
+function splitRelatedLink(body: string): { body: string; related: RelatedLink | null } {
+  const match = body.match(/\n\s*\[(Related: [^\]\n]+)\]\(([^)\s]+)\)\s*$/)
+  if (!match) return { body, related: null }
+  return { body: body.slice(0, match.index).trimEnd(), related: { label: match[1], href: match[2] } }
+}
+
 function parseWhoIsAffected(body: string): { edgeOfDay: string | null; tomorrow: string | null; rest: string } {
   const edgeMatch = body.match(/\*\*Edge of the Day:\*\*\s*([\s\S]*?)(?=\n\n\*\*Tomorrow:\*\*|\n\n---|$)/i)
   const tomorrowMatch = body.match(/\*\*Tomorrow:\*\*\s*([\s\S]*?)(?=\n\n---|$)/i)
@@ -206,7 +221,8 @@ export function parseBriefSections(content: string): ParsedBriefSections | null 
   const dominantThemeTitle = statusMatch && statusMatch[1].trim() ? statusMatch[1].trim() : dominantTheme.heading
   const dominantThemeStatus = statusMatch && statusMatch[1].trim() ? statusMatch[2] : null
 
-  const { edgeOfDay, tomorrow, rest } = parseWhoIsAffected(whoIsAffected.body)
+  const { body: whoIsAffectedBody, related } = splitRelatedLink(whoIsAffected.body)
+  const { edgeOfDay, tomorrow, rest } = parseWhoIsAffected(whoIsAffectedBody)
 
   return {
     opening,
@@ -224,5 +240,6 @@ export function parseBriefSections(content: string): ParsedBriefSections | null 
     edgeOfDay,
     tomorrow,
     whoIsAffectedRest: rest,
+    related,
   }
 }

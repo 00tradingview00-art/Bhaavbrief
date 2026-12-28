@@ -312,6 +312,7 @@ export default async function BriefPage({ params }: { params: Promise<{ slug: st
                   <MDXRemote source={parsed.whoIsAffectedRest} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
 
                   {parsed.edgeOfDay && <EdgeOfDayCallout text={parsed.edgeOfDay} tomorrow={parsed.tomorrow} />}
+                  {parsed.related && <p style={{ fontSize: 14 }}><Link href={parsed.related.href} style={{ color: 'var(--gold-dark)' }}>{parsed.related.label}</Link></p>}
                 </>
               ) : (
                 <MDXRemote source={brief.content} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />

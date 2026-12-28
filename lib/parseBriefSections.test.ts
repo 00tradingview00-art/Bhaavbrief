@@ -77,6 +77,23 @@ describe('parseBriefSections', () => {
     expect(parsed?.whoIsAffectedRest).toMatch(/Consumers/)
   })
 
+  it('keeps the closing Related link out of the Tomorrow text', () => {
+    const raw = fs.readFileSync(path.join(BRIEFS_DIR, 'edition-175.mdx'), 'utf8')
+    const parsed = parseBriefSections(matter(raw).content)
+    expect(parsed?.related).toEqual({ label: 'Related: MCX Lot Sizes Guide', href: '/learn/mcx-lot-sizes' })
+    expect(parsed?.tomorrow).toMatch(/reinforce today's move lower\.$/)
+  })
+
+  it('never shows a Related link as raw text, and never drops one, in any edition', () => {
+    for (const file of fs.readdirSync(BRIEFS_DIR).filter(f => f.endsWith('.mdx'))) {
+      const { content } = matter(fs.readFileSync(path.join(BRIEFS_DIR, file), 'utf8'))
+      const parsed = parseBriefSections(content)
+      if (!parsed) continue // rendered whole through MDXRemote, which handles links
+      expect(`${parsed.edgeOfDay} ${parsed.tomorrow}`, file).not.toContain('[Related:')
+      if (content.includes('[Related:')) expect(parsed.related, file).not.toBeNull()
+    }
+  })
+
   it('parses Price Bridge table rows with commodity, prices and direction', () => {
     const raw = fs.readFileSync(path.join(BRIEFS_DIR, 'edition-066.mdx'), 'utf8')
     const { content } = matter(raw)
