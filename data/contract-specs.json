@@ -49,8 +49,8 @@
   },
   "natgas": {
     "name": "NATURALGAS",
-    "tradingsymbol": "NATURALGAS26DECFUT",
-    "expiry": "2026-12-28",
+    "tradingsymbol": "NATURALGAS27JANFUT",
+    "expiry": "2027-01-25",
     "contractSize": 1250,
     "contractSizeStr": "1250 mmBtu",
     "priceQuote": "per mmBtu",
