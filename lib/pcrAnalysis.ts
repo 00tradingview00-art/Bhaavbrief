@@ -1,12 +1,9 @@
-import { redisCommand } from './redis'
-import { istDateWindow } from './oiHistory'
+import { getSnapshotWindow } from './oiHistory'
 
 export interface PCRPoint {
   date: string
   pcr: number
 }
-
-const LOOKBACK_DAYS = 90
 
 // Reads the same oi-snap:{instrument}:{date} keys the OI Buildup chart uses
 // (app/api/cron/oi-snapshot/route.ts), pulling the `pcr` field persisted
@@ -15,26 +12,16 @@ const LOOKBACK_DAYS = 90
 // shown elsewhere on the same page. Snapshots taken before that field
 // existed are skipped (real gap, never backfilled/estimated).
 export async function getPCRHistory(instrument: string): Promise<PCRPoint[]> {
-  const dates = istDateWindow(LOOKBACK_DAYS)
-
-  // Fired concurrently, not sequentially — mirrors lib/oiHistory.ts's
-  // getOIHistory() (same key namespace), so one slow/stuck day can't stall
-  // the other 89 behind it.
-  const raws = await Promise.all(
-    dates.map(dateStr => redisCommand('get', `oi-snap:${instrument}:${dateStr}`).catch(() => null) as Promise<string | null>),
-  )
-
   const history: PCRPoint[] = []
-  dates.forEach((dateStr, i) => {
-    const raw = raws[i]
-    if (!raw) return
+  for (const { date, raw } of await getSnapshotWindow(instrument)) {
+    if (!raw) continue
     try {
       const parsed = JSON.parse(raw) as { pcr?: number }
-      if (typeof parsed.pcr === 'number') history.push({ date: dateStr, pcr: parsed.pcr })
+      if (typeof parsed.pcr === 'number') history.push({ date, pcr: parsed.pcr })
     } catch {
       // skip malformed entries
     }
-  })
+  }
 
   history.sort((a, b) => a.date.localeCompare(b.date))
   return history
