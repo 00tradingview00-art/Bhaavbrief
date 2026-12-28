@@ -1,5 +1,5 @@
 import history from '@/data/market-pulse-history.json'
-import { tradingSessionDate } from './tradingCalendar'
+import { todayIST, tradingSessionDate } from './tradingCalendar'
 
 // Sole reader of data/market-pulse-history.json, the 5-commodity composite iVIX
 // that Market Pulse renders live, one close per trading day. NOT the same series
@@ -21,20 +21,27 @@ export function getCompositeHistory(): HistoryPoint[] {
   return history.map(({ date, ivix }) => ({ date, value: ivix }))
 }
 
-// The newest stored session STRICTLY BEFORE the session the live panel
-// numbers belong to — never the live session's own close, which would read
-// as a ~0 change against itself.
+// The last session before `date` (YYYY-MM-DD), half-holidays included.
+function previousSession(date: string): string {
+  let noonIST = Date.parse(`${date}T06:30:00Z`)
+  for (;;) {
+    noonIST -= 86_400_000
+    const session = tradingSessionDate(new Date(noonIST))
+    if (session) return session
+  }
+}
+
+// The close of the session just before the one the live panel numbers belong to,
+// or null when that day was never saved: an older close would make "Down from
+// 41.8%" a ten-day change that reads like yesterday's (28 Dec 2026).
 //
 // On a weekend/holiday tradingSessionDate() is null and the live chain is
-// serving the last trading day's closing values, so the newest stored entry
-// IS the live session: fall back to it as the cutoff and compare against the
-// day before, rather than against itself.
+// serving the last trading day's closing values, so that day is the live session.
 export function priorSessionReading(
   entries: HistoryPoint[],
   now = new Date(),
 ): HistoryPoint | null {
-  if (entries.length === 0) return null
-  const cutoff = tradingSessionDate(now) ?? entries[entries.length - 1].date
-  const prior = entries.filter(e => e.date < cutoff)
-  return prior.length ? prior[prior.length - 1] : null
+  const live = tradingSessionDate(now) ?? previousSession(todayIST(now.getTime()))
+  const previous = previousSession(live)
+  return entries.find(e => e.date === previous) ?? null
 }

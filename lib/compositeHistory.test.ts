@@ -36,4 +36,22 @@ describe('priorSessionReading', () => {
     expect(priorSessionReading([], istNoon('2026-10-12'))).toBeNull()
     expect(priorSessionReading([{ date: '2026-10-12', value: 37.5 }], istNoon('2026-10-12'))).toBeNull()
   })
+
+  test('returns null when the previous session was never saved, rather than an older close', () => {
+    const entries = [{ date: '2026-12-17', value: 45.8 }, { date: '2026-12-18', value: 41.8 }]
+    expect(priorSessionReading(entries, istNoon('2026-12-28'))).toBeNull() // Monday; 21-24 Dec missing
+    expect(priorSessionReading(entries, istNoon('2026-12-27'))).toBeNull() // Sunday
+    expect(priorSessionReading(entries, istNoon('2026-12-21'))).toEqual({ date: '2026-12-18', value: 41.8 })
+  })
+
+  test('comes back as soon as one session has been saved', () => {
+    const entries = [{ date: '2026-12-18', value: 41.8 }, { date: '2026-12-28', value: 40.7 }]
+    expect(priorSessionReading(entries, istNoon('2026-12-29'))).toEqual({ date: '2026-12-28', value: 40.7 })
+  })
+
+  test('a half-holiday counts as a session', () => {
+    const entries = [{ date: '2026-12-31', value: 40 }, { date: '2027-01-01', value: 39 }] // 1 Jan: morning only
+    expect(priorSessionReading(entries, istNoon('2027-01-04'))).toEqual({ date: '2027-01-01', value: 39 })
+    expect(priorSessionReading(entries, istNoon('2027-01-02'))).toEqual({ date: '2026-12-31', value: 40 }) // Saturday
+  })
 })

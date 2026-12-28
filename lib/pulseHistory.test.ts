@@ -37,7 +37,7 @@ describe('getPulseHistory', () => {
     const h = await getPulseHistory(now)
     expect(h.delivered).toEqual([])
     expect(h.ivix.length).toBeGreaterThan(5)
-    expect(h.priorIvix!.date < '2026-12-23').toBe(true)
+    expect(h.priorIvix).toBeNull() // 22 Dec was never saved
     expect(h.usdinr.length).toBeGreaterThan(5)
     expect(h.usdinr.length).toBeLessThanOrEqual(60)
     expect(h.usdinr.some(p => p.date === '2026-12-23')).toBe(false) // session still open
