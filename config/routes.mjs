@@ -83,6 +83,7 @@ export const ROUTES = [
   '/learn/mcx-electricity-contract',
   '/learn/mcx-gold-contracts',
   '/learn/mcx-gold-vs-physical-gold',
+  '/learn/mcx-holidays',
   '/learn/mcx-lot-sizes',
   '/learn/mcx-margin-calculation',
   '/learn/mcx-margin-calculator',

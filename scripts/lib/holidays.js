@@ -36,12 +36,34 @@ const PARTIAL_HOLIDAY_CANDIDATE_FILES = [
   path.join(__dirname, '../../data/mcx-partial-holidays.json'),
 ]
 
+// NSE's list also carries days MCX trades normally. They are listed here by
+// hand (the weekly fetch would restore them if removed from the file above) and
+// must be re-checked against MCX's circular every year, like the file above.
+const OPEN_DAY_CANDIDATE_FILES = [
+  path.join(process.cwd(), 'data/mcx-open-days.json'),
+  path.join(__dirname, '../../data/mcx-open-days.json'),
+]
+
+function loadOpenDays() {
+  for (const file of OPEN_DAY_CANDIDATE_FILES) {
+    try {
+      if (fs.existsSync(file)) return new Set(JSON.parse(fs.readFileSync(file, 'utf8')).map(d => d.date))
+    } catch (err) {
+      console.error(`[holidays] could not read ${file}:`, err.message)
+    }
+  }
+  return new Set()
+}
+
 let reportedMissing = false
 
 function loadHolidays() {
   for (const file of CANDIDATE_FILES) {
     try {
-      if (fs.existsSync(file)) return JSON.parse(fs.readFileSync(file, 'utf8'))
+      if (fs.existsSync(file)) {
+        const open = loadOpenDays()
+        return JSON.parse(fs.readFileSync(file, 'utf8')).filter(h => !open.has(h.date))
+      }
     } catch (err) {
       console.error(`[holidays] could not read ${file}:`, err.message)
     }
@@ -176,4 +198,29 @@ export function getHolidayName(dateStr) {
   const date = dateStr ?? todayIST()
   const holidays = loadHolidays()
   return holidays.find(h => h.date === date)?.description ?? null
+}
+
+/**
+ * Every MCX holiday or special session in the calendar, oldest first, with what
+ * happens to each half of the day. `sessionsKnown` is false for a year that has
+ * no hand-checked session entries yet: the weekly NSE fetch gives dates only,
+ * and many festival holidays close just the morning.
+ */
+export function getHolidayList() {
+  const partial = loadPartialHolidays()
+  const checkedYears = new Set(partial.map(p => p.date.slice(0, 4)))
+  const full = loadHolidays()
+  const dates = [...new Set([...full, ...partial].map(h => h.date))].sort()
+
+  return dates.map(date => {
+    const split = partial.find(p => p.date === date)
+    const listed = full.find(h => h.date === date)
+    const name = (listed?.description ?? split?.description.split(' — ')[0] ?? '').replace(/\*+$/, '')
+    let morning = 'closed'
+    let evening = 'closed'
+    if (split?.reopensAtIST) evening = 'open'
+    if (split?.closesAtIST) morning = 'open'
+    if (split?.specialOpenIST) evening = 'special'
+    return { date, name, morning, evening, sessionsKnown: checkedYears.has(date.slice(0, 4)) }
+  })
 }

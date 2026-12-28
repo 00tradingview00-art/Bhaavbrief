@@ -64,6 +64,7 @@ const STATIC_PAGES = [
   { url: `${BASE}/learn/mcx-trading-hours`,            lastmod: '2026-11-23T10:05:08Z', priority: '0.8', changefreq: 'monthly' },
   { url: `${BASE}/learn/mcx-order-types`,              lastmod: '2026-09-30T18:06:44Z', priority: '0.8', changefreq: 'monthly' },
   // New evergreen Learn URLs. Existing sitemap entries above are intentionally untouched.
+  { url: `${BASE}/learn/mcx-holidays`,                 lastmod: '2026-12-28T08:00:00Z', priority: '0.8', changefreq: 'weekly' },
   { url: `${BASE}/learn/mcx-silver-contracts`,         lastmod: '2026-11-24T04:23:40Z', priority: '0.7', changefreq: 'monthly' },
   { url: `${BASE}/learn/mcx-crude-oil-contracts`,      lastmod: '2026-11-24T04:23:40Z', priority: '0.7', changefreq: 'monthly' },
   { url: `${BASE}/learn/mcx-natural-gas-contracts`,    lastmod: '2026-11-24T04:23:40Z', priority: '0.7', changefreq: 'monthly' },

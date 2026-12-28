@@ -57,6 +57,7 @@ Beginner guides with India-specific ₹ amounts, MCX-specific rules, and operati
 - [How Much Money to Start MCX Trading](${BASE}/learn/how-much-money-to-start-mcx-trading): Exact capital needed by contract — ₹8,000–15,000 for Crude Mini, ₹1,00,000+ for Gold Mini, margin vs recommended capital
 - [MCX Gold vs Physical Gold](${BASE}/learn/mcx-gold-vs-physical-gold): MCX gold is a futures contract not real gold — delivery process, minimum investment, who should use each
 - [Which MCX Commodity to Trade](${BASE}/learn/which-mcx-commodity-to-trade): Decision matrix by capital and risk — Crude Mini for beginners, Gold Mini for ₹75K+ traders
+- [MCX Holiday List](${BASE}/learn/mcx-holidays): 2027 and 2026 MCX holidays with morning and evening session status
 - [MCX Trading Hours India](${BASE}/learn/mcx-trading-hours): MCX open 9 AM to ${closeLabel} IST (DST-dependent close, see guide) — session quality guide, EIA timing, commodity-specific best windows
 - [MCX Order Types Explained](${BASE}/learn/mcx-order-types): Market, Limit, SL, SL-M orders — why SL-M is the correct stop loss, worked examples
 - [What is COMEX](${BASE}/learn/what-is-comex): COMEX explained for Indian MCX traders — why New York sets MCX gold price, IST trading hours, tracking tools

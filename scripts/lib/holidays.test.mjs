@@ -7,6 +7,7 @@ import {
   getSpecialOpenWindowMinutes,
   hasSessionOverride,
   getSessionNote,
+  getHolidayList,
 } from './holidays.js'
 
 afterEach(() => vi.restoreAllMocks())
@@ -87,5 +88,34 @@ describe('hasSessionOverride / getSessionNote', () => {
     expect(getSessionNote('2026-11-24')).toMatch(/Guru Nanak/)
     expect(getSessionNote('2026-10-02')).toBe('Mahatma Gandhi Jayanti')
     expect(getSessionNote('2026-09-30')).toBeNull()
+  })
+})
+
+describe('days NSE lists that MCX trades', () => {
+  it('treats them as trading days', () => {
+    for (const date of ['2026-02-19', '2026-03-19', '2026-04-01', '2026-08-26']) {
+      expect(isTradingHoliday(date), date).toBe(false)
+    }
+  })
+})
+
+describe('holiday list', () => {
+  const day = date => getHolidayList().find(h => h.date === date)
+
+  it('says what happens to each half of the day', () => {
+    expect(day('2026-12-25')).toMatchObject({ name: 'Christmas', morning: 'closed', evening: 'closed' })
+    expect(day('2026-11-24')).toMatchObject({ morning: 'closed', evening: 'open' })
+    expect(day('2026-01-01')).toMatchObject({ morning: 'open', evening: 'closed' })
+    expect(day('2026-11-08')).toMatchObject({ evening: 'special' })
+  })
+
+  it('covers 2027 from the MCX circular', () => {
+    expect(day('2027-01-01')).toMatchObject({ morning: 'open', evening: 'closed', sessionsKnown: true })
+    expect(day('2027-06-16')).toMatchObject({ name: 'Muharram', morning: 'closed', evening: 'open' })
+    expect(day('2027-10-29')).toMatchObject({ name: 'Diwali Laxmi Pujan', morning: 'closed', evening: 'closed' })
+  })
+
+  it('leaves out the days MCX trades', () => {
+    expect(day('2026-08-26')).toBeUndefined()
   })
 })

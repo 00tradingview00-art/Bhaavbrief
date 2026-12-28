@@ -165,6 +165,11 @@ export default function Page() {
           Complete guide to MCX session timings, best windows by commodity, EIA schedule, and when to avoid trading.
         </p>
 
+        {/* Phone only: the desktop layout stays as it is. */}
+        <p className="mobile-only" style={{ fontSize: 14, margin: '-16px 0 24px' }}>
+          <Link href="/learn/mcx-holidays" style={{ color: 'var(--ink)', fontWeight: 600 }}>Is MCX open today? Holiday list →</Link>
+        </p>
+
         <div style={infoBox}>
           <strong>MCX trading hours: 9:00 AM to {closeLabel} IST, Monday to Friday.</strong> MCX does NOT close at 5 PM like the stock market. The evening session (7–{closeLabel}) is when COMEX gold and NYMEX crude are most active — this is the highest-volume window for most MCX commodity traders.
         </div>
