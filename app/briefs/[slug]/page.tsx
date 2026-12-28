@@ -321,6 +321,11 @@ export default async function BriefPage({ params }: { params: Promise<{ slug: st
             <BriefScrollTracker edition={String(brief.edition)} />
             <EmailCaptureModal location="brief_page_modal" />
 
+            {/* The sidebar form is hidden under 768px; phones get it at the end of the brief. */}
+            <div className="bb-phone-only" style={{ marginTop: '2rem', padding: '1.25rem', background: '#F3F2EC', border: '0.5px solid #C8C8B8' }}>
+              <SubscribeForm location="brief_page_phone" />
+            </div>
+
             <div style={{ marginTop: '2rem', padding: '1rem', background: '#F3F2EC', border: '0.5px solid #DDDDD0', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem' }}>
               <span style={{ fontFamily: 'var(--font-sans)', fontSize: 10, letterSpacing: '0.04em', color: '#48483A' }}>Found this useful? Share it with your trading circle.</span>
               <CopyLinkButton url={url} title={brief.title} location="brief_page" />
