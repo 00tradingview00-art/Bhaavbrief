@@ -48,6 +48,7 @@ export const ROUTES = [
   '/api/options/strategy-margin',
   '/api/prices',
   '/api/pro/data',
+  '/api/cashfree/available',
   '/api/cashfree/cancel',
   '/api/cashfree/change-plan',
   '/api/cashfree/checkout',

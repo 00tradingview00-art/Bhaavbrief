@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { Suspense } from 'react'
 import ProCheckout from './ProCheckout'
 import ProPaidPoller from './ProPaidPoller'
+import PaymentsPausedNotice from './PaymentsPausedNotice'
 import { safeJsonLd } from '@/lib/seo'
 
 export const revalidate = 3600
@@ -116,6 +117,7 @@ export default function ProPage() {
         <Suspense fallback={null}>
           <ProPaidPoller />
         </Suspense>
+        <PaymentsPausedNotice />
 
         {/* Pricing cards */}
         <div className="pro-pricing-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.85rem', marginBottom: '4rem' }}>

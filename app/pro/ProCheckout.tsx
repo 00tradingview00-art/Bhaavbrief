@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useProStatus } from '@/lib/useIsPro'
+import { usePaymentsAvailable } from '@/lib/usePaymentsAvailable'
 import { trackProPurchase, trackViewItem, trackAddToCart, trackBeginCheckout } from '@/lib/analytics'
 import { PLAN_PRICES } from '@/lib/proPlans'
 
@@ -33,6 +34,7 @@ export default function ProCheckout({ plan, cta }: Props) {
   const { isPro: hasPro, cancelling } = useProStatus()
   const isPro = hasPro && !cancelling
   const planValue = PLAN_PRICES[plan]
+  const available = usePaymentsAvailable()
 
   // view_item: fires once per plan card actually shown to someone who could
   // buy it. Guarded on isPro (not just mount) so a visitor who upgrades in
@@ -45,7 +47,7 @@ export default function ProCheckout({ plan, cta }: Props) {
   const [loading, setLoading] = useState(false)
   const [phone, setPhone] = useState('')
   const [needPhone, setNeedPhone] = useState(false)
-  const [status, setStatus] = useState<'idle' | 'paying' | 'activating' | 'done' | 'delayed' | 'error'>('idle')
+  const [status, setStatus] = useState<'idle' | 'paying' | 'activating' | 'done' | 'delayed' | 'error' | 'paused'>('idle')
 
   async function handleClick() {
     if (!isSignedIn) {
@@ -82,6 +84,10 @@ export default function ProCheckout({ plan, cta }: Props) {
       })
       if (!res.ok) {
         const errBody = await res.json().catch(() => ({}))
+        if ((errBody as { paused?: boolean }).paused) {
+          setStatus('paused')
+          return
+        }
         throw new Error((errBody as { error?: string }).error ?? 'Checkout failed')
       }
       const { subscriptionSessionId, mode } = await res.json() as {
@@ -133,7 +139,10 @@ export default function ProCheckout({ plan, cta }: Props) {
     return null
   }
 
+  const paused = !available || status === 'paused'
+
   const label =
+    paused ? 'Payments paused' :
     status === 'paying' ? 'Processing...' :
     status === 'activating' ? 'Activating Pro...' :
     status === 'done' ? 'Redirecting...' :
@@ -141,7 +150,7 @@ export default function ProCheckout({ plan, cta }: Props) {
     status === 'error' ? 'Something went wrong — try again' :
     cta
 
-  const disabled = loading || status === 'delayed' || status === 'done'
+  const disabled = paused || loading || status === 'delayed' || status === 'done'
 
   if (isPro) {
     return (
@@ -161,7 +170,7 @@ export default function ProCheckout({ plan, cta }: Props) {
 
   return (
     <div>
-      {(needPhone || phone.length > 0) && status === 'idle' && (
+      {(needPhone || phone.length > 0) && status === 'idle' && !paused && (
         <input
           type="tel"
           inputMode="numeric"
@@ -200,6 +209,11 @@ export default function ProCheckout({ plan, cta }: Props) {
       >
         {label}
       </button>
+      {status === 'paused' && (
+        <p role="status" style={{ marginTop: '0.4rem', fontSize: '0.75rem', color: 'var(--ink-3)', lineHeight: 1.4 }}>
+          New payments are paused for a few days. You have not been charged.
+        </p>
+      )}
       {needPhone && phone.replace(/\D/g, '').length < 10 && status === 'idle' && (
         <p style={{ marginTop: '0.4rem', fontSize: '0.68rem', color: 'var(--ink-3)', lineHeight: 1.35 }}>
           Enter your mobile number to continue — required for UPI / card mandate.

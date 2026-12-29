@@ -30,7 +30,18 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   }
 
   const rlKey = `rl:checkout:${userId}`
-  const count = await incrementWindow(rlKey, 600)
+  let count: number
+  try {
+    count = await incrementWindow(rlKey, 600)
+  } catch (err) {
+    // The store that would record this payment is refusing writes. Stop before
+    // anything is created at Cashfree: see lib/paymentsAvailable.ts.
+    console.error('[cashfree/checkout] payments paused', err)
+    return NextResponse.json(
+      { error: 'New Pro payments are paused for a few days. You have not been charged.', paused: true },
+      { status: 503 },
+    )
+  }
   if (count > 3) {
     return NextResponse.json({ error: 'Too many requests' }, { status: 429 })
   }
