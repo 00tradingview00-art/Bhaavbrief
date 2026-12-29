@@ -41,6 +41,24 @@ const WITHDRAWN_BRIEFS = [
 ]
 const WITHDRAWN_EDITIONS = ['edition-045', 'edition-057', 'edition-061', 'edition-065', 'edition-071', 'edition-089', 'edition-101', 'edition-109', 'edition-114', 'edition-135', 'edition-146', 'edition-155', 'edition-159']
 
+// Pro weekly notes withdrawn 29 Dec 2026: they drew on alerts since removed
+// as wrong. The files stay, published: false.
+const WITHDRAWN_RESEARCH = [
+  '2026-09-26-weekly-catalyst',
+  '2026-10-03-weekly-catalyst',
+  '2026-10-10-weekly-catalyst',
+  '2026-10-17-weekly-catalyst',
+  '2026-10-24-weekly-catalyst',
+  '2026-10-31-weekly-catalyst',
+  '2026-11-07-weekly-catalyst',
+  '2026-11-14-weekly-catalyst',
+  '2026-11-21-weekly-catalyst',
+  '2026-12-05-weekly-catalyst',
+  '2026-12-13-weekly-catalyst',
+  '2026-12-19-weekly-catalyst',
+  '2026-12-26-weekly-catalyst',
+]
+
 const nextConfig = {
   pageExtensions: ['js', 'jsx', 'ts', 'tsx', 'md', 'mdx'],
   experimental: {
@@ -124,6 +142,7 @@ const nextConfig = {
       { source: '/articles/:slug(.*ay2026.*)', destination: '/briefs', permanent: true },
       { source: '/briefs/:slug(.*ay2026.*)',   destination: '/briefs', permanent: true },
       ...[...WITHDRAWN_BRIEFS, ...WITHDRAWN_EDITIONS].map(slug => ({ source: `/briefs/${slug}`, destination: '/briefs', permanent: false })),
+      ...WITHDRAWN_RESEARCH.map(slug => ({ source: `/research/${slug}`, destination: '/research', permanent: false })),
       // Duplicate evening close briefs published for the same session (two
       // workflow runs minutes apart, 21 & 22 Sep 2026 — see
       // evening-close-brief.yml's checkout note). The first-published brief

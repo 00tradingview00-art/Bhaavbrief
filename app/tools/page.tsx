@@ -41,7 +41,7 @@ const PRO_TOOLS = [
   {
     href: '/research',
     label: 'Pro Research',
-    desc: 'Macro event analysis — FOMC, Jackson Hole, EIA, RBI MPC — with MCX-specific implications.',
+    desc: 'Longer reads on economic and policy events that matter for MCX. The Weekly Catalyst is paused.',
   },
 ]
 

@@ -62,28 +62,6 @@
     "priceAtPublish": 0
   },
   {
-    "type": "research",
-    "slug": "2026-12-26-weekly-catalyst",
-    "href": "/research/2026-12-26-weekly-catalyst",
-    "title": "Henry Hub's 11.8% Break vs MCX Gas: A Convergence Test Into Monday's Expiry",
-    "description": "Henry Hub collapsed 11.8% to $3.13 while MCX Nat Gas fell only 2.2% — and the MCX contract expires Monday, compressing that gap into two sessions.",
-    "excerpt": "One number dominates this week's board: Henry Hub at $3.13/mmBtu, down 11.80% from $3.54. That is not a drift — it is a single-session repricing of the US winter balance after an EIA storage report th",
-    "date": "2026-12-26",
-    "edition": "weekly-catalyst",
-    "tags": [
-      "weekly-catalyst",
-      "macro",
-      "gold",
-      "silver"
-    ],
-    "commodity": "gold",
-    "commodities": [
-      "gold",
-      "silver"
-    ],
-    "premium": true
-  },
-  {
     "type": "article",
     "slug": "2026-12-25-india-power-tariff-mcx-aluminium-cost",
     "href": "/articles/2026-12-25-india-power-tariff-mcx-aluminium-cost",
@@ -334,28 +312,6 @@
       "multi"
     ],
     "priceAtPublish": 0
-  },
-  {
-    "type": "research",
-    "slug": "2026-12-19-weekly-catalyst",
-    "href": "/research/2026-12-19-weekly-catalyst",
-    "title": "Rupee-Landed Crude: Indian Basket at $89.24 Tops Brent as USDINR Hits 92.52",
-    "description": "India's crude basket printed $89.24 on 17 Dec, above spot Brent at $88.12, and with USDINR at 92.52 the rupee landed-cost channel now dominates MCX energy pricing.",
-    "excerpt": "The single most consequential number in this week's dataset is not on a screen most traders watch: the Indian basket crude price printed $89.24/bbl for 17 December, up 4.11% from $85.72. That print si",
-    "date": "2026-12-19",
-    "edition": "weekly-catalyst",
-    "tags": [
-      "weekly-catalyst",
-      "macro",
-      "gold",
-      "silver"
-    ],
-    "commodity": "gold",
-    "commodities": [
-      "gold",
-      "silver"
-    ],
-    "premium": true
   },
   {
     "type": "brief",
@@ -623,32 +579,6 @@
     "priceAtPublish": 0
   },
   {
-    "type": "research",
-    "slug": "2026-12-13-weekly-catalyst",
-    "href": "/research/2026-12-13-weekly-catalyst",
-    "title": "Brent's 7.9% Air Pocket: Crude Repricing Dominates the Week Into 18 Dec Expiry",
-    "description": "Brent fell 7.92% to $83.04 while MCX crude slipped only 4.45% to ₹7,274 — a convergence gap colliding with the 18 December expiry and a lagging Indian basket.",
-    "excerpt": "The single most consequential move in the verified snapshot is not in metals — it is the size and asymmetry of the crude break. Brent is marked at $83.04/bbl, down 7.92% from a $90.18 prior close. WTI",
-    "date": "2026-12-13",
-    "edition": "weekly-catalyst",
-    "tags": [
-      "weekly-catalyst",
-      "macro",
-      "crude",
-      "natgas",
-      "gold",
-      "copper"
-    ],
-    "commodity": "crude",
-    "commodities": [
-      "crude",
-      "natgas",
-      "gold",
-      "copper"
-    ],
-    "premium": true
-  },
-  {
     "type": "article",
     "slug": "2026-12-11-india-lng-terminal-capacity-mcx-price",
     "href": "/articles/2026-12-11-india-lng-terminal-capacity-mcx-price",
@@ -855,28 +785,6 @@
       "crude"
     ],
     "priceAtPublish": 0
-  },
-  {
-    "type": "research",
-    "slug": "2026-12-05-weekly-catalyst",
-    "href": "/research/2026-12-05-weekly-catalyst",
-    "title": "The 13% MCX–COMEX Gold Premium Is Now The Dominant Signal Into Next Week",
-    "description": "MCX gold trades ~13% and silver ~14.9% above import parity at ₹92.96/USD — a domestic wedge that now matters more than COMEX direction for next week's pricing.",
-    "excerpt": "The single most important number in this snapshot is not a price — it is a spread. MCX Gold at ₹129,015/10g sits roughly 13% above import parity of ₹114,173, and MCX Silver at ₹159,627/kg sits 14.86% ",
-    "date": "2026-12-05",
-    "edition": "weekly-catalyst",
-    "tags": [
-      "weekly-catalyst",
-      "macro",
-      "gold",
-      "silver"
-    ],
-    "commodity": "gold",
-    "commodities": [
-      "gold",
-      "silver"
-    ],
-    "premium": true
   },
   {
     "type": "brief",
@@ -1230,30 +1138,6 @@
     "priceAtPublish": 0
   },
   {
-    "type": "research",
-    "slug": "2026-11-21-weekly-catalyst",
-    "href": "/research/2026-11-21-weekly-catalyst",
-    "title": "Rupee Strength Meets COMEX Break — The Parity Wedge Is Next Week's Catalyst",
-    "description": "A firmer rupee has removed the usual FX cushion just as COMEX precious metals broke, leaving MCX gold and silver quoted far above import parity into expiry season.",
-    "excerpt": "The single dominant force heading into next week is not a central bank decision or a supply shock — it is the simultaneous removal of both pillars that normally hold up MCX precious-metal prices: the ",
-    "date": "2026-11-21",
-    "edition": "weekly-catalyst",
-    "tags": [
-      "weekly-catalyst",
-      "macro",
-      "gold",
-      "silver",
-      "copper"
-    ],
-    "commodity": "gold",
-    "commodities": [
-      "gold",
-      "silver",
-      "copper"
-    ],
-    "premium": true
-  },
-  {
     "type": "brief",
     "slug": "edition-151",
     "href": "/briefs/edition-151",
@@ -1507,28 +1391,6 @@
     "priceAtPublish": 0
   },
   {
-    "type": "research",
-    "slug": "2026-11-14-weekly-catalyst",
-    "href": "/research/2026-11-14-weekly-catalyst",
-    "title": "The ₹18,887 Wedge: Rupee at 94.33 Makes Parity, Not COMEX, the Week's Driver",
-    "description": "MCX gold sits 16.02% over import parity and silver 18.51% — a flagged 2.49pt divergence that puts the rupee and landed-cost wedge, not COMEX, in charge into expiry week.",
-    "excerpt": "The single most consequential number in this week's snapshot is not a price — it is a spread. MCX gold at ₹136,750/10g sits 16.02% above its calculated import parity of ₹117,863, a gross wedge of ₹18,",
-    "date": "2026-11-14",
-    "edition": "weekly-catalyst",
-    "tags": [
-      "weekly-catalyst",
-      "macro",
-      "gold",
-      "silver"
-    ],
-    "commodity": "gold",
-    "commodities": [
-      "gold",
-      "silver"
-    ],
-    "premium": true
-  },
-  {
     "type": "article",
     "slug": "2026-11-13-mcx-gold-import-parity-formula",
     "href": "/articles/2026-11-13-mcx-gold-import-parity-formula",
@@ -1737,30 +1599,6 @@
     "priceAtPublish": 0
   },
   {
-    "type": "research",
-    "slug": "2026-11-07-weekly-catalyst",
-    "href": "/research/2026-11-07-weekly-catalyst",
-    "title": "Diwali Demand Window Opens Into a Rupee-Led Discount in MCX Gold",
-    "description": "Diwali lands Nov 8 just as a broadly firmer rupee compounds a COMEX pullback, cutting MCX gold to ₹142,364 and reshaping the festival stocking arithmetic.",
-    "excerpt": "Diwali falls on 8 November 2026, opening India's heaviest gold and silver gifting window — coins, jewellery, Dhanteras buying, and the wedding-season stocking that jewellers front-load against. It is ",
-    "date": "2026-11-07",
-    "edition": "weekly-catalyst",
-    "tags": [
-      "weekly-catalyst",
-      "macro",
-      "gold",
-      "silver",
-      "copper"
-    ],
-    "commodity": "gold",
-    "commodities": [
-      "gold",
-      "silver",
-      "copper"
-    ],
-    "premium": true
-  },
-  {
     "type": "brief",
     "slug": "edition-142",
     "href": "/briefs/edition-142",
@@ -1959,30 +1797,6 @@
       "macro"
     ],
     "priceAtPublish": 0
-  },
-  {
-    "type": "research",
-    "slug": "2026-10-31-weekly-catalyst",
-    "href": "/research/2026-10-31-weekly-catalyst",
-    "title": "Dhanteras Week Meets a COMEX Breakdown: MCX's Parity Wedge Is the Variable",
-    "description": "India's biggest retail gold-buying window opens Nov 6-8 just as COMEX gold and silver break sharply lower — and MCX's unusually wide import-parity wedge sits in the middle.",
-    "excerpt": "The dominant catalyst for the coming week is not a central bank meeting or a supply disruption. It is calendar-driven and India-specific: Dhanteras falls on 6 November 2026 and Diwali on 8 November 20",
-    "date": "2026-10-31",
-    "edition": "weekly-catalyst",
-    "tags": [
-      "weekly-catalyst",
-      "macro",
-      "gold",
-      "silver",
-      "crude"
-    ],
-    "commodity": "gold",
-    "commodities": [
-      "gold",
-      "silver",
-      "crude"
-    ],
-    "premium": true
   },
   {
     "type": "brief",
@@ -2256,28 +2070,6 @@
     "priceAtPublish": 0
   },
   {
-    "type": "research",
-    "slug": "2026-10-24-weekly-catalyst",
-    "href": "/research/2026-10-24-weekly-catalyst",
-    "title": "Crude's Hormuz Risk Premium Meets a 94.92 Rupee — FOMC Week Is the Stress Test",
-    "description": "MCX Crude at ₹9784 is pricing war risk that Gulf export data does not yet confirm, and with the rupee at 94.92 and FOMC on Oct 28, that premium faces its first real test.",
-    "excerpt": "The dominant catalyst into next week is not a data release — it is the gap between crude's war-risk premium and the physical flow evidence. MCX Crude closed the week at ₹9784/bbl, +3.16%, with WTI at ",
-    "date": "2026-10-24",
-    "edition": "weekly-catalyst",
-    "tags": [
-      "weekly-catalyst",
-      "macro",
-      "gold",
-      "silver"
-    ],
-    "commodity": "gold",
-    "commodities": [
-      "gold",
-      "silver"
-    ],
-    "premium": true
-  },
-  {
     "type": "brief",
     "slug": "edition-132",
     "href": "/briefs/edition-132",
@@ -2530,28 +2322,6 @@
       "multi"
     ],
     "priceAtPublish": 0
-  },
-  {
-    "type": "research",
-    "slug": "2026-10-17-weekly-catalyst",
-    "href": "/research/2026-10-17-weekly-catalyst",
-    "title": "Brent's $10.65 Premium Over WTI Is the Week's Real Signal — Crude Expiry Monday",
-    "description": "A refinery-strike-driven seaborne supply premium pushed Brent to $109.69 while WTI lagged at $99.04 — and MCX Crude expires Monday into that wedge.",
-    "excerpt": "One number organises the whole week: Brent at $109.69 against WTI at $99.04 — a $10.65 differential, widened on Friday by Brent's +3.56% move versus WTI's +1.09%. That split is the evidence. A demand-",
-    "date": "2026-10-17",
-    "edition": "weekly-catalyst",
-    "tags": [
-      "weekly-catalyst",
-      "macro",
-      "gold",
-      "silver"
-    ],
-    "commodity": "gold",
-    "commodities": [
-      "gold",
-      "silver"
-    ],
-    "premium": true
   },
   {
     "type": "brief",
@@ -2830,28 +2600,6 @@
     "priceAtPublish": 0
   },
   {
-    "type": "research",
-    "slug": "2026-10-10-weekly-catalyst",
-    "href": "/research/2026-10-10-weekly-catalyst",
-    "title": "Three Inflation Prints in 48 Hours Set the Tone for MCX Gold and Silver",
-    "description": "India CPI Monday, India WPI and US CPI Wednesday — a rare twin-sided inflation cluster that drives both the dollar leg and the rupee leg of MCX precious metals.",
-    "excerpt": "MCX Gold is quoted in rupees per 10g, which means every print lands twice: once through the dollar price of the metal, and once through the exchange rate that translates it. Next week delivers both le",
-    "date": "2026-10-10",
-    "edition": "weekly-catalyst",
-    "tags": [
-      "weekly-catalyst",
-      "macro",
-      "gold",
-      "silver"
-    ],
-    "commodity": "gold",
-    "commodities": [
-      "gold",
-      "silver"
-    ],
-    "premium": true
-  },
-  {
     "type": "brief",
     "slug": "edition-123",
     "href": "/briefs/edition-123",
@@ -3124,32 +2872,6 @@
     "priceAtPublish": 0
   },
   {
-    "type": "research",
-    "slug": "2026-10-03-weekly-catalyst",
-    "href": "/research/2026-10-03-weekly-catalyst",
-    "title": "RBI's Oct 7 MPC Is the One Catalyst That Touches Every MCX Contract",
-    "description": "With USD/INR at 96.54 and MCX prices rising while COMEX benchmarks fall, next week's RBI decision is the common denominator across all nine contracts.",
-    "excerpt": "The RBI Monetary Policy Committee decision lands 7 October at 04:30 UTC (10:00 IST) — inside the Indian trading session, with MCX open. Of the eight scheduled events in the forward calendar, it is the",
-    "date": "2026-10-03",
-    "edition": "weekly-catalyst",
-    "tags": [
-      "weekly-catalyst",
-      "macro",
-      "gold",
-      "silver",
-      "crude",
-      "copper"
-    ],
-    "commodity": "gold",
-    "commodities": [
-      "gold",
-      "silver",
-      "crude",
-      "copper"
-    ],
-    "premium": true
-  },
-  {
     "type": "article",
     "slug": "2026-10-02-mcx-commodity-exchange-india-history",
     "href": "/articles/2026-10-02-mcx-commodity-exchange-india-history",
@@ -3377,28 +3099,6 @@
       "macro"
     ],
     "priceAtPublish": 0
-  },
-  {
-    "type": "research",
-    "slug": "2026-09-26-weekly-catalyst",
-    "href": "/research/2026-09-26-weekly-catalyst",
-    "title": "Brent's $7 Risk-Premium Unwind Resets the MCX Energy Week",
-    "description": "Brent fell 8.56% against WTI's 2.29%, collapsing the Brent-WTI spread to about $5 — the seaborne war premium has deflated, handing next week back to inventory and macro data.",
-    "excerpt": "The single most informative number in this snapshot is not an MCX price. It is the gap between two international crude benchmarks. Brent printed 97.47 against a previous close of 106.60 — a fall of 8.",
-    "date": "2026-09-26",
-    "edition": "weekly-catalyst",
-    "tags": [
-      "weekly-catalyst",
-      "macro",
-      "gold",
-      "copper"
-    ],
-    "commodity": "gold",
-    "commodities": [
-      "gold",
-      "copper"
-    ],
-    "premium": true
   },
   {
     "type": "article",
