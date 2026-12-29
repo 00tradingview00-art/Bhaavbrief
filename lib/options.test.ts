@@ -1,5 +1,6 @@
 import { describe, test, expect, afterEach } from 'vitest'
 import { classifyQuote, pickDefaultExpiry, timeToExpiryYears, underlyingChange, computeFeedFreshness } from './options'
+import { black76, calculateIV } from './black76'
 
 describe('timeToExpiryYears', () => {
   const YEAR_MS = 365 * 24 * 3600 * 1000
@@ -14,9 +15,25 @@ describe('timeToExpiryYears', () => {
     expect(timeToExpiryYears('2026-11-26', now) * YEAR_MS / 86400000).toBeCloseTo(3, 5)
   })
 
-  test('floors at one day on expiry day itself', () => {
-    const now = Date.parse('2026-10-26T12:00:00Z')
-    expect(timeToExpiryYears('2026-10-26', now)).toBeCloseTo(1 / 365, 8)
+  test('counts the real hours left on expiry day itself', () => {
+    const now = Date.parse('2026-10-26T12:00:00Z') // 17:30 IST, six hours before the close
+    expect(timeToExpiryYears('2026-10-26', now) * YEAR_MS / 3600000).toBeCloseTo(6, 5)
+  })
+
+  test('never goes below one hour, including after the close', () => {
+    expect(timeToExpiryYears('2026-10-26', Date.parse('2026-10-26T17:50:00Z')) * YEAR_MS / 3600000).toBeCloseTo(1, 5)
+    expect(timeToExpiryYears('2026-10-26', Date.parse('2026-10-26T18:20:00Z')) * YEAR_MS / 3600000).toBeCloseTo(1, 5)
+  })
+
+  // Live Gold Mini chain on its expiry day, 29 Dec 2026 14:19 IST. Gold's own
+  // 31 Dec options read 20.9% at the same moment; the old one-day floor gave
+  // 12.5% for these.
+  test('expiry-day IV agrees with the next expiry', () => {
+    const now = Date.parse('2026-12-29T08:49:56Z')
+    const F = 124770, K = 125000, r = 0.06
+    const price = black76(F, K, 9.584 / 24 / 365, r, 0.20, 'CE').price
+    const iv = calculateIV(price, F, K, timeToExpiryYears('2026-12-29', now), r, 'CE')
+    expect(iv).toBeCloseTo(0.20, 3)
   })
 })
 
