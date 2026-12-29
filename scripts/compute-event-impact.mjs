@@ -24,6 +24,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { splitMovesBySurprise, pairOccurrencesWithValues } from './lib/eventSurprise.mjs'
+import { completedCandles, reactionMove, recordExpiries } from './lib/eventReaction.mjs'
+import { todayIST } from './lib/holidays.js'
 
 const envFile = path.join(process.cwd(), '.env.local')
 if (fs.existsSync(envFile)) {
@@ -43,6 +45,7 @@ if (!KITE_API_KEY || !KITE_ACCESS_TOKEN) {
 const EVENT_MAP_PATH = path.join(process.cwd(), 'data/event-map.json')
 const INSTRUMENTS_PATH = path.join(process.cwd(), 'data/kite-instruments.json')
 const STATS_PATH = path.join(process.cwd(), 'data/event-impact-stats.json')
+const EXPIRIES_PATH = path.join(process.cwd(), 'data/contract-expiries.json')
 
 const OCCURRENCES_WANTED = 24
 const LOOKBACK_DAYS = 200 // wide enough to contain 24 weekly occurrences plus buffer
@@ -94,21 +97,12 @@ async function fetchHistorical(token, from, to) {
   }))
 }
 
-// Given a full candle series and an event date, find the reaction-day close
-// (first trading day on/after the event date) and the prior trading day's
-// close, returning the absolute % move between them.
-function reactionMove(candles, eventDate) {
-  const eventStr = eventDate.toISOString().slice(0, 10)
-  const idx = candles.findIndex(c => c.date >= eventStr)
-  if (idx <= 0 || idx >= candles.length) return null
-  const prior = candles[idx - 1]
-  const reaction = candles[idx]
-  if (!prior.close || !reaction.close) return null
-  return Math.abs((reaction.close - prior.close) / prior.close) * 100
-}
-
 const eventMap = JSON.parse(fs.readFileSync(EVENT_MAP_PATH, 'utf8'))
 const instruments = JSON.parse(fs.readFileSync(INSTRUMENTS_PATH, 'utf8'))
+
+// Every contract is the front one for weeks, so a weekly run sees them all.
+const expiries = recordExpiries(JSON.parse(fs.readFileSync(EXPIRIES_PATH, 'utf8')), instruments)
+fs.writeFileSync(EXPIRIES_PATH, JSON.stringify(expiries, null, 2) + '\n')
 
 const ruleBasedEvents = eventMap.events.filter(e => e.cadence_type === 'rule_based' && RULES[e.id])
 
@@ -131,7 +125,7 @@ for (const commodity of neededCommodities) {
     continue
   }
   try {
-    seriesByCommodity[commodity] = await fetchHistorical(token, from, to)
+    seriesByCommodity[commodity] = completedCandles(await fetchHistorical(token, from, to), todayIST())
     console.log(`  ${commodity}: ${seriesByCommodity[commodity].length} candles`)
   } catch (err) {
     console.warn(`  ${commodity}: fetch failed — ${err.message}`)
@@ -149,7 +143,7 @@ for (const event of ruleBasedEvents) {
     const series = seriesByCommodity[commodity]
     if (!series) continue
 
-    const rawMoves = occurrences.map(d => reactionMove(series, d))
+    const rawMoves = occurrences.map(d => reactionMove(series, d, expiries[commodity]))
     const moves = rawMoves.filter((m) => m != null)
 
     if (moves.length === 0) continue
