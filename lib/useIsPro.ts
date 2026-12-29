@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 
 // Single source of truth for client-side Pro checks. Reuses the existing
 // /api/cashfree/poll-status endpoint (already does auth() -> isProUser() ->
-// live Redis read, already rate-limited) instead of trusting Clerk's cached
+// live read of the subscription record, already rate-limited) instead of trusting Clerk's cached
 // user.publicMetadata.isPro, which nothing in the app ever force-refreshes
 // after a purchase — that staleness was the direct cause of a paying user
 // seeing "locked" on some pages and "unlocked" on others simultaneously.

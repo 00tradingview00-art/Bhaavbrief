@@ -1,20 +1,26 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 
-// Mock redisCommand before importing subscription
-vi.mock('./redis', () => ({
-  redisCommand: vi.fn(),
-}))
+// The subscription lifecycle itself is covered end to end in
+// app/api/cashfree/subscriptionLifecycle.test.ts.
 
+vi.mock('./redis', () => ({ redisCommand: vi.fn() }))
+const { getUser } = vi.hoisted(() => ({ getUser: vi.fn() }))
 vi.mock('@clerk/nextjs/server', () => ({
-  clerkClient: vi.fn().mockResolvedValue({
-    users: { updateUserMetadata: vi.fn().mockResolvedValue({}) },
-  }),
+  clerkClient: vi.fn(async () => ({ users: { getUser } })),
 }))
 
-import { redisCommand } from './redis'
-import { isProUser, isProUserOrFree, activateSubscription, deactivateSubscription, hasInternalAccess } from './subscription'
+vi.mock('./cashfree', async (importActual) => ({
+  ...(await importActual<typeof import('./cashfree')>()),
+  cashfreeCheckoutMode: () => 'production',
+}))
 
-const mockRedis = vi.mocked(redisCommand)
+import { isProUser, isProUserOrFree, hasInternalAccess } from './subscription'
+
+const DAY = 86400_000
+const userWith = (status: string, expiresInMs: number) => ({
+  privateMetadata: { pro: { status, plan: 'monthly', expiresAt: new Date(Date.now() + expiresInMs).toISOString() } },
+  publicMetadata: {},
+})
 
 beforeEach(() => {
   vi.clearAllMocks()
@@ -24,49 +30,27 @@ beforeEach(() => {
 describe('isProUser', () => {
   it('returns false for null userId', async () => {
     expect(await isProUser(null)).toBe(false)
-    expect(mockRedis).not.toHaveBeenCalled()
+    expect(getUser).not.toHaveBeenCalled()
   })
 
-  it('returns true for active user with future expiry', async () => {
-    const future = new Date(Date.now() + 86400_000).toISOString()
-    mockRedis
-      .mockResolvedValueOnce('active')  // GET sub:user1:status
-      .mockResolvedValueOnce(future)    // GET sub:user1:expires_at
-    expect(await isProUser('user1')).toBe(true)
+  it.each([
+    ['active',     DAY,  true],
+    ['cancelling', DAY,  true],
+    ['cancelling', -1000, false],
+    ['cancelled',  DAY,  false],
+    ['active',     -DAY, false],
+  ])('%s, %i ms left: %s', async (status, left, expected) => {
+    getUser.mockResolvedValue(userWith(status, left))
+    expect(await isProUser(`user_${status}_${left}`)).toBe(expected)
   })
 
-  it('returns true for a cancelling user until the paid period ends', async () => {
-    const future = new Date(Date.now() + 86400_000).toISOString()
-    mockRedis
-      .mockResolvedValueOnce('cancelling')
-      .mockResolvedValueOnce(future)
-    expect(await isProUser('user1')).toBe(true)
-  })
-
-  it('returns false for a cancelling user once the paid period has passed', async () => {
-    const past = new Date(Date.now() - 1000).toISOString()
-    mockRedis
-      .mockResolvedValueOnce('cancelling')
-      .mockResolvedValueOnce(past)
-    expect(await isProUser('user1')).toBe(false)
-  })
-
-  it('returns false for cancelled user', async () => {
-    mockRedis.mockResolvedValueOnce('cancelled')
-    expect(await isProUser('user1')).toBe(false)
-  })
-
-  it('returns false for expired user (past expires_at)', async () => {
-    const past = new Date(Date.now() - 86400_000).toISOString()
-    mockRedis
-      .mockResolvedValueOnce('active')
-      .mockResolvedValueOnce(past)
-    expect(await isProUser('user1')).toBe(false)
-  })
-
-  it('returns false when status is null (never subscribed)', async () => {
-    mockRedis.mockResolvedValueOnce(null)
-    expect(await isProUser('user1')).toBe(false)
+  it('remembers a yes for a short time, but never a no', async () => {
+    getUser.mockResolvedValue(userWith('active', DAY))
+    await isProUser('user_yes'); await isProUser('user_yes')
+    expect(getUser).toHaveBeenCalledTimes(1)
+    getUser.mockClear().mockResolvedValue({ privateMetadata: {}, publicMetadata: {} })
+    await isProUser('user_no'); await isProUser('user_no')
+    expect(getUser).toHaveBeenCalledTimes(2)
   })
 })
 
@@ -100,56 +84,16 @@ describe('hasInternalAccess', () => {
   })
 })
 
-describe('activateSubscription', () => {
-  it('writes all keys via MSET including provider', async () => {
-    mockRedis.mockResolvedValueOnce('OK')
-    const expiry = new Date('2027-01-01T00:00:00Z')
-    await activateSubscription('user1', 'sub_xyz', 'monthly', expiry)
-    expect(mockRedis).toHaveBeenCalledWith(
-      'MSET',
-      'sub:user1:status', 'active',
-      'sub:user1:plan', 'monthly',
-      'sub:user1:provider', 'cashfree',
-      'sub:user1:provider_sub_id', 'sub_xyz',
-      'sub:user1:expires_at', '2027-01-01T00:00:00.000Z',
-    )
-  })
-
-  it('also writes merchant_sub_id when provided', async () => {
-    mockRedis.mockResolvedValueOnce('OK')
-    const expiry = new Date('2027-01-01T00:00:00Z')
-    await activateSubscription('user1', 'cf_sub_xyz', 'monthly', expiry, 'bb_user1_monthly_123')
-    expect(mockRedis).toHaveBeenCalledWith(
-      'MSET',
-      'sub:user1:status', 'active',
-      'sub:user1:plan', 'monthly',
-      'sub:user1:provider', 'cashfree',
-      'sub:user1:provider_sub_id', 'cf_sub_xyz',
-      'sub:user1:expires_at', '2027-01-01T00:00:00.000Z',
-      'sub:user1:merchant_sub_id', 'bb_user1_monthly_123',
-    )
-  })
-})
-
-describe('deactivateSubscription', () => {
-  it('sets status to cancelled', async () => {
-    mockRedis.mockResolvedValueOnce('OK')
-    await deactivateSubscription('user1')
-    expect(mockRedis).toHaveBeenCalledWith('SET', 'sub:user1:status', 'cancelled')
-  })
-})
-
 describe('isProUserOrFree', () => {
-  it('falls back to the free tier when Redis is unreachable', async () => {
-    mockRedis.mockRejectedValueOnce(new Error('Redis GET failed: 503'))
+  it('falls back to the free tier when Clerk is unreachable', async () => {
+    getUser.mockRejectedValueOnce(new Error('503'))
     const spy = vi.spyOn(console, 'error').mockImplementation(() => {})
-    expect(await isProUserOrFree('user1')).toBe(false)
+    expect(await isProUserOrFree('user_down')).toBe(false)
     spy.mockRestore()
   })
 
-  it('returns the real answer when Redis works', async () => {
-    const future = new Date(Date.now() + 86400_000).toISOString()
-    mockRedis.mockResolvedValueOnce('active').mockResolvedValueOnce(future)
-    expect(await isProUserOrFree('user1')).toBe(true)
+  it('returns the real answer otherwise', async () => {
+    getUser.mockResolvedValueOnce(userWith('active', DAY))
+    expect(await isProUserOrFree('user_ok')).toBe(true)
   })
 })

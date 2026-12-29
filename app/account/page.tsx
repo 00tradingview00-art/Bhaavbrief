@@ -1,8 +1,7 @@
 import { auth, currentUser } from '@clerk/nextjs/server'
 import { redirect } from 'next/navigation'
-import { isProUser } from '@/lib/subscription'
+import { getCurrentProRecord, recordIsPro } from '@/lib/subscription'
 import { getCashfreeSubscriptionPayments, type CashfreeSubscriptionPayment } from '@/lib/cashfree'
-import { redisCommand } from '@/lib/redis'
 import Card from '@/components/ui/Card'
 import Button from '@/components/ui/Button'
 import CancelSubscriptionButton from '@/components/CancelSubscriptionButton'
@@ -50,16 +49,14 @@ export default async function AccountPage() {
   const user = await currentUser()
   const email = user?.primaryEmailAddress?.emailAddress ?? user?.emailAddresses?.[0]?.emailAddress ?? null
 
-  const pro = await isProUser(userId)
-  // Fetched unconditionally, not just when pro — an expired plan still has
-  // Redis/Cashfree history worth showing (payment history, last-plan note).
-  const plan = (await redisCommand('GET', `sub:${userId}:plan`)) as string | null
-  const expiresAt = (await redisCommand('GET', `sub:${userId}:expires_at`)) as string | null
-  const subId = (await redisCommand('GET', `sub:${userId}:provider_sub_id`)) as string | null
-  const merchantSubId = (await redisCommand('GET', `sub:${userId}:merchant_sub_id`)) as string | null
-  const provider = ((await redisCommand('GET', `sub:${userId}:provider`)) as string | null) ?? 'cashfree'
+  // Read whether or not the plan is still running — an expired plan has
+  // history worth showing (payments, last-plan note).
+  const record = await getCurrentProRecord(userId)
+  const pro = recordIsPro(record)
+  const { plan, expiresAt, providerSubId: subId, merchantSubId } = record
+  const provider = 'cashfree'
   // Renewal stopped but the paid period is still running — Pro until expiry.
-  const cancelling = pro && (await redisCommand('GET', `sub:${userId}:status`)) === 'cancelling'
+  const cancelling = pro && record.status === 'cancelling'
 
   const expiryLabel = expiresAt
     ? new Date(expiresAt).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'long', year: 'numeric' })

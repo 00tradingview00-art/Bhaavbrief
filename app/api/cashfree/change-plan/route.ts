@@ -1,9 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@clerk/nextjs/server'
 import { cancelCashfreeSubscription } from '@/lib/cashfree'
-import { isProUser, markCancelling, markSubscriptionEnded, type Plan } from '@/lib/subscription'
-import { redisCommand } from '@/lib/redis'
-import { incrementWindow } from '@/lib/userRateLimit'
+import { getCurrentProRecord, markCancelling, recordIsPro, type Plan } from '@/lib/subscription'
+import { checkFixedWindowRateLimit } from '@/lib/rateLimit'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
@@ -16,9 +15,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
-  const rlKey = `rl:change-plan:${userId}`
-  const count = await incrementWindow(rlKey, 3600)
-  if (count > 5) {
+  if (!await checkFixedWindowRateLimit(`change-plan:${userId}`, 5, 3600)) {
     return NextResponse.json({ error: 'Too many requests' }, { status: 429 })
   }
 
@@ -33,24 +30,22 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     return NextResponse.json({ error: 'Invalid plan' }, { status: 400 })
   }
 
-  const pro = await isProUser(userId)
-  if (!pro) {
+  const record = await getCurrentProRecord(userId)
+  if (!recordIsPro(record)) {
     return NextResponse.json({ error: 'No active subscription to change' }, { status: 400 })
   }
 
-  const currentPlan = (await redisCommand('GET', `sub:${userId}:plan`)) as string | null
-  if (currentPlan === plan) {
+  if (record.plan === plan) {
     return NextResponse.json({ error: 'Already on this plan' }, { status: 400 })
   }
 
   // Already cancelled: renewal is stopped, nothing to cancel at Cashfree —
   // the caller just goes on to checkout for the new plan.
-  const status = (await redisCommand('GET', `sub:${userId}:status`)) as string | null
-  if (status === 'cancelling') {
+  if (record.status === 'cancelling') {
     return NextResponse.json({ ok: true })
   }
 
-  const merchantSubId = (await redisCommand('GET', `sub:${userId}:merchant_sub_id`)) as string | null
+  const { merchantSubId } = record
   if (!merchantSubId) {
     return NextResponse.json(
       { error: 'Unable to change plan automatically — please contact support' },
@@ -71,8 +66,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   // were left with nothing). When the new plan's payment lands, its webhook
   // activates it as the current subscription, and the old plan's late
   // CANCELLED event is ignored as not-current.
-  await markSubscriptionEnded(merchantSubId)
-  await markCancelling(userId)
+  await markCancelling(userId, record)
 
   return NextResponse.json({ ok: true })
 }

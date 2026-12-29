@@ -1,8 +1,7 @@
 import { NextResponse } from 'next/server'
 import { auth } from '@clerk/nextjs/server'
-import { isProUser } from '@/lib/subscription'
-import { redisCommand } from '@/lib/redis'
-import { incrementWindow } from '@/lib/userRateLimit'
+import { getCurrentProRecord, recordIsPro } from '@/lib/subscription'
+import { checkFixedWindowRateLimit } from '@/lib/rateLimit'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
@@ -13,27 +12,19 @@ export async function GET(): Promise<NextResponse> {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
-  const rlKey = `rl:poll:${userId}`
-  const count = await incrementWindow(rlKey, 60)
-  if (count > 30) {
+  if (!await checkFixedWindowRateLimit(`poll:${userId}`, 30, 60)) {
     return NextResponse.json({ error: 'Too many requests' }, { status: 429 })
   }
 
-  const pro = await isProUser(userId)
-  const expiresAt = pro
-    ? (await redisCommand('GET', `sub:${userId}:expires_at`)) as string | null
-    : null
-  const plan = pro
-    ? (await redisCommand('GET', `sub:${userId}:plan`)) as string | null
-    : null
-  const merchantSubId = pro
-    ? (await redisCommand('GET', `sub:${userId}:merchant_sub_id`)) as string | null
-    : null
-  // Pro but renewal stopped — still unlocks content, but the user may buy a
-  // new plan, and a purchase poller must not mistake it for a fresh activation.
-  const cancelling = pro
-    ? (await redisCommand('GET', `sub:${userId}:status`)) === 'cancelling'
-    : false
-
-  return NextResponse.json({ isPro: pro, cancelling, planExpires: expiresAt, plan, merchantSubId })
+  const record = await getCurrentProRecord(userId)
+  const isPro = recordIsPro(record)
+  return NextResponse.json({
+    isPro,
+    // Pro but renewal stopped — still unlocks content, but the user may buy a
+    // new plan, and a purchase poller must not mistake it for a fresh activation.
+    cancelling:    isPro && record.status === 'cancelling',
+    planExpires:   isPro ? record.expiresAt : null,
+    plan:          isPro ? record.plan : null,
+    merchantSubId: isPro ? record.merchantSubId : null,
+  })
 }

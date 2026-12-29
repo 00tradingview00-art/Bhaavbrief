@@ -226,6 +226,7 @@ export interface CashfreeSubscriptionPayment {
   payment_status?: string
   payment_type?: string
   payment_initiated_date?: string
+  payment_schedule_date?: string
 }
 
 /**
@@ -249,6 +250,7 @@ export async function getCashfreeSubscriptionPayments(
       'x-client-id': clientId,
       'x-client-secret': clientSecret,
     },
+  signal: AbortSignal.timeout(8000),
   })
 
   const json = await res.json().catch(() => ({}))
@@ -271,4 +273,43 @@ export function parseCashfreeDate(value: string | null | undefined): Date | null
   if (!value) return null
   const d = new Date(value)
   return Number.isNaN(d.getTime()) ? null : d
+}
+
+/**
+ * The date Pro is paid up to, from a subscription's own payment list. Null if
+ * nothing has been paid. A renewal is charged a few days early, for the date in
+ * payment_schedule_date, so it buys one period from that date. The first
+ * payment (AUTH) has no schedule date and counts from when it was made; one
+ * below the plan price only tested the card and buys nothing.
+ */
+export function paidUntil(payments: CashfreeSubscriptionPayment[], plan: Plan): Date | null {
+  let latest: Date | null = null
+  for (const p of payments) {
+    if (p.payment_status !== 'SUCCESS') continue
+    if (p.payment_type === 'AUTH' && (p.payment_amount ?? 0) < planAmountInr(plan)) continue
+    const from = parseCashfreeDate(p.payment_schedule_date) ?? parseCashfreeDate(p.payment_initiated_date)
+    if (!from) continue
+    const until = expiryFromPlan(plan, from)
+    if (!latest || until > latest) latest = until
+  }
+  return latest
+}
+
+/** The user and plan we attached to a subscription at checkout, read back from Cashfree. */
+export async function getCashfreeSubscriptionTags(merchantSubscriptionId: string): Promise<Record<string, string>> {
+  const clientId = process.env.CASHFREE_CLIENT_ID
+  const clientSecret = process.env.CASHFREE_CLIENT_SECRET
+  if (!clientId || !clientSecret) throw new Error('Cashfree credentials not configured')
+
+  const res = await fetch(`${cashfreeBaseUrl()}/subscriptions/${encodeURIComponent(merchantSubscriptionId)}`, {
+    headers: {
+      'x-api-version': CASHFREE_API_VERSION,
+      'x-client-id': clientId,
+      'x-client-secret': clientSecret,
+    },
+    signal: AbortSignal.timeout(8000),
+  })
+  if (!res.ok) throw new Error(`Cashfree fetch subscription failed (${res.status})`)
+  const json = await res.json() as { subscription_tags?: Record<string, string> | null }
+  return json.subscription_tags ?? {}
 }
