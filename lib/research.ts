@@ -19,6 +19,9 @@ export interface ResearchMeta {
   coverImage:  string | null
   readingMinutes: number
   displayDate: string
+  corrected:      boolean
+  correctedAt:    string | null
+  correctionNote: string | null
 }
 
 export function getAllResearch(): ResearchMeta[] {
@@ -52,6 +55,9 @@ export function getAllResearch(): ResearchMeta[] {
           edition:     data.edition     ?? 'macro-research',
           coverImage:  data.coverImage  ?? null,
           readingMinutes,
+          corrected:      data.corrected === true,
+          correctedAt:    data.correctedAt ?? null,
+          correctionNote: data.correctionNote ?? null,
           displayDate: data.date
             ? new Date(data.date).toLocaleDateString('en-IN', {
                 weekday: 'short', day: 'numeric', month: 'short', year: 'numeric',
@@ -99,6 +105,9 @@ export function getResearchBySlug(slug: string): { meta: ResearchMeta; content: 
     edition:     data.edition     ?? 'macro-research',
     coverImage:  data.coverImage  ?? null,
     readingMinutes,
+    corrected:      data.corrected === true,
+    correctedAt:    data.correctedAt ?? null,
+    correctionNote: data.correctionNote ?? null,
     displayDate: data.date
       ? new Date(data.date).toLocaleDateString('en-IN', {
           weekday: 'short', day: 'numeric', month: 'short', year: 'numeric',

@@ -3973,9 +3973,9 @@
     "type": "research",
     "slug": "2026-09-01-gold-silver-basis-divergence",
     "href": "/research/2026-09-01-gold-silver-basis-divergence",
-    "title": "Gold's MCX Premium Is Steady, Silver's Just Compressed 4 Points — What That Split Means",
-    "description": "MCX Gold's import-parity premium has held near 12.7% for 30 days while Silver's collapsed from 17.6% to 13.9% in the same window. A real divergence in the two metals' COMEX relationship, with live options positioning notes.",
-    "excerpt": "MCX Gold's import-parity premium over COMEX — the \"basis,\" computed from live MCX price vs. COMEX spot converted through USD/INR — has held remarkably steady at a 12.72% average over the past 30 real ",
+    "title": "Gold's MCX Premium Is Steady While Silver's Has Fallen Sharply — What That Split Means",
+    "description": "MCX gold's gap over COMEX barely moved from 21 July to 31 August, while silver's fell from about 22% to 14%. What the gap contains, and what a change in it can and cannot tell you.",
+    "excerpt": "The \"premium\" here is how far the MCX price sits above the COMEX price converted into rupees, before any import duty. We looked at 30 trading days, from 21 July to 31 August 2026. | | Gold | Silver | ",
     "date": "2026-09-01",
     "edition": "macro-research",
     "tags": [
@@ -4038,8 +4038,8 @@
     "slug": "2026-08-31-jackson-hole",
     "href": "/research/2026-08-31-jackson-hole",
     "title": "Jackson Hole Symposium — MCX Commodity Implications",
-    "description": "MCX-specific analysis of the Jackson Hole Symposium: implications for gold, silver, crude with live options chain data and actionable strategy notes.",
-    "excerpt": "The Fed chair delivered the annual policy address at the Jackson Hole Symposium on 28 August 2026. Three sessions later, as of the 31 August evening IST session, MCX Gold futures are at ₹1,54,456 with",
+    "description": "What the MCX gold, silver and crude options data showed on 31 August, the first session after the Jackson Hole speech, and how to read it.",
+    "excerpt": "The Fed chair gave the annual policy address at the Jackson Hole Symposium on Friday, 28 August 2026. In the evening session on Monday, 31 August: | Market | Price | |---|---| | MCX Gold | ₹1,54,456 |",
     "date": "2026-08-31",
     "edition": "macro-research",
     "tags": [

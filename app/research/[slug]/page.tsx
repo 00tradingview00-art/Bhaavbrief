@@ -2,6 +2,7 @@ import { getResearchBySlug } from '@/lib/research'
 import { auth } from '@clerk/nextjs/server'
 import { isProUser } from '@/lib/subscription'
 import { MDXRemote } from 'next-mdx-remote/rsc'
+import remarkGfm from 'remark-gfm'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
@@ -21,6 +22,24 @@ import ProBlurGate from '@/components/ProBlurGate'
 // by app/options/strategy/page.tsx); anonymous/crawler requests still get the
 // teaser-only server render, unchanged.
 export const dynamic = 'force-dynamic'
+
+const MDX_OPTIONS = { mdxOptions: { remarkPlugins: [remarkGfm] } }
+
+// Tables only: the rest of the article keeps its existing look. Scrolls inside
+// its own box on a phone instead of widening the page.
+const MDX_COMPONENTS = {
+  table: (props: React.ComponentProps<'table'>) => (
+    <div style={{ overflowX: 'auto', margin: '1rem 0' }}>
+      <table {...props} style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem', lineHeight: 1.5 }} />
+    </div>
+  ),
+  th: (props: React.ComponentProps<'th'>) => (
+    <th {...props} style={{ textAlign: 'left', padding: '6px 12px 6px 0', color: 'var(--ink)', fontWeight: 600, borderBottom: '1px solid var(--rule)' }} />
+  ),
+  td: (props: React.ComponentProps<'td'>) => (
+    <td {...props} style={{ padding: '7px 12px 7px 0', borderBottom: '0.5px solid var(--rule)', verticalAlign: 'top' }} />
+  ),
+}
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -114,7 +133,7 @@ export default async function ResearchSlugPage({ params }: Props) {
         headline:      meta.title,
         description:   meta.description,
         datePublished: meta.date,
-        dateModified:  meta.date,
+        dateModified:  meta.correctedAt ?? meta.date,
         url:           articleUrl,
         isAccessibleForFree: false,
         hasPart: {
@@ -182,13 +201,27 @@ export default async function ResearchSlugPage({ params }: Props) {
           </p>
         </header>
 
+        {/* Correction notice — visible, never a silent edit (D-13), same as briefs */}
+        {meta.corrected && (
+          <div role="note" style={{
+            marginBottom: '1.5rem', padding: '0.85rem 1rem',
+            background: '#FFF6E0', border: '1px solid #F0D585', borderRadius: 4,
+            fontSize: 13, color: '#8A5A00', lineHeight: 1.6,
+          }}>
+            <strong>
+              Corrected{meta.correctedAt ? ` ${new Date(meta.correctedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' })}` : ''}:
+            </strong>{' '}
+            {meta.correctionNote ?? 'This piece was corrected after publication.'}
+          </div>
+        )}
+
         {meta.coverImage && (
           <img src={meta.coverImage} alt="" style={{ width: '100%', aspectRatio: '16 / 7', objectFit: 'cover', borderRadius: 10, marginBottom: '1.5rem' }} />
         )}
 
         {isPro ? (
           <div className="pro-content" style={{ fontSize: '0.92rem', color: 'var(--ink-2)', lineHeight: 1.75 }}>
-            <MDXRemote source={content} />
+            <MDXRemote source={content} options={MDX_OPTIONS} components={MDX_COMPONENTS} />
           </div>
         ) : (
           (() => {
@@ -199,7 +232,7 @@ export default async function ResearchSlugPage({ params }: Props) {
                     the first ~300 words — always server-rendered so Google
                     can index it. */}
                 <div style={{ fontSize: '0.92rem', color: 'var(--ink-2)', lineHeight: 1.75, marginBottom: '1.5rem' }}>
-                  <MDXRemote source={teaser} />
+                  <MDXRemote source={teaser} options={MDX_OPTIONS} components={MDX_COMPONENTS} />
                 </div>
 
                 {/* Paywall gate. The rest of the article is never sent to a
@@ -207,7 +240,7 @@ export default async function ResearchSlugPage({ params }: Props) {
                     in the page source. Visitors see a generic stand-in. */}
                 {rest.trim().length > 0 && (
                   <ProBlurGate
-                    label="Full analysis — strategy, levels, options positioning"
+                    label="Full analysis: how to read the data, risks and what to check next"
                     preview={<LockedArticlePreview />}
                   />
                 )}
