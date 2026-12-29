@@ -72,6 +72,17 @@ async function writeSnapshotToRedis(snapshot) {
   }
 }
 
+// The last live MCX prices, for when Kite is down: read above by getMCX(), by
+// lib/prices.ts and by three learn pages.
+function saveLastKnownPrices(kiteMCX, now) {
+  const out = { ts: now.toISOString() }
+  for (const key of ['gold', 'silver', 'crude', 'copper', 'natgas']) {
+    out[key] = kiteMCX[key]?.price ?? null
+    out[`${key}Pct`] = kiteMCX[key]?.changePct ?? 0
+  }
+  fs.writeFileSync(MCX_CACHE_FILE, JSON.stringify(out, null, 2), 'utf8')
+}
+
 // Load .env.local for local dev runs
 const envFile = path.join(ROOT, '.env.local')
 if (fs.existsSync(envFile)) {
@@ -91,6 +102,12 @@ function loadJSON(file) {
 // token), so the end of the run can tell "Kite session expired" from "a data
 // source is down" when the stale limit trips.
 let kiteAuthRejected = false
+
+// "2026-12-28 17:23:04", in IST
+function kiteTimeToIso(text) {
+  const time = new Date(`${String(text ?? '').replace(' ', 'T')}+05:30`)
+  return Number.isNaN(time.getTime()) ? null : time.toISOString()
+}
 
 // ── Kite live MCX quotes ──────────────────────────────────────────────────────
 
@@ -128,6 +145,7 @@ async function fetchKiteMCX() {
         price,
         prevClose: prevClose > 0 ? prevClose : price,
         changePct: prevClose > 0 ? ((price - prevClose) / prevClose) * 100 : 0,
+        asOf: kiteTimeToIso(q.last_trade_time),
       }
     }
     const n = Object.keys(result).length
@@ -249,7 +267,7 @@ async function main() {
   }
 
   const existing = loadJSON(SNAPSHOT_FILE)  // last good snapshot for stale fallback
-  const mcxCache = loadJSON(MCX_CACHE_FILE)  // intelligence-engine cache (refreshes every 15 min)
+  const mcxCache = loadJSON(MCX_CACHE_FILE)  // last live Kite prices, written below on every good run
 
   // Fetch all external data in parallel
   const [kiteMCX, kiteCDS, indianBasketCrude, ...yahooResults] = await Promise.all([
@@ -316,6 +334,7 @@ async function main() {
         changePct: roundTo(data.changePct, 4),
         unit,
         ...(data.contract ? { contract: data.contract } : {}),
+        ...(data.asOf ? { asOf: data.asOf } : {}),
         ...(data.stale ? { stale: true } : {}),
       }
     }
@@ -417,6 +436,10 @@ async function main() {
     }
   }
 
+  // A second, separate source for the rupee (Kite is the first), so the feed can check it.
+  const secondUsdinr = yahooMap.USDINR?.price ?? frankfurterUSDINR
+  if (kiteCDS?.usdinr?.price > 0 && secondUsdinr > 0) instruments.USDINR.second = roundTo(secondUsdinr, 4)
+
   // Derived values — computed from the same numbers shown in the brief.
   // These can never disagree with the prices next to them. C-04: the actual
   // conversion math lives in lib/parity.mjs (single tested module), not
@@ -492,6 +515,8 @@ async function main() {
 
   fs.mkdirSync(path.dirname(SNAPSHOT_FILE), { recursive: true })
   fs.writeFileSync(SNAPSHOT_FILE, JSON.stringify(snapshot, null, 2), 'utf8')
+
+  if (kiteMCX) saveLastKnownPrices(kiteMCX, now)
 
   await writeSnapshotToRedis(snapshot)
 
