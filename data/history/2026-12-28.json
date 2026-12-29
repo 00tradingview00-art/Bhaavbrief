@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-29T00:17:29.164Z",
-  "generatedAtIST": "2026-12-29 05:47 IST",
+  "generatedAt": "2026-12-29T01:27:08.771Z",
+  "generatedAtIST": "2026-12-29 06:57 IST",
   "source": "stale-cache+yahoo",
   "instruments": {
     "MCX_GOLD": {
@@ -45,39 +45,39 @@
       "unit": "INR"
     },
     "COMEX_GOLD": {
-      "price": 3618.7,
+      "price": 3621.5,
       "prevClose": 3603.1,
-      "changePct": 0.433,
+      "changePct": 0.5107,
       "unit": "USD/oz"
     },
     "COMEX_SILVER": {
-      "price": 42.31,
+      "price": 42.52,
       "prevClose": 41.89,
-      "changePct": 0.993,
+      "changePct": 1.4823,
       "unit": "USD/oz"
     },
     "WTI": {
-      "price": 80.09,
+      "price": 80.77,
       "prevClose": 79.89,
-      "changePct": 0.2503,
+      "changePct": 1.1015,
       "unit": "USD/bbl"
     },
     "BRENT": {
-      "price": 88.06,
+      "price": 88.82,
       "prevClose": 87.99,
-      "changePct": 0.0796,
+      "changePct": 0.9433,
       "unit": "USD/bbl"
     },
     "HENRY_HUB": {
-      "price": 2.76,
+      "price": 2.75,
       "prevClose": 2.77,
-      "changePct": -0.3248,
+      "changePct": -0.9022,
       "unit": "USD/mmBtu"
     },
     "COMEX_COPPER": {
-      "price": 5.48,
+      "price": 5.51,
       "prevClose": 5.45,
-      "changePct": 0.5684,
+      "changePct": 1.0727,
       "unit": "USD/lb"
     },
     "MCX_ZINC": {
@@ -145,19 +145,10 @@
     }
   },
   "derived": {
-    "importParityGoldINR": 108758,
-    "mcxComexGoldSpreadPct": 14.51,
-    "importParitySilverINR": 127161,
-    "mcxComexSilverSpreadPct": 16.72,
-    "goldSilverRatio": 85.5
-  },
-  "warnings": [
-    {
-      "type": "PARITY_WEDGE_DIVERGENCE",
-      "detail": "Gold import-parity spread 14.51% vs silver 16.72% — 2.21pt gap exceeds 2pt tolerance. One metal's price feed (MCX or COMEX side) is likely stale or wrong.",
-      "goldSpreadPct": 14.51,
-      "silverSpreadPct": 16.72,
-      "deltaPts": 2.21
-    }
-  ]
+    "importParityGoldINR": 108842,
+    "mcxComexGoldSpreadPct": 14.43,
+    "importParitySilverINR": 127792,
+    "mcxComexSilverSpreadPct": 16.14,
+    "goldSilverRatio": 85.2
+  }
 }
