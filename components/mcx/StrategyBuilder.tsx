@@ -15,7 +15,7 @@ import {
   type IVRegime, type TemplateId,
 } from '@/lib/ivAnalysis'
 import Link from 'next/link'
-import { MCX_INSTRUMENTS } from '@/lib/options'
+import { MCX_INSTRUMENTS, timeToExpiryYears } from '@/lib/options'
 import { formatRemaining, formatIST } from '@/lib/formatTime'
 import type { EventMapEntry } from '@/lib/eventMapTypes'
 import { REPO_RATE_PCT } from '@/lib/rbiRepoRate'
@@ -175,7 +175,7 @@ function fmtGreek(n: number, dp = 3): string {
 }
 
 function daysToExpiry(expiry: string): number {
-  return Math.max(0, (new Date(expiry).getTime() - Date.now()) / (1000 * 60 * 60 * 24))
+  return timeToExpiryYears(expiry) * 365
 }
 
 function buildFRange(futurePrice: number, payoffWidth: number, legs: Leg[]): number[] {
@@ -608,7 +608,7 @@ export default function StrategyBuilder({
   // the memoization. Sub-minute precision on years-to-expiry is imperceptible
   // in the Black-76 output anyway.
   const nowMs       = Math.floor(Date.now() / 60_000) * 60_000
-  const T           = expiry ? Math.max(0, (new Date(expiry).getTime() - nowMs) / (1000 * 60 * 60 * 24 * 365)) : 0
+  const T           = expiry ? timeToExpiryYears(expiry, nowMs) : 0
 
   // IV regime from history + current chain — only LIVE-tier sides, matching IVHistoryChart.
   // Falls back from the ATM strike's own quote to the whole chain's average when the ATM

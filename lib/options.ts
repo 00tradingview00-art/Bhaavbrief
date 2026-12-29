@@ -95,12 +95,20 @@ export type Tier = 'LIVE' | 'STALE' | 'JUNK'
 // the one call site already guarantees this before calling in.
 // Time to expiry in years, measured to the close of the expiry session.
 // `new Date('YYYY-MM-DD')` is UTC midnight = 05:30 IST on expiry day, which
-// understated T by ~18 hours and made every expiry-day reading hit the
-// 1-day floor. The close is DST-aware (23:30 or 23:55 IST); the floor still
-// guards the solver on expiry day itself.
+// understated T by ~18 hours. The close is DST-aware (23:30 or 23:55 IST).
+// The floor is one hour, only to keep the solver finite around the close: a
+// one-day floor (until 2026-12) read expiry-day IV far too low, e.g. 12.5%
+// against a true ~20% on Gold Mini with ten hours left.
+const MIN_TIME_TO_EXPIRY_YEARS = 1 / (365 * 24)
+
+// Under a day out, iVIX is dominated by stale far-strike last prices divided
+// by almost no time left (52.8% against a ~20% ATM IV on the same chain), so
+// it is reported as unavailable rather than as a number.
+export const MIN_IVIX_TIME_YEARS = 1 / 365
+
 export function timeToExpiryYears(expiry: string, now: number = Date.now()): number {
   const closeUtcMs = Date.parse(`${expiry}T00:00:00Z`) + (mcxCloseMinutesIST(expiry) - 330) * 60 * 1000
-  return Math.max((closeUtcMs - now) / (365 * 24 * 60 * 60 * 1000), 1 / 365)
+  return Math.max((closeUtcMs - now) / (365 * 24 * 60 * 60 * 1000), MIN_TIME_TO_EXPIRY_YEARS)
 }
 
 export function pickDefaultExpiry(expiries: string[], today: string): string {
@@ -407,7 +415,7 @@ async function getOptionsChainUncached(instrument: string, requestedExpiry: stri
   const totalPEOI = chain.reduce((s, r) => s + r.PE.oi, 0)
   const maxPain   = calculateMaxPain(chain)
   const pcr       = totalCEOI > 0 ? parseFloat((totalPEOI / totalCEOI).toFixed(3)) : 0
-  const ivix      = computeIVIX(chain, futurePrice, T, RISK_FREE_RATE)
+  const ivix      = T < MIN_IVIX_TIME_YEARS ? null : computeIVIX(chain, futurePrice, T, RISK_FREE_RATE)
 
   // AAV — 75 calendar days of daily closes, fetched in parallel with quotes above
   let aav: ReturnType<typeof computeAAV> = { '5d': null, '10d': null, '20d': null, '40d': null, '60d': null }
