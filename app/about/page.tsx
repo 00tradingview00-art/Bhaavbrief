@@ -39,7 +39,7 @@ const COMMODITIES = [
 
 
 const PRINCIPLES = [
-  { title: 'Open access', body: 'Daily briefs and live price data are free for everyone. Pro analytics — full option chains, Greeks, Strategy Builder, and institutional positioning — are available on a paid plan. Commodity intelligence should be accessible to everyone who needs it.' },
+  { title: 'Open access', body: 'Daily briefs and live price data are free for everyone. Pro analytics — full option chains, Greeks, Strategy Builder, and volatility and open-interest history — are available on a paid plan. Commodity intelligence should be accessible to everyone who needs it.' },
   { title: 'Data, not noise', body: 'Every edition leads with price levels, OHLC context, and open interest — the numbers that matter whether you are trading, hedging a business, or tracking an investment.' },
   { title: 'Plain language', body: 'We write for people who need to act on information, not economists. No jargon for its own sake. If a concept needs explaining, we explain it.' },
   { title: 'Transparent about limits', body: 'We are not SEBI registered. We do not give trading calls or buy/sell recommendations. We provide context; you make the decision.' },

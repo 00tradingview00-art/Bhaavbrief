@@ -10,7 +10,7 @@ export const revalidate = 3600
 
 export const metadata: Metadata = {
   title: 'BhaavBrief Pro — Full MCX Options Analytics',
-  description: 'Unlock the full MCX options chain, Greeks, Strategy Builder, IV analytics, and institutional positioning data. ₹33/day, ₹333/month, or ₹2,999/year.',
+  description: 'Unlock the full MCX options chain, Greeks, Strategy Builder, volatility and open-interest history, and the MCX vs COMEX/WTI basis dashboard. ₹33/day, ₹333/month, or ₹2,999/year.',
   keywords: [
     'MCX options analytics India subscription',
     'BhaavBrief Pro',
@@ -27,7 +27,7 @@ const SCHEMA = {
     {
       '@type': 'Service',
       name: 'BhaavBrief Pro',
-      description: 'Unlock the full MCX options chain, Greeks, Strategy Builder, IV analytics, and institutional positioning data.',
+      description: 'Unlock the full MCX options chain, Greeks, Strategy Builder, volatility and open-interest history, and the MCX vs COMEX/WTI basis dashboard.',
       brand: { '@id': 'https://bhaavbrief.in/#organization' },
       offers: [
         { '@type': 'Offer', name: 'Daily', price: '33', priceCurrency: 'INR', description: 'No commitment — cancel anytime' },
@@ -69,7 +69,7 @@ const PRO_WORKFLOWS: {
     title: 'Volatility Analytics',
     // Current IV Rank & Percentile are already free (see /tools) — this
     // card is specifically the deeper, Pro-only layer on top of that.
-    description: 'Know when to buy volatility and when to sell it — the deeper layer on top of the free current IV Rank. IV Skew (CE vs PE), full OI-buildup history, and the 65-day IV Rank chart.',
+    description: 'See whether options are priced high or low compared with their own recent history — the deeper layer on top of the free current IV Rank. IV Skew (CE vs PE), full OI-buildup history, and the 65-day IV Rank chart.',
     chips: ['IV Skew CE vs PE', 'OI Buildup History', '65-Day IV Rank'],
     href: '/tools/mcx-iv-rank',
   },
@@ -81,7 +81,7 @@ const PRO_WORKFLOWS: {
   },
   {
     title: 'Basis Dashboard',
-    description: 'Commodity arbitrage intelligence — MCX vs COMEX/WTI import-parity spread, 30-day chart with ±1σ / ±2σ reference bands.',
+    description: 'How far MCX prices sit from COMEX and WTI prices converted to rupees, with import duty shown separately. 30-day chart with ±1σ / ±2σ reference bands.',
     chips: ['30-day spread chart', 'MCX vs COMEX/WTI', '±1σ / ±2σ bands'],
     href: '/basis',
   },
@@ -152,7 +152,7 @@ export default function ProPage() {
             What Pro Unlocks
           </h2>
           <p style={{ color: 'var(--ink-3)', fontSize: '0.9rem', marginBottom: '1.75rem' }}>
-            Five analyst workflows, built for MCX options traders.
+            Four tools for MCX options traders. The weekly note is paused.
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.25rem' }}>
             {PRO_WORKFLOWS.map(w => (

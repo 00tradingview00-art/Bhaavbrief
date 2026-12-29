@@ -1,42 +1,69 @@
 ---
-title: "Gold's MCX Premium Is Steady, Silver's Just Compressed 4 Points — What That Split Means"
-description: "MCX Gold's import-parity premium has held near 12.7% for 30 days while Silver's collapsed from 17.6% to 13.9% in the same window. A real divergence in the two metals' COMEX relationship, with live options positioning notes."
+title: "Gold's MCX Premium Is Steady While Silver's Has Fallen Sharply — What That Split Means"
+description: "MCX gold's gap over COMEX barely moved from 21 July to 31 August, while silver's fell from about 22% to 14%. What the gap contains, and what a change in it can and cannot tell you."
 date: "2026-09-01"
 commodity: "gold"
 commodities: ["gold", "silver"]
 premium: true
 published: true
+corrected: true
+correctedAt: "2026-12-29"
+correctionNote: "The 30-day averages wrongly counted weekends; we recalculated them on trading days only. Figures described as 1 September were the 31 August close. We explained the role of customs duty, and removed options positioning suggestions and past-event statistics we could not verify."
 edition: "macro-research"
 tags: ["gold", "silver", "basis", "comex", "rupee", "macro-event"]
 ---
 
 ## What happened
 
-MCX Gold's import-parity premium over COMEX — the "basis," computed from live MCX price vs. COMEX spot converted through USD/INR — has held remarkably steady at a 12.72% average over the past 30 real trading days (±1σ of just 0.70%), sitting at 12.36% as of 1 September 2026. Silver's basis has not been steady at all: it has compressed from a 30-day average of 17.57% down to 13.89% today — a near-4-percentage-point collapse in the same window gold barely moved in. MCX Gold futures are at ₹1,54,456 (COMEX spot $4,488.5, USD/INR 95.26), MCX Silver at ₹2,33,977 (COMEX spot $67.08).
+The "premium" here is how far the MCX price sits above the COMEX price converted into rupees, before any import duty. We looked at 30 trading days, from 21 July to 31 August 2026.
 
-## MCX-specific implications
+| | Gold | Silver |
+|---|---|---|
+| Premium on 21 July | 13.35% | 22.38% |
+| Premium on 31 August | 12.36% | 13.89% |
+| 30-day average | 12.84% | 18.62% |
+| Typical variation around the average | 0.76 points | 2.94 points |
 
-**Gold — basis pinned to its own mean, options market pricing calm.** A 12.36% reading against a 12.72% 30-day average, within one standard deviation (0.70%), tells you the MCX-COMEX-rupee relationship for gold is currently in equilibrium — nothing about the import-parity math is under stress. That's consistent with what the options chain shows: PCR at 0.898 is neutral, iVIX at 8.84% is low, and Max Pain at ₹1,54,500 sits within ₹44 of spot. Gold is a market where the basis, the positioning, and the price are all agreeing with each other right now. Note that CFTC Commitment of Traders (COT) Report releases have historically moved MCX Gold by an average of 1.54% (max 11.66%) in the following session, based on the last 24 occurrences — a real, if modest, source of risk that an 8.84% iVIX may be underpricing.
+Gold's premium hardly changed. Silver's fell by about 8.5 percentage points.
 
-**Silver — basis compression is the real story, and the options market is already pricing something.** Silver's import premium falling from 17.57% to 13.89% over 30 days means the gap between what silver costs to import into India and what it actually trades for on MCX has narrowed sharply — either COMEX silver has outpaced MCX silver, the rupee has moved to close the gap, or MCX-side demand has softened relative to the global benchmark. Whatever the specific driver, the options market is not treating this as noise: iVIX on silver is 38.57%, more than 4x gold's, and PCR at 0.654 is the most call-skewed reading between the two metals — call writers are stacked, put writers are largely absent. Max Pain at ₹2,40,000 sits ₹6,023 (2.6%) above spot. CFTC COT releases have historically moved MCX Silver by an average of 3.58% (max 27%) in the following session, based on the last 24 occurrences — silver's realized-volatility ceiling is genuinely wide, and a 4-point basis move in 30 days is well within what this contract can do.
+At the 31 August close, MCX Gold was ₹1,54,456 with COMEX gold at $4,488.5. MCX Silver was ₹2,33,977 with COMEX silver at $67.08. One dollar cost ₹95.26.
 
-**The gold/silver ratio.** On these MCX prints (₹15,445.6/g gold vs ₹233.98/g silver), the ratio works out to roughly 66 — worth watching alongside the basis divergence, since a compressing silver premium combined with a stable gold premium is exactly the kind of setup that can move the ratio if it continues.
+## Most of the premium is customs duty
 
-## Options positioning suggestion
+India charges 14.35% customs duty on imported gold and silver. A premium of around 14% is therefore mostly tax. It is not a profit waiting to be collected, and it is not a sign on its own that Indian prices are too high.
 
-**Gold — no edge from the basis right now.** With the basis sitting inside its own normal range and iVIX at 8.84%, there's no mispricing here to trade off; this is a "wait for the next real input" market, not a "the basis tells you something the option chain doesn't" market.
+The useful question is how far the premium sits from the duty:
 
-**Silver — the compression is unresolved, so size accordingly.** With PCR at 0.654 and iVIX at 38.57%, the crowd is positioned for continued strength (or at least not for a reversal) while paying a large volatility premium for that view. A trader with a view that the basis compression continues (i.e., the MCX-COMEX gap keeps narrowing) is already aligned with where the option chain is positioned; a trader betting on reversion toward the 17.57% 30-day average is taking the less-crowded side, which is worth knowing before sizing either way.
+- **Gold, at 12.36%,** was about 2 points below the duty level. MCX gold was slightly cheaper than the full cost of importing it at that day's prices.
+- **Silver, at 13.89%,** was about half a point below the duty level. In late July it had been about 8 points above.
 
-## Key risks to the thesis
+So silver did not become unusually cheap. An unusually large premium shrank until it was close to the duty.
 
-- **The basis compression could just be a rupee effect, not a silver-specific one.** USD/INR moved -0.37% on the day this snapshot was taken; a stronger rupee mechanically narrows import parity for every commodity, not just silver. Isolating what's genuinely silver-specific from what's currency-driven needs more than a single day's read.
-- **Gold's "calm" basis can turn quickly.** A 0.70% one-sigma band is narrow — it doesn't take much to push a fresh print outside it. CFTC COT releases have historically moved MCX Gold by an average of 1.54% (max 11.66%) in the following session, based on the last 24 occurrences — well outside the current basis band.
-- **Silver's iVIX (38.57%) may already reflect information this analysis doesn't have.** Options markets often move ahead of visible fundamentals; a vol level 4x gold's is not automatically mispriced just because the basis story is legible in hindsight.
+## Why silver's premium might have fallen
 
-## Watch levels
+This data shows that the gap closed, not why. Possible reasons include:
 
-- **Silver basis back above 15%** — would confirm the 30-day compression is reversing, not continuing, and would likely coincide with call writers at ₹2,40,000 covering.
-- **Silver basis below 12%** — a fresh low outside the recent range, confirming the compression trend is intact and accelerating.
-- **Gold basis outside 12.02–13.42% (±1σ of the 30-day mean)** — the first sign gold's currently placid basis regime is breaking.
-- **USD/INR through 95.50 or below 95.00** — the level at which currency alone plausibly explains a meaningful share of either metal's basis move.
+- COMEX silver rising faster than MCX silver, or falling more slowly.
+- Weaker buying or easier supply in India.
+- MCX moving from one contract month to the next. Contracts that expire later can trade at a different price.
+- Small differences in the time each price was recorded.
+
+The rupee affects gold and silver in the same way, so it does not explain why only silver's premium fell this much.
+
+## The gold-silver ratio
+
+On these MCX prices, one gram of gold cost about as much as 66 grams of silver. If silver's premium falls while gold's stays steady, the MCX ratio rises compared with the COMEX ratio, even if world prices do not move.
+
+## What could make this reading wrong
+
+- **A short period.** Thirty trading days is not enough to say what is normal for silver.
+- **Different contract months.** The MCX and COMEX contracts being compared do not expire on the same date.
+- **Duty can change.** The comparison above only holds while customs duty stays at 14.35%.
+
+## What to check next
+
+- Whether silver's premium settles near the duty level or widens again.
+- Whether gold's premium stays within its recent range of roughly 12% to 13.6%.
+- Whether the government changes import duty, which would shift both premiums at once.
+
+*This is educational analysis, not a recommendation to buy, sell or hold any contract.*
