@@ -3,17 +3,15 @@ import { auth, currentUser } from '@clerk/nextjs/server'
 import {
   SUBSCRIPTION_ID_PREFIX,
   cashfreeCheckoutMode,
+  checkoutSite,
   createCashfreeSubscription,
   type CreateSubscriptionParams,
 } from '@/lib/cashfree'
-import type { Plan } from '@/lib/subscription'
-import { redisCommand } from '@/lib/redis'
-import { incrementWindow } from '@/lib/userRateLimit'
+import { rememberCheckout, type Plan } from '@/lib/subscription'
+import { checkFixedWindowRateLimit } from '@/lib/rateLimit'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
-
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://bhaavbrief.in'
 
 function normalizePhone(raw: string): string | null {
   const digits = raw.replace(/\D/g, '')
@@ -29,9 +27,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
-  const rlKey = `rl:checkout:${userId}`
-  const count = await incrementWindow(rlKey, 600)
-  if (count > 3) {
+  if (!await checkFixedWindowRateLimit(`checkout:${userId}`, 3, 600)) {
     return NextResponse.json({ error: 'Too many requests' }, { status: 429 })
   }
 
@@ -75,18 +71,16 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     customerName: name.slice(0, 100),
     customerEmail: email,
     customerPhone: phone,
-    returnUrl: `${SITE}/pro/return`,
+    returnUrl: `${checkoutSite(req.url)}/pro/return`,
     clerkUserId: userId,
   }
 
   try {
     const sub = await createCashfreeSubscription(params)
 
-    // Resolve userId/plan on webhook even if tags are missing
-    await redisCommand('SET', `cfsub:${sub.subscription_id}`, userId)
-    await redisCommand('EXPIRE', `cfsub:${sub.subscription_id}`, String(14 * 24 * 3600))
-    await redisCommand('SET', `cfsub:plan:${sub.subscription_id}`, plan)
-    await redisCommand('EXPIRE', `cfsub:plan:${sub.subscription_id}`, String(14 * 24 * 3600))
+    // Before the browser gets a payment page: if this can't be saved, nobody
+    // is asked to pay for something we might not be able to record.
+    await rememberCheckout(userId, sub.subscription_id, plan)
 
     return NextResponse.json({
       subscriptionId: sub.subscription_id,

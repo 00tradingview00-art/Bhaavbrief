@@ -56,6 +56,7 @@ GitHub Actions cron pipeline to Next.js/Vercel.
 | Risk-free rate | `lib/options.ts` (`RISK_FREE_RATE`) | Single hardcoded monthly constant today, no live MIBOR feed yet. |
 | Event calendar | `data/event-map.json` via `lib/eventMap.ts` | |
 | Claims ledger | `scripts/lib/buildClaimsLedger.mjs` → `data/claims.json` | Brief generator may only cite claims from here — never invented statistics. Backstopped by `scripts/lib/claimsCheck.mjs` (G-07) in both publish gates — see Part 9. |
+| Pro subscription status | `lib/subscription.ts` | Stored in Clerk (`privateMetadata.pro`), never Redis: Redis's monthly limit stopped all purchases in Dec 2026. Cashfree is asked directly when a record looks out of date. Redis is only read to copy pre-move subscribers over. |
 | Route manifest | `config/routes.mjs` | CI-enforced (`scripts/check-route-manifest.mjs`) — see Part 5. |
 | ISR revalidate windows | `config/revalidate.mjs` | CI-enforced (`scripts/check-revalidate-policy.mjs`) — literal values only, Next can't resolve an imported constant for `export const revalidate`. |
 
