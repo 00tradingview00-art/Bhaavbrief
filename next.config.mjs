@@ -22,6 +22,25 @@ const CSP_REPORT_ONLY = [
 ].join('; ')
 
 /** @type {import('next').NextConfig} */
+// Briefs hidden on 29 Dec 2026: the story rested on a wrong world price move
+// (measured from the wrong earlier close). The files stay, published: false.
+const WITHDRAWN_BRIEFS = [
+  '2026-06-17-mcx-open-17-jun-2026-crude-crash-pulls-metals-down',
+  '2026-07-03-comex-gold-hits-4196-as-safe-haven-demand-overwhelms-rate-caution',
+  '2026-07-09-oil-jumps-6-as-middle-east-tensions-fracture-golds-safe-haven-logic',
+  '2026-07-15-gold-breaks-4043-as-crude-jumps-25-two-rallies-one-question',
+  '2026-07-24-oil-at-9992-and-gold-selling-off-the-market-is-splitting',
+  '2026-08-19-silver-drops-45-as-oil-climbs-the-premium-is-splitting',
+  '2026-09-07-war-trade-cracks-gold-falls-2960-while-comex-holds',
+  '2026-09-18-silver-surges-33-as-gold-holds-crude-retreats-from-its-own-story',
+  '2026-09-25-brent-jumps-to-105-while-gold-falls-the-market-is-confused',
+  '2026-10-28-fomc-night-and-brents-5-drop-reshape-every-indian-commodity-price',
+  '2026-11-13-henry-hub-jumps-4-cold-air-is-doing-what-opec-cannot',
+  '2026-11-27-wti-jumps-364-silver-surges-62-geopolitical-premium-rebuilds',
+  '2026-12-03-silver-surges-325-as-gold-breaks-1768-above-edition-158',
+]
+const WITHDRAWN_EDITIONS = ['edition-045', 'edition-057', 'edition-061', 'edition-065', 'edition-071', 'edition-089', 'edition-101', 'edition-109', 'edition-114', 'edition-135', 'edition-146', 'edition-155', 'edition-159']
+
 const nextConfig = {
   pageExtensions: ['js', 'jsx', 'ts', 'tsx', 'md', 'mdx'],
   experimental: {
@@ -104,6 +123,7 @@ const nextConfig = {
       // Broken "ay2026" slugs (slug-generator bug, capital M stripped from "May")
       { source: '/articles/:slug(.*ay2026.*)', destination: '/briefs', permanent: true },
       { source: '/briefs/:slug(.*ay2026.*)',   destination: '/briefs', permanent: true },
+      ...[...WITHDRAWN_BRIEFS, ...WITHDRAWN_EDITIONS].map(slug => ({ source: `/briefs/${slug}`, destination: '/briefs', permanent: false })),
       // Duplicate evening close briefs published for the same session (two
       // workflow runs minutes apart, 21 & 22 Sep 2026 — see
       // evening-close-brief.yml's checkout note). The first-published brief
