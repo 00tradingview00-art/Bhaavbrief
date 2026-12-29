@@ -55,6 +55,17 @@ export function cashfreeCheckoutMode(): 'sandbox' | 'production' {
     : 'sandbox'
 }
 
+/**
+ * Where the buyer comes back to after paying. The live site always uses its own
+ * address. In test-card mode it is the site the purchase started on: staging
+ * has the live address in NEXT_PUBLIC_SITE_URL, so test buyers were sent there.
+ */
+export function checkoutSite(requestUrl: string): string {
+  return cashfreeCheckoutMode() === 'production'
+    ? process.env.NEXT_PUBLIC_SITE_URL ?? 'https://bhaavbrief.in'
+    : new URL(requestUrl).origin
+}
+
 // Every subscription this site creates has an ID starting with this (see
 // app/api/cashfree/checkout). The Cashfree account can also deliver events for
 // subscriptions created elsewhere, and the webhook uses this to tell them apart.

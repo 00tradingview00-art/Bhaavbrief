@@ -3,6 +3,7 @@ import { auth, currentUser } from '@clerk/nextjs/server'
 import {
   SUBSCRIPTION_ID_PREFIX,
   cashfreeCheckoutMode,
+  checkoutSite,
   createCashfreeSubscription,
   type CreateSubscriptionParams,
 } from '@/lib/cashfree'
@@ -11,8 +12,6 @@ import { checkFixedWindowRateLimit } from '@/lib/rateLimit'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
-
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://bhaavbrief.in'
 
 function normalizePhone(raw: string): string | null {
   const digits = raw.replace(/\D/g, '')
@@ -72,7 +71,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     customerName: name.slice(0, 100),
     customerEmail: email,
     customerPhone: phone,
-    returnUrl: `${SITE}/pro/return`,
+    returnUrl: `${checkoutSite(req.url)}/pro/return`,
     clerkUserId: userId,
   }
 
