@@ -35,6 +35,7 @@ import { fetchEiaWeekly } from './lib/eiaWeekly.mjs'
 import {
   HAWK_SCAN_THRESHOLD, dayChangePct, detectMoves, newMoves, publishBlock, stampArticle, todaysArticles,
 } from './lib/flashMoves.mjs'
+import { WORLD_SYMBOLS, yahooChartUrl, parseWorldQuote } from './lib/worldQuotes.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.join(__dirname, '..')
@@ -447,33 +448,17 @@ async function fetchPrices() {
   }
 
   // COMEX / NYMEX futures via Yahoo Finance — gives us COMEX reference prices + % change
-  const yahooSyms = {
-    'GC=F': 'GC%3DF',   // COMEX Gold $/troy oz
-    'SI=F': 'SI%3DF',   // COMEX Silver $/troy oz
-    'CL=F': 'CL%3DF',   // NYMEX WTI Crude $/bbl
-    'HG=F': 'HG%3DF',   // COMEX Copper $/lb
-    'NG=F': 'NG%3DF',   // Henry Hub Nat Gas $/mmBtu
-    'BZ=F': 'BZ%3DF',   // Brent (ICE)
-  }
-
   const q = {}
   await Promise.all(
-    Object.entries(yahooSyms).map(async ([key, sym]) => {
+    Object.values(WORLD_SYMBOLS).map(async (symbol) => {
       try {
         const r = await fetch(
-          `https://query2.finance.yahoo.com/v8/finance/chart/${sym}?interval=1d&range=2d`,
+          yahooChartUrl(symbol),
           { headers: { 'User-Agent': 'Mozilla/5.0', Accept: 'application/json' }, signal: AbortSignal.timeout(8000) }
         )
         if (!r.ok) return
-        const meta = (await r.json())?.chart?.result?.[0]?.meta
-        if (!meta) return
-        const price = meta.regularMarketPrice
-        const prev  = meta.chartPreviousClose
-        if (price > 0 && prev > 0) {
-          const rawPct = ((price - prev) / prev) * 100
-          // Moves >12% are almost certainly bad data — zero them out
-          q[key] = { price, pct: Math.abs(rawPct) > 12 ? 0 : rawPct, prev }
-        }
+        const quote = parseWorldQuote((await r.json())?.chart?.result?.[0]?.meta)
+        if (quote) q[symbol] = { price: quote.price, pct: quote.changePct, prev: quote.prevClose }
       } catch {}
     })
   )

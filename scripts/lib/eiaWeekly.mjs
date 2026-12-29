@@ -6,14 +6,19 @@
  * and subtracting them published natural gas "draws" of 400–600 Bcf in weeks
  * when storage rose, and crude changes of 0.0M barrels.
  *
- * The series are the ones scripts/fetch-eia-data.mjs and lib/eia.ts use.
+ * scripts/fetch-eia-data.mjs and lib/eia.ts use the same series from here.
+ *
+ * Crude is asked for by its official series id and every row must carry that
+ * id. Until 29 Dec 2026 all three readers used process "SAE", which is total
+ * crude INCLUDING the government reserve: 685.6M barrels, -6.0M, in a week the
+ * headline commercial figure was 422.5M, -2.1M.
  */
 
 import { describeEiaError } from './eiaError.mjs'
 
-export const CRUDE_STOCKS = { // US crude stocks excluding the SPR, thousand barrels
+export const CRUDE_STOCKS = { // US commercial crude stocks, excluding the SPR, thousand barrels
   path: 'petroleum/stoc/wstk',
-  facets: { product: 'EPC0', duoarea: 'NUS', process: 'SAE' },
+  facets: { series: 'WCESTUS1' },
 }
 export const GAS_STORAGE = { // Lower 48 working gas in storage, Bcf
   path: 'natural-gas/stor/wkly',
@@ -24,13 +29,19 @@ const DAY_MS = 86_400_000
 // A week ending Friday is published 5 to 7 days later. Anything older is not news.
 const MAX_AGE_DAYS = 8
 
-export function eiaUrl(series, apiKey) {
+export function eiaUrl(series, apiKey, length = 2) {
   const params = new URLSearchParams({
     api_key: apiKey, frequency: 'weekly', 'data[0]': 'value',
-    'sort[0][column]': 'period', 'sort[0][direction]': 'desc', offset: '0', length: '2',
+    'sort[0][column]': 'period', 'sort[0][direction]': 'desc', offset: '0', length: String(length),
   })
   for (const [name, value] of Object.entries(series.facets)) params.append(`facets[${name}][]`, value)
   return `https://api.eia.gov/v2/${series.path}/data/?${params}`
+}
+
+/** The rows, or [] if any of them is not the commercial crude series. */
+export function commercialCrudeRows(rows) {
+  const ok = Array.isArray(rows) && rows.every((row) => row.series === CRUDE_STOCKS.facets.series)
+  return ok ? rows : []
 }
 
 /** Latest level and its change, or null unless the two rows are consecutive weeks. */
@@ -90,7 +101,7 @@ async function fetchRows(series, apiKey, fetchImpl) {
 
 export async function fetchEiaWeekly({ apiKey, last, now = new Date(), fetchImpl = fetch }) {
   try {
-    const crudeRows = await fetchRows(CRUDE_STOCKS, apiKey, fetchImpl)
+    const crudeRows = commercialCrudeRows(await fetchRows(CRUDE_STOCKS, apiKey, fetchImpl))
     let gasRows = []
     try {
       gasRows = await fetchRows(GAS_STORAGE, apiKey, fetchImpl)
