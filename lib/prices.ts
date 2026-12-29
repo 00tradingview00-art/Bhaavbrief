@@ -4,14 +4,14 @@
  * COMEX/reference price priority:
  *   1. Twelve Data  (XAU/USD, USD/INR) — free tier, 15-min cache
  *   2. Alpha Vantage (WTI, Brent, NatGas, Silver) — free tier, 6-hr cache, 25 calls/day
- *   3. Stooq CSV — free, no API key, COMEX/NYMEX futures
- *   4. Frankfurter ECB — USD/INR floor, always works
+ *   3. Frankfurter ECB — USD/INR floor, always works
  *
  * MCX prices: Kite Connect live quotes only. Shows 0 (unavailable) when Kite is down.
  */
 
 import { unstable_cache } from 'next/cache'
 import { resolveUsdinr } from '../scripts/lib/resolveUsdinr.mjs'
+import { WORLD_SYMBOLS, yahooChartUrl, parseWorldQuote } from '../scripts/lib/worldQuotes.mjs'
 import { KiteClient, type KiteQuote, type InstrumentInfo } from './kite'
 import { isMcxOpen, getSessionNote } from './tradingCalendar'
 import fs from 'fs'
@@ -177,75 +177,22 @@ const fetchAlphaVantageCached = unstable_cache(fetchAlphaVantage, ['av-prices-v2
 
 // ── Yahoo Finance v8 (primary COMEX/NYMEX source — no key, intraday) ──────────
 
-const YAHOO_COMEX = [
-  { key: 'GC=F',     sym: 'GC%3DF'     },  // COMEX Gold
-  { key: 'SI=F',     sym: 'SI%3DF'     },  // COMEX Silver
-  { key: 'CL=F',     sym: 'CL%3DF'     },  // WTI Crude
-  { key: 'BZ=F',     sym: 'BZ%3DF'     },  // Brent
-  { key: 'HG=F',     sym: 'HG%3DF'     },  // COMEX Copper
-  { key: 'NG=F',     sym: 'NG%3DF'     },  // Henry Hub
-  { key: 'USDINR=X', sym: 'USDINR%3DX' },  // USD/INR
-]
-
 async function fetchYahooComex(): Promise<Record<string, QuoteShape>> {
   const map: Record<string, QuoteShape> = {}
   await Promise.all(
-    YAHOO_COMEX.map(async ({ key, sym }) => {
+    Object.values(WORLD_SYMBOLS).map(async (symbol) => {
       try {
         const r = await fetch(
-          `https://query2.finance.yahoo.com/v8/finance/chart/${sym}?interval=1d&range=2d`,
+          yahooChartUrl(symbol),
           { headers: { 'User-Agent': 'Mozilla/5.0 BhaavBrief/2.0', Accept: 'application/json' }, signal: AbortSignal.timeout(9000), next: { revalidate: 900 } }
         )
         if (!r.ok) return
         const { chart } = await r.json()
-        const meta = chart?.result?.[0]?.meta
-        if (!meta) return
-        const price     = meta.regularMarketPrice    ?? 0
-        const prevClose = meta.chartPreviousClose    ?? 0
-        if (!(price > 0)) return
-        map[key] = {
-          regularMarketPrice:         price,
-          regularMarketChangePercent: prevClose > 0 ? ((price - prevClose) / prevClose) * 100 : 0,
-        }
-      } catch {}
-    })
-  )
-  return map
-}
-
-// ── Stooq (fallback — free CSV, no key, COMEX/NYMEX futures) ─────────────────
-
-async function fetchStooq(): Promise<Record<string, QuoteShape>> {
-  // Symbol,Date,Time,Open,High,Low,Close,Volume — Close at index 6
-  const stooqMap: Record<string, string> = {
-    'GC=F': 'gc.f',    // COMEX Gold $/troy oz
-    'SI=F': 'si.f',    // COMEX Silver $/troy oz
-    'CL=F': 'cl.f',    // NYMEX WTI Crude $/bbl
-    'HG=F': 'hg.f',    // COMEX Copper ¢/lb
-    'NG=F': 'ng.f',    // Henry Hub Nat Gas $/mmBtu
-  }
-  const map: Record<string, QuoteShape> = {}
-  await Promise.all(
-    Object.entries(stooqMap).map(async ([yfKey, sym]) => {
-      try {
-        const r = await fetch(
-          `https://stooq.com/q/l/?s=${sym}&f=sd2t2ohlcv&h&e=csv`,
-          { signal: AbortSignal.timeout(8000), next: { revalidate: 300 } }
-        )
-        if (!r.ok) return
-        const lines = (await r.text()).trim().split('\n')
-        if (lines.length < 2) return
-        const cols  = lines[1].split(',')
-        const close = parseFloat(cols[6])
-        const open  = parseFloat(cols[3])
-        if (!isNaN(close) && close > 0) {
-          // SI (silver) is quoted in ¢/troy oz on CME/Stooq; HG (copper) in ¢/lb
-          // Normalize both to $/unit so deriveFromYahoo formulas stay consistent
-          const divisor = (yfKey === 'SI=F' || yfKey === 'HG=F') ? 100 : 1
-          map[yfKey] = {
-            regularMarketPrice:         close / divisor,
-            regularMarketChangePercent: open  > 0 ? ((close - open) / open) * 100 : 0,
-          }
+        const quote = parseWorldQuote(chart?.result?.[0]?.meta)
+        if (!quote) return
+        map[symbol] = {
+          regularMarketPrice:         quote.price,
+          regularMarketChangePercent: quote.changePct,
         }
       } catch {}
     })
@@ -263,14 +210,6 @@ async function fetchComexPrices(): Promise<Record<string, QuoteShape>> {
   const tdMap = td.status === 'fulfilled' && td.value ? td.value : {}
   const avMap = av.status === 'fulfilled' ? av.value : {}
   const combined = { ...yahoo, ...avMap, ...tdMap }
-
-  // Last resort: Stooq for anything still missing
-  const allKeys = ['GC=F', 'SI=F', 'CL=F', 'BZ=F', 'HG=F', 'NG=F'] as const
-  const missing = allKeys.filter(k => !combined[k]?.regularMarketPrice)
-  if (missing.length > 0) {
-    const stooq = await fetchStooq()
-    for (const k of missing) { if (stooq[k]) combined[k] = stooq[k] }
-  }
 
   return combined
 }

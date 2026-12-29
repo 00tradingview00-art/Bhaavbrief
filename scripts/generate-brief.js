@@ -12,6 +12,7 @@ import { SEO_TITLE_MAX } from './lib/seo-title.js'
 import { upcomingEvents, formatUpcomingEventsBlock, eiaReleaseDaysBlock } from './lib/upcomingEvents.mjs'
 import { mcxNotYetTraded } from './lib/mcxPreOpen.mjs'
 import { buildLeadMoverBlock } from './lib/leadMover.mjs'
+import { withoutUnconfirmedMoves } from './lib/worldQuotes.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -77,7 +78,7 @@ function snapshotToPrices(snapshot) {
   // itself in prose — that manual arithmetic is what tripped the publish
   // gate's SEMANTIC-BLOCK check repeatedly (edition #72 attempts, 2026-07-27).
   const chg = (inst, dec = 0) =>
-    (inst?.price > 0 && inst?.prevClose > 0) ? (inst.price - inst.prevClose).toFixed(dec) : null
+    (inst?.price > 0 && inst?.prevClose > 0 && !inst.moveUnconfirmed) ? (inst.price - inst.prevClose).toFixed(dec) : null
 
   return {
     usdinr:      fmt(i.USDINR?.price,      2),
@@ -437,7 +438,7 @@ async function generate(prices, news, recentBriefs, snapshot) {
   // Snapshot block — raw JSON so the validator can cross-check every number.
   const snapshotBlock = snapshot ? `
 AUTHORITATIVE MARKET SNAPSHOT (JSON) — use ONLY these numbers, never recall prices from memory:
-${JSON.stringify(snapshot.instruments, null, 2)}
+${JSON.stringify(withoutUnconfirmedMoves(snapshot.instruments), null, 2)}
 
 Derived: ${JSON.stringify(snapshot.derived)}
 Snapshot as of: ${snapshot.generatedAtIST}

@@ -42,11 +42,12 @@ import {
 import { fetchIndianBasketCrude } from '../lib/indianBasketCrude.mjs'
 import { buildIndianBasketInstrument } from './lib/buildIndianBasketInstrument.mjs'
 import { resolveUsdinr } from './lib/resolveUsdinr.mjs'
+import { WORLD_SYMBOLS, yahooChartUrl, parseWorldQuote, unconfirmedWorldMoves } from './lib/worldQuotes.mjs'
 import { validateSnapshot } from './lib/snapshotSchema.mjs'
 import { appendDailySnapshot } from './lib/historicalStore.mjs'
 import { redisSetJSON } from './lib/redisClient.js'
 import { todayIST, isTradingHoliday } from './lib/holidays.js'
-import { tradingSessionDate } from './lib/mcxSession.js'
+import { isMcxOpen, tradingSessionDate } from './lib/mcxSession.js'
 import { getExpiredCoreInstruments } from './lib/instrumentExpiryCheck.mjs'
 import { decideStaleOutcome, isKiteAuthStatus } from './lib/kiteSession.mjs'
 
@@ -183,42 +184,30 @@ async function fetchKiteCurrencies() {
 
 // ── Yahoo Finance v8 — COMEX + USDINR ────────────────────────────────────────
 
-const YAHOO_SYMBOLS = [
-  { key: 'COMEX_GOLD',   sym: 'GC=F',      unit: 'USD/oz'   },
-  { key: 'COMEX_SILVER', sym: 'SI=F',      unit: 'USD/oz'   },
-  { key: 'WTI',          sym: 'CL=F',      unit: 'USD/bbl'  },
-  { key: 'BRENT',        sym: 'BZ=F',      unit: 'USD/bbl'  },
-  { key: 'HENRY_HUB',   sym: 'NG=F',      unit: 'USD/mmBtu'},
-  { key: 'COMEX_COPPER', sym: 'HG=F',      unit: 'USD/lb'   },
-  { key: 'USDINR',       sym: 'USDINR=X',  unit: 'INR'      },
-]
+const YAHOO_SYMBOLS = Object.entries(WORLD_SYMBOLS).map(([key, sym]) => ({ key, sym }))
 
-async function fetchYahooSymbol({ key, sym, unit }) {
+async function fetchYahooSymbol({ key, sym }) {
   try {
-    const encoded = sym.replace(/=/g, '%3D')
-    const r = await fetch(
-      `https://query2.finance.yahoo.com/v8/finance/chart/${encoded}?interval=1d&range=2d`,
-      {
-        headers: { 'User-Agent': 'Mozilla/5.0 BhaavBrief/2.0', Accept: 'application/json' },
-        signal: AbortSignal.timeout(9000),
-      }
-    )
+    const r = await fetch(yahooChartUrl(sym), {
+      headers: { 'User-Agent': 'Mozilla/5.0 BhaavBrief/2.0', Accept: 'application/json' },
+      signal: AbortSignal.timeout(9000),
+    })
     if (!r.ok) return null
     const { chart } = await r.json()
-    const meta = chart?.result?.[0]?.meta
-    if (!meta) return null
-    const price = meta.regularMarketPrice ?? 0
-    const prevClose = meta.chartPreviousClose ?? 0
-    if (!(price > 0)) return null
-    return {
-      key, unit,
-      price,
-      prevClose: prevClose > 0 ? prevClose : price,
-      changePct: prevClose > 0 ? ((price - prevClose) / prevClose) * 100 : 0,
-    }
+    const quote = parseWorldQuote(chart?.result?.[0]?.meta)
+    return quote && { key, ...quote }
   } catch {
     return null
   }
+}
+
+// Yahoo sometimes refuses all seven requests for a moment, which on its own is
+// enough stale prices to stop the brief.
+async function fetchYahooWithRetry(symbol) {
+  const first = await fetchYahooSymbol(symbol)
+  if (first) return first
+  await new Promise(resolve => setTimeout(resolve, 3000))
+  return fetchYahooSymbol(symbol)
 }
 
 // ── Frankfurter ECB — USDINR fallback ────────────────────────────────────────
@@ -267,7 +256,7 @@ async function main() {
     fetchKiteMCX(),
     fetchKiteCurrencies(),
     fetchIndianBasketCrude(),
-    ...YAHOO_SYMBOLS.map(fetchYahooSymbol),
+    ...YAHOO_SYMBOLS.map(fetchYahooWithRetry),
     fetchFrankfurterUSDINR(),
   ])
   const frankfurterUSDINR = yahooResults[yahooResults.length - 1]  // last item
@@ -326,6 +315,7 @@ async function main() {
         prevClose: roundTo(data.prevClose, 2),
         changePct: roundTo(data.changePct, 4),
         unit,
+        ...(data.contract ? { contract: data.contract } : {}),
         ...(data.stale ? { stale: true } : {}),
       }
     }
@@ -458,6 +448,16 @@ async function main() {
   const warnings = []
   const wedgeWarning = checkParityWedge(mcxComexGoldSpreadPct, mcxComexSilverSpreadPct, WEDGE_DELTA_TOLERANCE_PTS)
   if (wedgeWarning) warnings.push(wedgeWarning)
+
+  if (isMcxOpen()) {
+    for (const { key, mcxKey, worldPct, mcxPct } of unconfirmedWorldMoves(instruments)) {
+      instruments[key].moveUnconfirmed = true
+      warnings.push({
+        type: 'WORLD_MOVE_UNCONFIRMED',
+        detail: `${key} ${worldPct}% vs ${mcxKey} ${mcxPct}%. One feed is likely wrong, so the ${key} move must not be published.`,
+      })
+    }
+  }
 
   // IST timestamp
   const now = new Date()

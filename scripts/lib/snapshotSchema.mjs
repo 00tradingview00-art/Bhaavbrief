@@ -19,6 +19,10 @@ const instrumentSchema = z.object({
   changePct: z.number().finite(),
   unit: z.string().min(1),
   stale: z.boolean().optional(),
+  // Exact contract month a world price belongs to, e.g. "Natural Gas Feb 27".
+  contract: z.string().optional(),
+  // Set when MCX does not support this world move (scripts/lib/worldQuotes.mjs).
+  moveUnconfirmed: z.boolean().optional(),
 })
 
 const snapshotSchema = z.object({
