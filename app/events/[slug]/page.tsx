@@ -9,9 +9,11 @@ import CopyLinkButton from '@/components/CopyLinkButton'
 import { safeJsonLd } from '@/lib/seo'
 import { ogImageUrl } from '@/lib/ogUrl'
 
-export const dynamicParams = true
-// P-03: without this, a slug rendered on-demand (dynamicParams path) caches
-// forever with no revalidate timer. HOURLY tier (config/revalidate.mjs).
+// Event pages only arrive with a deploy, so every real one is built then. With
+// none published, rendering an unknown address on request failed with a 500
+// (the layout's uncached price read) instead of "not found".
+export const dynamicParams = false
+// HOURLY tier (config/revalidate.mjs).
 export const revalidate = 3600
 
 interface Props {
