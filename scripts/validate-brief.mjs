@@ -21,6 +21,7 @@ import { checkDutyFacts, loadDutyConstants } from "./lib/dutyFactsCheck.mjs";
 import { appendGateLogEntry } from "./lib/gateLog.mjs";
 import { classifySemanticIssue } from "./lib/semanticDemote.mjs";
 import { checkStaleInstruments } from "./lib/staleInstrumentCheck.mjs";
+import { checkUnconfirmedMoves } from "./lib/worldQuotes.mjs";
 import { briefExcerptForSemanticCheck } from "./lib/briefExcerpt.mjs";
 import { readabilityWarnings } from "./lib/readabilityCheck.mjs";
 
@@ -338,6 +339,13 @@ try {
   }
 } catch (e) {
   pushInternalError(`stale instrument check threw: ${e.message}`);
+}
+
+// 7b. World moves MCX does not support (contract-change jumps, bad feed).
+try {
+  issues.push(...checkUnconfirmedMoves(brief, snapshot.instruments));
+} catch (e) {
+  pushInternalError(`unconfirmed move check threw: ${e.message}`);
 }
 
 // 8. Price Bridge foot (G-04): the "## Price Bridge" table's Global/FX/MCX

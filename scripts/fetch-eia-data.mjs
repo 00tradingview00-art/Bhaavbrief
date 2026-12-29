@@ -21,6 +21,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { describeEiaError } from './lib/eiaError.mjs'
+import { CRUDE_STOCKS, commercialCrudeRows } from './lib/eiaWeekly.mjs'
 
 // Load .env.local for standalone/local runs — CI sets EIA_API_KEY directly.
 const envFile = path.join(process.cwd(), '.env.local')
@@ -87,19 +88,16 @@ async function fetchNaturalGasStorage() {
 }
 
 async function fetchPetroleumStatus() {
-  // Same query lib/eia.ts already uses in production for the homepage EIACard.
-  const rows = await fetchSeries('https://api.eia.gov/v2/petroleum/stoc/wstk/data/', {
+  const rows = commercialCrudeRows(await fetchSeries('https://api.eia.gov/v2/petroleum/stoc/wstk/data/', {
     frequency: 'weekly',
     'data[0]': 'value',
-    'facets[product][]': 'EPC0',
-    'facets[duoarea][]': 'NUS',
-    'facets[process][]': 'SAE',
+    'facets[series][]': CRUDE_STOCKS.facets.series,
     'sort[0][column]': 'period',
     'sort[0][direction]': 'desc',
     offset: '0',
     length: String(HISTORY_ROWS + 1),
-  })
-  if (rows.length < 2) throw new Error('Not enough petroleum stock rows returned')
+  }))
+  if (rows.length < 2) throw new Error('Not enough commercial crude stock rows returned')
   const recentValues = weeklyChanges(rows, v => Math.round((v / 1000) * 10) / 10)
   return {
     latest: { value: recentValues[0].value, unit: 'million barrels', as_of_period: `week ending ${recentValues[0].period}` },

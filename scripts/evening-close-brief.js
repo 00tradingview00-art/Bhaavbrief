@@ -107,45 +107,21 @@ async function fetchKitePrices(instruments) {
   } catch (e) { console.warn(`  Kite failed: ${e.message}`); return null }
 }
 
-// ── Fetch current COMEX prices — snapshot first, stooq fallback ──────────────
-async function fetchComexCurrentSession(snapshot) {
-  // Primary: read from fresh snapshot (single source of truth)
-  if (snapshot) {
-    const i = snapshot.instruments
-    const results = {}
-    if (i.COMEX_GOLD?.price   > 0) results.gold   = { label: 'COMEX Gold',    unit: '$/oz',    price: i.COMEX_GOLD.price,   pct: i.COMEX_GOLD.changePct   ?? 0 }
-    if (i.COMEX_SILVER?.price > 0) results.silver  = { label: 'COMEX Silver',  unit: '$/oz',    price: i.COMEX_SILVER.price, pct: i.COMEX_SILVER.changePct ?? 0 }
-    if (i.WTI?.price          > 0) results.crude   = { label: 'WTI Crude',     unit: '$/bbl',   price: i.WTI.price,           pct: i.WTI.changePct           ?? 0 }
-    if (i.HENRY_HUB?.price    > 0) results.natgas  = { label: 'Henry Hub Gas', unit: '$/mmBtu', price: i.HENRY_HUB.price,    pct: i.HENRY_HUB.changePct    ?? 0 }
-    if (Object.keys(results).length >= 2) {
-      console.log('  COMEX: from snapshot')
-      return results
-    }
-  }
-
-  // Fallback: stooq CSV (no API key, but not the canonical source)
-  console.log('  COMEX: stooq fallback (snapshot unavailable or stale)')
-  const stooqMap = {
-    gold:   { sym: 'gc.f',    label: 'COMEX Gold',   unit: '$/oz',    div: 1   },
-    silver: { sym: 'si.f',    label: 'COMEX Silver',  unit: '$/oz',    div: 100 },
-    crude:  { sym: 'cl.f',    label: 'WTI Crude',     unit: '$/bbl',   div: 1   },
-    natgas: { sym: 'ng.f',    label: 'Henry Hub Gas', unit: '$/mmBtu', div: 1   },
+// ── Current COMEX prices — snapshot only ─────────────────────────────────────
+// No second source here: the old one measured the move from the day's open.
+function comexFromSnapshot(snapshot) {
+  const rows = {
+    gold:   ['COMEX_GOLD',   'COMEX Gold',    '$/oz'],
+    silver: ['COMEX_SILVER', 'COMEX Silver',  '$/oz'],
+    crude:  ['WTI',          'WTI Crude',     '$/bbl'],
+    natgas: ['HENRY_HUB',    'Henry Hub Gas', '$/mmBtu'],
   }
   const results = {}
-  await Promise.all(Object.entries(stooqMap).map(async ([key, { sym, label, unit, div }]) => {
-    try {
-      const r = await fetch(`https://stooq.com/q/l/?s=${sym}&f=sd2t2ohlcv&h&e=csv`, { signal: AbortSignal.timeout(6000) })
-      if (!r.ok) return
-      const lines = (await r.text()).trim().split('\n')
-      if (lines.length < 2) return
-      const cols  = lines[1].split(',')
-      const open  = parseFloat(cols[3]) / div
-      const close = parseFloat(cols[6]) / div
-      if (!isNaN(close) && close > 0) {
-        results[key] = { label, unit, price: close, pct: open > 0 ? ((close - open) / open) * 100 : 0 }
-      }
-    } catch {}
-  }))
+  for (const [key, [instrument, label, unit]] of Object.entries(rows)) {
+    const inst = snapshot?.instruments?.[instrument]
+    if (!(inst?.price > 0)) continue
+    results[key] = { label, unit, price: inst.price, pct: inst.moveUnconfirmed || inst.stale ? null : inst.changePct }
+  }
   return results
 }
 
@@ -229,7 +205,7 @@ async function generateCloseBrief({ session, kitePrices, comex, usdinr, narrativ
 
   const mcxBlock   = buildDayMoverSummary(kitePrices)
   const comexBlock = Object.values(comex).filter(c => c.price > 0)
-    .map(c => `  ${c.label}: ${c.price.toFixed(2)} ${c.unit}  (${c.pct >= 0 ? '+' : ''}${c.pct.toFixed(2)}% today)`)
+    .map(c => `  ${c.label}: ${c.price.toFixed(2)} ${c.unit}  (${c.pct == null ? 'move not available, do not state one' : `${c.pct >= 0 ? '+' : ''}${c.pct.toFixed(2)}% today`})`)
     .join('\n')
 
   const todayNarrative = todayArticles.length > 0
@@ -401,7 +377,7 @@ async function main() {
   console.log('Fetching MCX close prices and COMEX current session...')
   const [kitePrices, comex, usdinr] = await Promise.all([
     fetchKitePrices(instruments),
-    fetchComexCurrentSession(snapshot),
+    comexFromSnapshot(snapshot),
     fetchUSDINR(snapshot),
   ])
 

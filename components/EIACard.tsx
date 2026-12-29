@@ -195,13 +195,13 @@ export default function EIACard({ initialData }: { initialData?: EIAResponse }) 
             }}>
               {draw ? '−' : '+'}{Math.abs(data.changeM).toFixed(1)}M
               <span style={{ fontSize: 10, color: 'var(--ink-4)', fontWeight: 400, marginLeft: 4 }}>
-                bbls this week
+                bbls in the week
               </span>
             </div>
 
             {/* Total stocks */}
             <div style={{ fontFamily: 'var(--font-sans)', fontSize: 10, color: 'var(--ink-3)', marginBottom: 2 }}>
-              Total: {data.stocksM.toFixed(0)}M bbls
+              Commercial stocks: {data.stocksM.toFixed(1)}M bbls (government reserve not included)
             </div>
 
             {/* Plain-language context */}

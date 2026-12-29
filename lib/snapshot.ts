@@ -39,6 +39,8 @@ export interface SnapshotInstrument {
   // the date the figure is *for* (PPAC's own reporting lag), not this
   // snapshot's generatedAt. Absent on every live-quote instrument.
   asOfDate?: string
+  contract?: string          // world prices: exact contract month
+  moveUnconfirmed?: boolean  // MCX does not support this world move
 }
 
 export interface Snapshot {

@@ -166,12 +166,11 @@ for (const event of ruleBasedEvents) {
     // events, and cftc_cot_report for the commodities CFTC actually covers
     // — see scripts/fetch-eia-data.mjs / scripts/fetch-cftc-data.mjs).
     // recent_values is keyed by commodity since one event (e.g. COT) can
-    // cover several with genuinely different series. occurrences[] and
-    // recentValuesForCommodity[] are both ordered most-recent-first on the
-    // same weekly cadence.
+    // cover several with genuinely different series. Paired by date, so a series
+    // that has fallen behind loses pairs instead of matching wrong weeks.
     const recentValuesForCommodity = event.recent_values?.[commodity]
     if (recentValuesForCommodity?.length > 0) {
-      const { pairedValues, pairedMoves } = pairOccurrencesWithValues(rawMoves, recentValuesForCommodity)
+      const { pairedValues, pairedMoves } = pairOccurrencesWithValues(rawMoves, recentValuesForCommodity, occurrences)
       const split = splitMovesBySurprise(pairedValues, pairedMoves)
       if (split && (split.aboveAvg || split.belowAvg)) {
         stats[event.id][commodity].surpriseSplit = split
