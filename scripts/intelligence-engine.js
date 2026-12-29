@@ -8,10 +8,10 @@
  *   Override: Price move >2% publishes regardless of supporting signal
  *
  * FLOW:
- *   1. Load state (last prices, last circulars seen)
+ *   1. Load state (last circulars, EIA period and headlines seen)
  *   2. Fetch current prices — Kite MCX (live) with Yahoo Finance COMEX reference
  *   3. Build cross-asset market narrative (what's the dominant theme right now?)
- *   4. Detect moves vs last 15 min state
+ *   4. Detect each contract's move from its own previous close (lib/flashMoves.mjs)
  *   5. Scrape govt agencies for new circulars
  *   6. Check EIA data (Wednesdays)
  *   7. Evaluate trigger conditions
@@ -32,6 +32,9 @@ import { escapeBareLessThan } from './lib/mdxSafe.mjs'
 import { redisCommand, redisSetJSON } from './lib/redisClient.js'
 import { checkDutyFacts, loadDutyConstants } from './lib/dutyFactsCheck.mjs'
 import { fetchEiaWeekly } from './lib/eiaWeekly.mjs'
+import {
+  HAWK_SCAN_THRESHOLD, dayChangePct, detectMoves, newMoves, publishBlock, stampArticle, todaysArticles,
+} from './lib/flashMoves.mjs'
 import { WORLD_SYMBOLS, yahooChartUrl, parseWorldQuote } from './lib/worldQuotes.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -217,11 +220,7 @@ Price mechanism: ${commodityCtx.india_price_mechanism ?? ''}`)
 }
 
 // ── Constants ─────────────────────────────────────────────────────────────────
-const MOVE_THRESHOLD        = 1.0   // % — detection threshold (not trigger)
-const MOVE_THRESHOLD_HARD   = 2.0   // % — triggers article (live Kite only)
-const HAWK_SCAN_THRESHOLD   = 3.0   // % — triggers Hawk-Scan (highest urgency)
-const MAX_ARTICLES_PER_DAY  = 4     // hard daily cap — quality over quantity
-const MIN_MINUTES_BETWEEN   = 90    // minimum gap between any two articles
+// Move thresholds and publishing limits live in lib/flashMoves.mjs.
 
 // ── News Source Whitelist ─────────────────────────────────────────────────────
 // Only these publishers can trigger regulatory or geo articles.
@@ -299,7 +298,7 @@ async function fetchKiteMCX() {
     })
     if (!res.ok) { console.warn(`  Kite quote ${res.status}`); return null }
     const { data } = await res.json()
-    const out = {}
+    const out = { dayPct: {} }
     for (const key of keys) {
       const sym = instruments[key]?.symbol
       const q   = data?.[`MCX:${sym}`]
@@ -308,8 +307,9 @@ async function fetchKiteMCX() {
       const prevClose = q.ohlc?.close ?? 0
       if (ltp != null) out[key] = ltp
       if (prevClose > 0 && ltp != null) out[`${key}Pct`] = ((ltp - prevClose) / prevClose) * 100
+      out.dayPct[key] = dayChangePct(q)
     }
-    return Object.keys(out).length > 2 ? out : null
+    return Object.keys(out).length > 3 ? out : null
   } catch (e) { console.warn(`  Kite failed: ${e.message}`); return null }
 }
 
@@ -386,13 +386,10 @@ const SESSION_FOCUS = {
 const ENGINE_STATE_REDIS_KEY = 'engine-state:latest'
 
 const DEFAULT_STATE = {
-  lastPrices: {},
   lastChecked: null,
   lastCirculars: { sebi: null, mcx: null, rbi: null, ppac: null },
   lastEia: { period: null, value: null },
   lastGeoNews: {},
-  articlesToday: [],
-  lastArticleAt: null,
 }
 
 async function loadState() {
@@ -492,7 +489,9 @@ async function fetchPrices() {
     crudePct:  q['CL=F']?.pct  ?? 0,
     copperPct: q['HG=F']?.pct  ?? 0,
     gasPct:    q['NG=F']?.pct  ?? 0,
-    usdPct:    0,
+    // Each MCX contract's own move today — the only % that can trigger an
+    // article. The *Pct fields above start as COMEX moves, so they must not.
+    mcxDayPct: {},
     priceSource: 'comex-only',
   }
 
@@ -506,6 +505,7 @@ async function fetchPrices() {
     if (kite.crude  != null) { derived.mcxCrude  = kite.crude;  if (kite.crudePct  != null) derived.crudePct  = kite.crudePct  }
     if (kite.copper != null) { derived.mcxCopper = kite.copper; if (kite.copperPct != null) derived.copperPct = kite.copperPct }
     if (kite.natgas != null) { derived.mcxNatGas = kite.natgas; if (kite.natgasPct != null) derived.gasPct    = kite.natgasPct }
+    derived.mcxDayPct   = kite.dayPct
     derived.priceSource = 'kite-live'
     saveMCXCache(derived)
   } else {
@@ -524,42 +524,7 @@ async function fetchPrices() {
   return derived
 }
 
-// ── 3. Detect Price Moves vs Last State ───────────────────────────────────────
-function detectMoves(current, lastPrices) {
-  const moves = []
-
-  const pairs = [
-    { key: 'gold',   curr: current.mcxGold,   label: 'MCX Gold',    pct: current.goldPct,   unit: '₹', per: '/10g'   },
-    { key: 'silver', curr: current.mcxSilver,  label: 'MCX Silver',  pct: current.silverPct, unit: '₹', per: '/kg'    },
-    { key: 'crude',  curr: current.mcxCrude,   label: 'MCX Crude',   pct: current.crudePct,  unit: '₹', per: '/bbl'   },
-    { key: 'copper', curr: current.mcxCopper,  label: 'MCX Copper',  pct: current.copperPct, unit: '₹', per: '/kg'    },
-    { key: 'natgas', curr: current.mcxNatGas,  label: 'MCX Nat Gas', pct: current.gasPct,    unit: '₹', per: '/mmBtu' },
-    { key: 'usdinr', curr: current.usdinr,     label: 'USD/INR',     pct: current.usdPct,    unit: '₹', per: ''       },
-  ]
-
-  for (const { key, curr, label, pct, unit, per } of pairs) {
-    if (!curr || curr === 0) continue
-
-    // Use 15-min delta vs last state when available; fall back to session %
-    const stateKey  = key === 'natgas' ? 'natgas' : key
-    const lastPrice = lastPrices?.[stateKey]
-    const deltaPct  = (lastPrice && lastPrice > 0)
-      ? ((curr - lastPrice) / lastPrice) * 100
-      : pct
-
-    const absPct = Math.abs(deltaPct)
-    if (absPct >= MOVE_THRESHOLD) {
-      moves.push({
-        key, label, price: curr, pct: deltaPct, absPct, unit, per,
-        isHard: absPct >= MOVE_THRESHOLD_HARD,
-        direction: deltaPct > 0 ? 'surged' : 'fell',
-        directionShort: deltaPct > 0 ? '▲' : '▼',
-      })
-    }
-  }
-
-  return moves.sort((a, b) => b.absPct - a.absPct)
-}
+// ── 3. Price moves: detectMoves() in lib/flashMoves.mjs ───────────────────────
 
 // ── 4. Govt Circular Monitor ──────────────────────────────────────────────────
 /**
@@ -787,7 +752,7 @@ async function generateHawkScan({ moves, eia, prices, technicalLevels, geoEvents
 
   // Determine hawk trigger type for context
   const hawkTrigger = moves[0]?.absPct >= HAWK_SCAN_THRESHOLD
-    ? `PRICE MOVE: ${moves[0].label} has moved ${moves[0].absPct.toFixed(2)}% — above the 3% Hawk-Scan threshold`
+    ? `PRICE MOVE: ${moves[0].label} has moved ${moves[0].absPct.toFixed(2)}% from its previous close — above the 3% Hawk-Scan threshold`
     : eia?.isSignificant
     ? `EIA SIGNIFICANT: US crude ${eia.direction} of ${Math.abs(eia.changeBarrels / 1_000_000).toFixed(1)}M barrels — market-moving inventory data`
     : `EXTREME EVENT — multiple signals converging`
@@ -816,7 +781,7 @@ TIME: ${timeStr} IST, ${dateStr}
 HAWK TRIGGER: ${hawkTrigger}
 ${timeFactsFor(todayIST())}
 
-PRICE MOVES:
+PRICE MOVES (today, from the previous close):
 ${moveBlock}
 
 CURRENT PRICES [${dataLabel}, USD/INR ₹${prices.usdinr?.toFixed(2)}]:
@@ -974,7 +939,7 @@ TRIGGERED AT: ${timeStr} IST, ${dateStr}
 SESSION: ${session.toUpperCase()} — ${SESSION_FOCUS[session]}
 ${timeFactsFor(todayIST())}
 
-WHAT FIRED THIS ARTICLE:
+WHAT FIRED THIS ARTICLE (moves today, from the previous close):
 ${moveBlock}
 
 MCX PRICES [${prices.priceSource === 'kite-live' ? 'LIVE MCX' : 'ESTIMATED'}, USD/INR ₹${prices.usdinr?.toFixed(2)}]:
@@ -1265,7 +1230,7 @@ function applyBodyBold(mdx) {
 }
 
 // ── 8. Save Article as MDX ────────────────────────────────────────────────────
-function saveArticle(mdx) {
+function saveArticle(mdx, move) {
   if (!fs.existsSync(ARTICLES_DIR)) fs.mkdirSync(ARTICLES_DIR, { recursive: true })
 
   const slugMatch  = mdx.match(/^slug:\s*"?([^"\n]+)"?/m)
@@ -1306,7 +1271,13 @@ function saveArticle(mdx) {
       .replace(/^(time:\s*"[^"]*?)(\s*ist)+(")/im, '$1$3')
       .trim()
   ))
-  fs.writeFileSync(filepath, cleanMdx, 'utf8')
+  const stamped = stampArticle(cleanMdx, { move })
+  if (stamped === cleanMdx) {
+    // Without the stamp the daily limits can't see this article.
+    console.error('No front matter to stamp — article suppressed')
+    return null
+  }
+  fs.writeFileSync(filepath, stamped, 'utf8')
 
   const title = titleMatch?.[1] ?? 'Market Update'
   fs.writeFileSync(TITLE_FILE, title, 'utf8')
@@ -1470,27 +1441,13 @@ async function processResearchQueue() {
 }
 
 // ── 8. Throttle Check ─────────────────────────────────────────────────────────
-function canPublish(state) {
-  const today = new Date().toISOString().split('T')[0]
-
-  if (!state.articlesToday || !state.articlesToday[0]?.startsWith(today)) {
-    state.articlesToday = []
-  }
-
-  if (state.articlesToday.length >= MAX_ARTICLES_PER_DAY) {
-    console.log(`Daily cap reached (${MAX_ARTICLES_PER_DAY} articles)`)
-    return false
-  }
-
-  if (state.lastArticleAt) {
-    const minsSince = (Date.now() - new Date(state.lastArticleAt).getTime()) / 60000
-    if (minsSince < MIN_MINUTES_BETWEEN) {
-      console.log(`Too soon since last article (${minsSince.toFixed(1)} min ago, min: ${MIN_MINUTES_BETWEEN})`)
-      return false
-    }
-  }
-
-  return true
+// Read from the published articles, never from Redis: see lib/flashMoves.mjs.
+// File names start with the UTC date, so today's (IST) are under today or yesterday.
+function loadTodaysArticles(now = new Date()) {
+  if (!fs.existsSync(ARTICLES_DIR)) return []
+  const days = [0, 1].map(d => new Date(now.getTime() - d * 86_400_000).toISOString().slice(0, 10))
+  const files = fs.readdirSync(ARTICLES_DIR).filter(f => days.some(d => f.startsWith(d)))
+  return todaysArticles(files.map(f => fs.readFileSync(path.join(ARTICLES_DIR, f), 'utf8')), now)
 }
 
 // ── Main ──────────────────────────────────────────────────────────────────────
@@ -1519,32 +1476,22 @@ async function main() {
   const state = await loadState()
 
   if (!state.lastChecked) {
-    console.log('First run — seeding prices, no articles triggered')
-    const prices = await fetchPrices()
-    if (prices && prices.priceSource === 'kite-live') {
-      state.lastPrices = {
-        gold: prices.mcxGold, silver: prices.mcxSilver, crude: prices.mcxCrude,
-        copper: prices.mcxCopper, natgas: prices.mcxNatGas, usdinr: prices.usdinr,
-      }
-    }
+    console.log('First run — no articles triggered')
+    await fetchPrices()  // refreshes data/mcx-last-prices.json
     state.lastChecked = new Date().toISOString()
     saveState(state)
     await saveStateToRedis(state)
-    console.log('Prices seeded. Engine will trigger articles on next run.')
+    console.log('State created. Engine will trigger articles on next run.')
     return
   }
 
-  if (!canPublish(state)) {
-    // Still fetch + track prices during throttle so 15-min deltas stay accurate
+  const articlesToday = loadTodaysArticles()
+  const blocked = publishBlock(articlesToday)
+  if (blocked) {
+    console.log(blocked)
+    // Still fetch prices: this refreshes data/mcx-last-prices.json
     const throttledPrices = await fetchPrices()
-    if (throttledPrices && throttledPrices.priceSource === 'kite-live') {
-      state.lastPrices = {
-        gold: throttledPrices.mcxGold, silver: throttledPrices.mcxSilver,
-        crude: throttledPrices.mcxCrude, copper: throttledPrices.mcxCopper,
-        natgas: throttledPrices.mcxNatGas, usdinr: throttledPrices.usdinr,
-      }
-      state.lastChecked = new Date().toISOString()
-    }
+    if (throttledPrices?.priceSource === 'kite-live') state.lastChecked = new Date().toISOString()
     saveState(state)
     await saveStateToRedis(state)
     return
@@ -1574,33 +1521,16 @@ async function main() {
   }
 
   // Detect moves and build market narrative
-  const allMoves   = detectMoves(prices, state.lastPrices)
+  const allMoves   = detectMoves(prices)
   const narrative  = buildMarketNarrative(prices)
   const session    = getMarketSession()
+  const moves      = newMoves(allMoves, articlesToday)
 
-  // Per-commodity cooldown: suppress a move if we already wrote about it within 6h
-  // (hawk-scan level moves always override the cooldown)
-  const COMMODITY_COOLDOWN_HOURS = 6
-  const nowMs = Date.now()
-  const moves = allMoves.filter(m => {
-    if (m.absPct >= HAWK_SCAN_THRESHOLD) return true
-    const lastAt = state.lastCoveredAt?.[m.key]
-    if (!lastAt) return true
-    return (nowMs - new Date(lastAt).getTime()) / 3_600_000 >= COMMODITY_COOLDOWN_HOURS
-  })
-
-  // Only update lastPrices from live Kite data — prevents clobbering with zeros
-  if (prices.priceSource === 'kite-live') {
-    state.lastPrices = {
-      gold: prices.mcxGold, silver: prices.mcxSilver, crude: prices.mcxCrude,
-      copper: prices.mcxCopper, natgas: prices.mcxNatGas, usdinr: prices.usdinr,
-    }
-  }
   state.lastChecked = new Date().toISOString()
 
   console.log(`Price source: ${prices.priceSource} | Session: ${session}`)
   console.log(`Market narrative: ${narrative}`)
-  console.log(`Price moves (after cooldown): ${moves.length} / ${allMoves.length} total`)
+  console.log(`Price moves (not yet written about today): ${moves.length} / ${allMoves.length} total`)
   moves.forEach(m => console.log(`  ${m.label}: ${m.pct.toFixed(2)}% → ₹${m.price.toFixed(0)}`))
   console.log(`New circulars: ${newCirculars.length}`)
   newCirculars.forEach(c => console.log(`  [${c.source}] ${c.title.slice(0, 60)}`))
@@ -1713,7 +1643,7 @@ async function main() {
     ratioWarnings.forEach(w => console.warn(`  ⚠ ${w}`))
   }
 
-  const result = saveArticle(mdx)
+  const result = saveArticle(mdx, moves[0])
   if (!result) {
     saveState(state)
     await saveStateToRedis(state)
@@ -1752,17 +1682,6 @@ async function main() {
       console.warn('Event result page publish failed (non-fatal):', e.message)
     }
   }
-
-  state.articlesToday = state.articlesToday ?? []
-  state.articlesToday.push(`${today}/${result.slug}`)
-  state.lastArticleAt = new Date().toISOString()
-
-  // Record cooldown only for the commodity that actually triggered this article
-  state.lastCoveredAt = state.lastCoveredAt ?? {}
-  const triggeringKey = moves.find(m => m.absPct >= HAWK_SCAN_THRESHOLD)?.key
-                     ?? moves.find(m => m.absPct >= MOVE_THRESHOLD_HARD)?.key
-                     ?? moves[0]?.key
-  if (triggeringKey) state.lastCoveredAt[triggeringKey] = state.lastArticleAt
 
   saveState(state)
   await saveStateToRedis(state)
