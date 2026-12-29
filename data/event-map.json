@@ -401,7 +401,7 @@
       "source_url": "https://www.cpc.ncep.noaa.gov/",
       "frequency": "daily",
       "cadence_type": "rule_based",
-      "next_release_utc": "2026-12-28T20:00:00.000Z",
+      "next_release_utc": "2026-12-29T20:00:00.000Z",
       "affected_contracts": [
         "natgas"
       ],
