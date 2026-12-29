@@ -5,6 +5,8 @@
  * The /api/eia route uses the same logic for client-side refreshes.
  */
 
+import { CRUDE_STOCKS, commercialCrudeRows, eiaUrl } from '../scripts/lib/eiaWeekly.mjs'
+
 export interface EIAWeek {
   period:    string
   stocksM:   number
@@ -33,7 +35,9 @@ export function isEIAData(r: EIAResponse | null): r is EIAData {
   return r !== null && !('error' in r)
 }
 
-const EIA_URL = 'https://api.eia.gov/v2/petroleum/stoc/wstk/data/'
+// A week ending Friday is replaced 12 to 14 days later. Past that we have
+// missed a report, and the card must not call the old one current.
+const MAX_AGE_DAYS = 14
 
 export async function loadEIA(): Promise<EIAResponse> {
   const now = new Date().toISOString()
@@ -41,20 +45,7 @@ export async function loadEIA(): Promise<EIAResponse> {
   if (!key) return { error: 'no_key', updatedAt: now }
 
   try {
-    const params = new URLSearchParams({
-      api_key:               key,
-      frequency:             'weekly',
-      'data[0]':             'value',
-      'facets[product][]':   'EPC0',
-      'facets[duoarea][]':   'NUS',
-      'facets[process][]':   'SAE',
-      'sort[0][column]':     'period',
-      'sort[0][direction]':  'desc',
-      offset:                '0',
-      length:                '9',
-    })
-
-    const res = await fetch(`${EIA_URL}?${params}`, {
+    const res = await fetch(eiaUrl(CRUDE_STOCKS, key, 9), {
       signal: AbortSignal.timeout(10000),
       next: { revalidate: 3600 },
     })
@@ -62,8 +53,11 @@ export async function loadEIA(): Promise<EIAResponse> {
     if (!res.ok) return { error: 'api_down', updatedAt: now }
 
     const json = await res.json()
-    const rows: Array<{ period: string; value: number }> = json?.response?.data ?? []
+    const rows = (commercialCrudeRows(json?.response?.data) as Array<{ period: string; value: number | string }>)
+      .map(row => ({ period: row.period, value: Number(row.value) }))
     if (rows.length < 2) return { error: 'no_data', updatedAt: now }
+    const ageDays = (Date.parse(now) - Date.parse(rows[0].period)) / 86_400_000
+    if (!(ageDays <= MAX_AGE_DAYS)) return { error: 'no_data', updatedAt: now }
 
     const changeKb = rows[0].value - rows[1].value
     const changeM  = changeKb / 1000

@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest'
-import { CRUDE_STOCKS, GAS_STORAGE, eiaUrl, weeklyChange, buildEiaResult, fetchEiaWeekly } from './eiaWeekly.mjs'
+import { CRUDE_STOCKS, GAS_STORAGE, eiaUrl, commercialCrudeRows, weeklyChange, buildEiaResult, fetchEiaWeekly } from './eiaWeekly.mjs'
 
 // EIA's published levels for the weeks ending 4 and 11 December 2026.
-const CRUDE_ROWS = [{ period: '2026-12-11', value: '422481' }, { period: '2026-12-04', value: '424555' }]
+const CRUDE_ROWS = [{ period: '2026-12-11', value: '422481', series: 'WCESTUS1' }, { period: '2026-12-04', value: '424555', series: 'WCESTUS1' }]
 const GAS_ROWS = [{ period: '2026-12-11', value: '3756' }, { period: '2026-12-04', value: '3811' }]
 const NOW = new Date('2026-12-17T16:00:00Z')
 
@@ -11,7 +11,7 @@ describe('EIA weekly changes', () => {
     const gas = decodeURIComponent(eiaUrl(GAS_STORAGE, 'k'))
     for (const facet of ['facets[duoarea][]=R48', 'facets[product][]=EPG0', 'facets[process][]=SWO']) expect(gas).toContain(facet)
     const crude = decodeURIComponent(eiaUrl(CRUDE_STOCKS, 'k'))
-    for (const facet of ['petroleum/stoc/wstk', 'facets[duoarea][]=NUS', 'facets[product][]=EPC0']) expect(crude).toContain(facet)
+    for (const facet of ['petroleum/stoc/wstk', 'facets[series][]=WCESTUS1']) expect(crude).toContain(facet)
   })
 
   it('refuses two rows from the same week (two regions, not two weeks)', () => {
@@ -40,6 +40,12 @@ describe('EIA weekly changes', () => {
 
   it('does not present a week older than eight days as new', () => {
     expect(buildEiaResult({ crudeRows: CRUDE_ROWS, gasRows: GAS_ROWS, last: {}, now: new Date('2026-12-23T09:00:00Z') })).toBeNull()
+  })
+
+  it('refuses crude rows that include the government reserve', () => {
+    expect(commercialCrudeRows(CRUDE_ROWS)).toHaveLength(2)
+    expect(commercialCrudeRows([{ period: '2026-12-11', value: '685600', series: 'WCRSTUS1' }])).toEqual([])
+    expect(commercialCrudeRows([{ period: '2026-12-11', value: '685600' }])).toEqual([])
   })
 
   it('keeps the crude result when the gas request fails', async () => {

@@ -4,20 +4,7 @@
       "avgAbsMovePct": 2.23,
       "maxAbsMovePct": 7.57,
       "sampleSize": 24,
-      "computedAt": "2026-12-28T12:29:52.291Z",
-      "surpriseSplit": {
-        "baselineAvg": 44.79,
-        "aboveAvg": {
-          "avgAbsMovePct": 1.43,
-          "maxAbsMovePct": 3.27,
-          "sampleSize": 11
-        },
-        "belowAvg": {
-          "avgAbsMovePct": 2.91,
-          "maxAbsMovePct": 7.57,
-          "sampleSize": 13
-        }
-      }
+      "computedAt": "2026-12-28T12:29:52.291Z"
     }
   },
   "eia_petroleum_status_report": {
@@ -25,20 +12,7 @@
       "avgAbsMovePct": 2.39,
       "maxAbsMovePct": 8.13,
       "sampleSize": 24,
-      "computedAt": "2026-12-28T12:29:52.291Z",
-      "surpriseSplit": {
-        "baselineAvg": -2.75,
-        "aboveAvg": {
-          "avgAbsMovePct": 2.01,
-          "maxAbsMovePct": 4.89,
-          "sampleSize": 13
-        },
-        "belowAvg": {
-          "avgAbsMovePct": 2.83,
-          "maxAbsMovePct": 8.13,
-          "sampleSize": 11
-        }
-      }
+      "computedAt": "2026-12-28T12:29:52.291Z"
     }
   },
   "api_crude_inventories": {
