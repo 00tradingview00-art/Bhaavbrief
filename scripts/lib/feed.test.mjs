@@ -6,6 +6,7 @@ import { loadInput, publishPost, notYetReported, logBlocked } from './feedFiles.
 import { FEED_COMMODITIES, MAX_SOURCE_GAP_PTS, checkSources, closeMoves, rankMove, calendarFor } from './feedFacts.mjs'
 import { checkPost } from './feedCheck.mjs'
 import { runFeed } from './feedRun.mjs'
+import { resolveUsdinr } from './resolveUsdinr.mjs'
 import { MOVE_THRESHOLD_HARD } from './flashMoves.mjs'
 
 const events = JSON.parse(fs.readFileSync('data/event-map.json', 'utf8')).events
@@ -68,6 +69,15 @@ describe('checkSources', () => {
   it('needs two sources for the rupee, and they must agree', () => {
     expect(check({ USDINR: quote(92.75, 92.9, AT) }).reasons).toEqual(['There is only one source for the rupee.'])
     expect(check({ USDINR: quote(92.75, 92.9, AT, { second: 94.2 }) }).reasons[0]).toMatch(/disagree on the rupee/)
+  })
+  it("blocks an earlier day's rupee move, but not this evening's closing price", () => {
+    const rupee = asOf => ({ USDINR: quote(92.75, 92.9, asOf, { second: 92.81 }) })
+    expect(check(rupee('2026-12-22T11:30:00.000Z')).reasons).toEqual([expect.stringMatching(/rupee has not traded today/)])
+    expect(check(rupee(null)).status).toBe('blocked')
+    expect(check(rupee('2026-12-23T03:31:00.000Z')).status).toBe('ok')
+    // through the function that picks the rupee source, which once dropped the time
+    const picked = resolveUsdinr(quote(92.75, 92.9, AT), null, null, null)
+    expect(check({ USDINR: { ...picked, second: 92.81 } }).status).toBe('ok')
   })
   it('blocks a percentage that does not fit its own prices, and a contract on its last day', () => {
     expect(check({ MCX_CRUDE: { ...quote(7566, 7848, AT), changePct: -3.2 } }).status).toBe('blocked')

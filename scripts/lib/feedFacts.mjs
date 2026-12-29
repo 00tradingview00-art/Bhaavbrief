@@ -59,6 +59,9 @@ export function checkSources(commodity, snapshot, { now, expiry }) {
     reasons.push(`There is no live ${commodity.worldName} price to check against (a US holiday, or the source is down).`)
   }
   if (!rupee || rupee.stale || !(rupee.second > 0)) reasons.push('There is only one source for the rupee.')
+  // Currency trading stops at 5 PM, so an evening price is a few hours old. But on a
+  // currency holiday Kite shows the last session's move, which is not today's.
+  else if (!rupee.asOf || istDate(new Date(rupee.asOf)) !== istDate(now)) reasons.push('The rupee has not traded today, so its move is from an earlier day.')
   else if (Math.abs(rupee.price / rupee.second - 1) * 100 > MAX_RUPEE_GAP_PCT) reasons.push(`Two sources disagree on the rupee: ${rupee.price} and ${rupee.second}.`)
 
   if (reasons.length) return { status: 'blocked', pct: mcx.changePct, reasons }

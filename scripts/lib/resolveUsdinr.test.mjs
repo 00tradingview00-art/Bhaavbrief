@@ -9,6 +9,12 @@ describe("resolveUsdinr", () => {
     expect(result).toEqual({ price: 95.40, prevClose: 95.10, changePct: 0.315, unit: 'INR' });
   });
 
+  test("keeps the time of the last trade, which the feed's fact check needs", () => {
+    const quote = { price: 95.40, prevClose: 95.10, changePct: 0.315, asOf: '2026-12-29T10:00:00.000Z' };
+    expect(resolveUsdinr(quote, null, null, null).asOf).toBe(quote.asOf);
+    expect(resolveUsdinr(null, quote, null, null).asOf).toBe(quote.asOf);
+  });
+
   test("falls back to Yahoo when Kite is absent", () => {
     const yahoo = { price: 93.55, prevClose: 93.50, changePct: 0.0535 };
     const result = resolveUsdinr(null, yahoo, 94.0, 93.4);

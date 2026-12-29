@@ -190,6 +190,7 @@ async function fetchKiteCurrencies() {
         price,
         prevClose: prevClose > 0 ? prevClose : price,
         changePct: prevClose > 0 ? ((price - prevClose) / prevClose) * 100 : 0,
+        asOf: kiteTimeToIso(q.last_trade_time),
       }
     }
     console.log(`  Kite CDS: ${Object.keys(result).length}/${pairs.length} pairs`)
