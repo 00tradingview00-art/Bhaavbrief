@@ -91,7 +91,7 @@ const INSTRUMENTS: Record<TabId, Instrument[]> = {
     // Source: NYSE/LSE listed; exposure verified from company annual reports
     // Gold
     { name: 'Newmont Corporation',              ticker: 'NEM',   priceKey: 'NEM',   exchange: 'NYSE', type: 'Stock', isGlobal: true, commodity: ['Gold'],          platform: 'Vested · INDmoney', source: 'NYSE',  underlying: "World's largest gold producer" },
-    { name: 'Barrick Gold',                     ticker: 'GOLD',  priceKey: 'GOLD',  exchange: 'NYSE', type: 'Stock', isGlobal: true, commodity: ['Gold'],          platform: 'Vested · INDmoney', source: 'NYSE',  underlying: 'Gold + Copper mining (Tier 1 assets)' },
+    { name: 'Barrick Mining',                     ticker: 'B',  priceKey: 'B',  exchange: 'NYSE', type: 'Stock', isGlobal: true, commodity: ['Gold'],          platform: 'Vested · INDmoney', source: 'NYSE',  underlying: 'Gold + Copper mining (Tier 1 assets)' },
     { name: 'Agnico Eagle Mines',               ticker: 'AEM',   priceKey: 'AEM',   exchange: 'NYSE', type: 'Stock', isGlobal: true, commodity: ['Gold'],          platform: 'Vested · INDmoney', source: 'NYSE',  underlying: 'Senior gold producer — Canada/Americas' },
     { name: 'Wheaton Precious Metals',          ticker: 'WPM',   priceKey: 'WPM',   exchange: 'NYSE', type: 'Stock', isGlobal: true, commodity: ['Gold', 'Silver'], platform: 'Vested · INDmoney', source: 'NYSE', underlying: 'Precious metals streaming (royalty model)' },
     // Copper

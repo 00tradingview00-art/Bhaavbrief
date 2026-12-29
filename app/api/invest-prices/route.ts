@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server'
+import { yahooChartUrl, parseWorldQuote } from '@/scripts/lib/worldQuotes.mjs'
 
 // Cache route for 60s — removes force-dynamic so individual fetch caches work,
-// and avoids firing 29 Stooq requests on every single page load.
+// and avoids firing 26 Yahoo requests on every single page load.
 export const revalidate = 60
 
 // ── NSE symbols for Kite ──────────────────────────────────────────────────────
@@ -13,35 +14,13 @@ const NSE_SYMBOLS = [
   'ONGC', 'GAIL',
 ]
 
-// ── Stooq symbols for global ETFs/stocks ─────────────────────────────────────
-const GLOBAL_SYMBOLS: Record<string, string> = {
-  'GLD':   'gld.us',
-  'IAU':   'iau.us',
-  'IAUM':  'iaum.us',
-  'SLV':   'slv.us',
-  'SIVR':  'sivr.us',
-  'GDX':   'gdx.us',
-  'GDXJ':  'gdxj.us',
-  'COPX':  'copx.us',
-  'USO':   'uso.us',
-  'BNO':   'bno.us',
-  'XME':   'xme.us',
-  'PICK':  'pick.us',
-  'LIT':   'lit.us',
-  'REMX':  'remx.us',
-  'GOLD':  'gold.us',
-  'NEM':   'nem.us',
-  'WPM':   'wpm.us',
-  'FCX':   'fcx.us',
-  'BHP':   'bhp.us',
-  'RIO':   'rio.us',
-  'VALE':  'vale.us',
-  'GLNCY': 'glncy.us',
-  'ALB':   'alb.us',
-  'AA':    'aa.us',
-  'TECK':  'teck.us',
-  'AEM':   'aem.us',
-}
+// ── Global ETFs/stocks ───────────────────────────────────────────────────────
+// Barrick is 'B'. Its old ticker, 'GOLD', now belongs to Gold.com, Inc.
+const GLOBAL_SYMBOLS = [
+  'GLD', 'IAU', 'IAUM', 'SLV', 'SIVR', 'GDX', 'GDXJ', 'COPX', 'USO',
+  'BNO', 'XME', 'PICK', 'LIT', 'REMX', 'B', 'NEM', 'WPM', 'FCX',
+  'BHP', 'RIO', 'VALE', 'GLNCY', 'ALB', 'AA', 'TECK', 'AEM',
+]
 
 interface KiteQuoteRaw {
   last_price: number
@@ -86,37 +65,25 @@ async function fetchKiteNSE(): Promise<Record<string, { price: number; open: num
   }
 }
 
-async function fetchStooqOne(sym: string): Promise<{ price: number; open: number; changePct: number } | null> {
+async function fetchGlobalOne(symbol: string): Promise<{ price: number; changePct: number } | null> {
   try {
-    const res = await fetch(`https://stooq.com/q/l/?s=${sym}&f=sd2t2ohlcv&h&e=csv`, {
+    const res = await fetch(yahooChartUrl(symbol), {
+      headers: { 'User-Agent': 'Mozilla/5.0 BhaavBrief/2.0', Accept: 'application/json' },
       signal: AbortSignal.timeout(10000),
-      next: { revalidate: 300 },  // Cache individual Stooq responses for 5 min
+      next: { revalidate: 900 },
     })
     if (!res.ok) return null
-    const lines = (await res.text()).trim().split('\n')
-    if (lines.length < 2) return null
-    const cols  = lines[1].split(',')
-    const open  = parseFloat(cols[3])
-    const close = parseFloat(cols[6])
-    if (isNaN(close) || close <= 0) return null
-    const changePct = open > 0 ? ((close - open) / open) * 100 : 0
-    return { price: close, open, changePct }
+    const quote = parseWorldQuote((await res.json())?.chart?.result?.[0]?.meta)
+    return quote && { price: quote.price, changePct: quote.changePct }
   } catch { return null }
 }
 
 export async function GET() {
-  const [nse, ...globalResults] = await Promise.all([
+  const [nse, globalResults] = await Promise.all([
     fetchKiteNSE(),
-    ...Object.entries(GLOBAL_SYMBOLS).map(async ([ticker, sym]) => ({
-      ticker,
-      data: await fetchStooqOne(sym),
-    })),
+    Promise.all(GLOBAL_SYMBOLS.map(async (ticker) => [ticker, await fetchGlobalOne(ticker)] as const)),
   ])
-
-  const global: Record<string, { price: number; open: number; changePct: number }> = {}
-  for (const r of globalResults as { ticker: string; data: { price: number; open: number; changePct: number } | null }[]) {
-    if (r.data) global[r.ticker] = r.data
-  }
+  const global = Object.fromEntries(globalResults.filter(([, quote]) => quote !== null))
 
   console.log(`[invest-prices] NSE: ${Object.keys(nse).length}, Global: ${Object.keys(global).length}`)
 
