@@ -20,69 +20,6 @@
     "commodity": ""
   },
   {
-    "type": "hawk-scan",
-    "slug": "2026-12-28-mcx-nat-gas-crashes-16-24-to-273-mmbtu-above-hawk-scan-thres",
-    "href": "/articles/2026-12-28-mcx-nat-gas-crashes-16-24-to-273-mmbtu-above-hawk-scan-thres",
-    "title": "MCX Nat Gas falls 6.45% to ₹272.80/mmBtu as the day's slide deepens",
-    "description": "MCX Nat Gas January contract ₹272.80/mmBtu, down 6.45% from its previous close of ₹291.60. EIA storage due Thursday.",
-    "excerpt": "*Correction, 29 December 2026: this alert first said natural gas had fallen 16.24%. The correct figure was a fall of 6.45% from the previous close. The feed had compared the price with an older price ",
-    "date": "2026-12-28T13:33:00.000Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Nat Gas",
-      "Henry Hub",
-      "EIA Storage",
-      "MCX Crude"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 273
-  },
-  {
-    "type": "hawk-scan",
-    "slug": "2026-12-28-mcx-nat-gas-crashes-15-57-to-275-supply-build-ahead-of-eia-s",
-    "href": "/articles/2026-12-28-mcx-nat-gas-crashes-15-57-to-275-supply-build-ahead-of-eia-s",
-    "title": "MCX Nat Gas down 5.69% at ₹275/mmBtu ahead of Thursday's EIA report",
-    "description": "MCX Nat Gas January contract ₹275/mmBtu, down 5.69% from its previous close of ₹291.60. EIA storage due Thursday.",
-    "excerpt": "*Correction, 29 December 2026: this alert first said natural gas had fallen 15.57%. The correct figure was a fall of 5.69% from the previous close. The feed had compared the price with an older price ",
-    "date": "2026-12-28T12:00:00.000Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Nat Gas",
-      "MCX Crude",
-      "NYMEX",
-      "EIA Storage"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 275
-  },
-  {
-    "type": "hawk-scan",
-    "slug": "2026-12-28-mcx-nat-gas-plunges-15-72-to-275-mmbtu-largest-single-sessio",
-    "href": "/articles/2026-12-28-mcx-nat-gas-plunges-15-72-to-275-mmbtu-largest-single-sessio",
-    "title": "MCX Nat Gas falls 5.86% to ₹274.50/mmBtu in the January contract",
-    "description": "MCX Nat Gas January contract ₹274.50/mmBtu, down 5.86% from its previous close of ₹291.60. EIA storage due Thursday.",
-    "excerpt": "*Correction, 29 December 2026: this alert first said natural gas had fallen 15.72%. The correct figure was a fall of 5.86% from the previous close. The feed had compared the price with an older price ",
-    "date": "2026-12-28T11:53:00.000Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Nat Gas",
-      "MCX Crude",
-      "Natural Gas",
-      "EIA Storage"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 275
-  },
-  {
     "type": "brief",
     "slug": "edition-175",
     "href": "/briefs/edition-175",
@@ -168,50 +105,6 @@
     "priceAtPublish": 0
   },
   {
-    "type": "article",
-    "slug": "2026-12-24-mcx-nat-gas-plunges-6-31-to-321-mmbtu-eia-storage-miss",
-    "href": "/articles/2026-12-24-mcx-nat-gas-plunges-6-31-to-321-mmbtu-eia-storage-miss",
-    "title": "MCX Nat Gas down 1.90% at ₹320.80/mmBtu late in the session",
-    "description": "MCX Nat Gas ₹320.80/mmBtu, down 1.90% from the previous close of ₹327. Silver up 1.64%, gold up 0.84%.",
-    "excerpt": "*Correction, 29 December 2026: this alert first said natural gas had fallen 6.31%. The correct figure was a fall of 1.90% from the previous close. The feed had compared the price with an older saved p",
-    "date": "2026-12-24T17:52:00.000Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Nat Gas",
-      "MCX Silver",
-      "MCX Gold",
-      "Henry Hub",
-      "EIA Storage"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 321
-  },
-  {
-    "type": "article",
-    "slug": "2026-12-24-mcx-nat-gas-plunges-6-69-to-320-mmbtu-breaks-below-20-day-sm",
-    "href": "/articles/2026-12-24-mcx-nat-gas-plunges-6-69-to-320-mmbtu-breaks-below-20-day-sm",
-    "title": "MCX Nat Gas falls 2.29% to ₹319.50/mmBtu, below its 20-day average",
-    "description": "MCX Nat Gas ₹319.50/mmBtu, down 2.29% from the previous close of ₹327. EIA storage report due at 9:00 PM IST.",
-    "excerpt": "*Correction, 29 December 2026: this alert first said natural gas had fallen 6.69%. The correct figure was a fall of 2.29% from the previous close. The feed had compared the price with an older saved p",
-    "date": "2026-12-24T10:45:00.000Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Nat Gas",
-      "MCX Silver",
-      "MCX Gold",
-      "Henry Hub",
-      "EIA Storage"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 320
-  },
-  {
     "type": "brief",
     "slug": "edition-174",
     "href": "/briefs/edition-174",
@@ -276,42 +169,6 @@
     "priceAtPublish": 0
   },
   {
-    "type": "article",
-    "slug": "2026-12-23-mcx-silver-falls-2-45-as-industrial-demand-thrifts",
-    "href": "/articles/2026-12-23-mcx-silver-falls-2-45-as-industrial-demand-thrifts",
-    "title": "MCX Silver up 0.28% at ₹146,663/kg while MCX Crude falls 3.38%",
-    "description": "MCX Silver ₹146,663/kg, up 0.28% from the previous close of ₹146,260. Crude is the big mover, down 3.38%.",
-    "excerpt": "*Correction, 29 December 2026: this alert first said silver had fallen 2.45%. The correct figure was a rise of 0.28% from the previous close. The feed had compared the price with an older saved price ",
-    "date": "2026-12-23T10:36:08.472Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Silver"
-    ],
-    "commodity": "MCX Silver",
-    "commodities": [
-      "MCX Silver"
-    ],
-    "priceAtPublish": 146663
-  },
-  {
-    "type": "article",
-    "slug": "2026-12-23-mcx-silver-breaks-below-20-day-average-on-industrial-demand-",
-    "href": "/articles/2026-12-23-mcx-silver-breaks-below-20-day-average-on-industrial-demand-",
-    "title": "MCX Silver edges up 0.29% to ₹146,680/kg, still below 20-day average",
-    "description": "MCX Silver ₹146,680/kg, up 0.29% from the previous close of ₹146,260. Gold up 0.27%, crude down 3.59%.",
-    "excerpt": "*Correction, 29 December 2026: this alert first said silver had fallen 2.44%. The correct figure was a rise of 0.29% from the previous close. The feed had compared the price with an older saved price ",
-    "date": "2026-12-23T10:26:40.907Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Silver"
-    ],
-    "commodity": "MCX Silver",
-    "commodities": [
-      "MCX Silver"
-    ],
-    "priceAtPublish": 146680
-  },
-  {
     "type": "brief",
     "slug": "edition-173",
     "href": "/briefs/edition-173",
@@ -351,69 +208,6 @@
       "macro"
     ],
     "priceAtPublish": 0
-  },
-  {
-    "type": "hawk-scan",
-    "slug": "2026-12-22-mcx-crude-surges-4-27-to-7-834-bbl-breaks-week-high",
-    "href": "/articles/2026-12-22-mcx-crude-surges-4-27-to-7-834-bbl-breaks-week-high",
-    "title": "MCX Crude surges 4.27% to ₹7,834/bbl — breaks week high",
-    "description": "MCX Crude ₹7,834/bbl +4.27% SURGING. WTI $84.28 up 3.89%; Brent $91.08. No geopolitical trigger named in live headlines.",
-    "excerpt": "TRIGGER MCX Crude has jumped 4.27% to ₹7,834/bbl, breaking through the week's high of ₹7,928 for the first time since the range opened at ₹7,015, with WTI gaining 3.89% to $84.28/bbl overnight. PRICE ",
-    "date": "2026-12-22T23:35:00.000Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Crude",
-      "MCX Silver",
-      "MCX Nat Gas",
-      "MCX Gold"
-    ],
-    "commodity": "MCX Crude",
-    "commodities": [
-      "MCX Crude"
-    ],
-    "priceAtPublish": 7834
-  },
-  {
-    "type": "article",
-    "slug": "2026-12-22-mcx-silver-crashes-8-79-to-145885-kg-below-20-sma",
-    "href": "/articles/2026-12-22-mcx-silver-crashes-8-79-to-145885-kg-below-20-sma",
-    "title": "MCX Silver down 1.97% at ₹145,885/kg as the day's fall extends",
-    "description": "MCX Silver ₹145,885/kg, down 1.97% from the previous close of ₹148,818. Gold down 0.63%, copper down 0.57%.",
-    "excerpt": "*Correction, 29 December 2026: this alert first said silver had fallen 8.79%. The correct figure was a fall of 1.97% from the previous close. The feed had compared the price with an older saved price ",
-    "date": "2026-12-22T11:55:00.000Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Silver",
-      "MCX Gold",
-      "MCX Copper",
-      "COMEX Silver"
-    ],
-    "commodity": "MCX Silver",
-    "commodities": [
-      "MCX Silver"
-    ],
-    "priceAtPublish": 145885
-  },
-  {
-    "type": "article",
-    "slug": "2026-12-22-mcx-silver-crashes-8-52-to-146-323-kg-breaks-week-support",
-    "href": "/articles/2026-12-22-mcx-silver-crashes-8-52-to-146-323-kg-breaks-week-support",
-    "title": "MCX Silver falls 1.68% to ₹146,323/kg, below its 20-day average",
-    "description": "MCX Silver ₹146,323/kg, down 1.68% from the previous close of ₹148,818. Gold down 0.61%, crude up 2.15%.",
-    "excerpt": "*Correction, 29 December 2026: this alert first said silver had fallen 8.52%. The correct figure was a fall of 1.68% from the previous close. The feed had compared the price with an older saved price ",
-    "date": "2026-12-22T10:35:00.000Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Silver",
-      "MCX Gold",
-      "MCX Nat Gas",
-      "MCX Copper"
-    ],
-    "commodity": "MCX Silver",
-    "commodities": [
-      "MCX Silver"
-    ],
-    "priceAtPublish": 146323
   },
   {
     "type": "brief",
@@ -477,24 +271,6 @@
       "multi"
     ],
     "priceAtPublish": 0
-  },
-  {
-    "type": "article",
-    "slug": "2026-12-21-mcx-nat-gas-slides-2-11-as-winter-demand-fades",
-    "href": "/articles/2026-12-21-mcx-nat-gas-slides-2-11-as-winter-demand-fades",
-    "title": "MCX Nat Gas Slides 2.11% as Winter Demand Fades",
-    "description": "MCX Natural Gas ₹325/mmBtu, -2.11%. Henry Hub weakness amid mild US weather erodes heating demand. Watch ₹318 support into week close.",
-    "excerpt": "WHAT HAPPENED MCX Natural Gas has surrendered ₹7/mmBtu to close at ₹325.20, the session's sharpest loser at -2.11%, while NYMEX Henry Hub mirrors the decline at -1.63% to $3.52/mmBtu. The trigger is m",
-    "date": "2026-12-21T10:53:28.315Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Nat Gas"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 325
   },
   {
     "type": "brief",
@@ -643,48 +419,6 @@
     "priceAtPublish": 0
   },
   {
-    "type": "hawk-scan",
-    "slug": "2026-12-17-mcx-nat-gas-plunges-6-74-on-massive-eia-storage-draw-signal",
-    "href": "/articles/2026-12-17-mcx-nat-gas-plunges-6-74-on-massive-eia-storage-draw-signal",
-    "title": "MCX Nat Gas plunges 6.74% on massive EIA storage draw signal",
-    "description": "MCX Nat Gas ₹336/mmBtu, -6.74% PLUNGING. EIA storage draw 549 Bcf (significant) vs Henry Hub -7.08% session.",
-    "excerpt": "TRIGGER MCX Natural Gas has collapsed 6.74% to ₹336.10/mmBtu as NYMEX Henry Hub sank 7.08% to $3.62/mmBtu — overshadowing a bullish EIA storage draw of 549 Bcf (>80 Bcf threshold met). PRICE ₹336.10 ·",
-    "date": "2026-12-17T16:46:35.564Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Nat Gas",
-      "MCX Crude",
-      "EIA Storage",
-      "Henry Hub"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 336
-  },
-  {
-    "type": "article",
-    "slug": "2026-12-17-mcx-silver-surges-2-55-on-dollar-weakness-industrial-rally",
-    "href": "/articles/2026-12-17-mcx-silver-surges-2-55-on-dollar-weakness-industrial-rally",
-    "title": "MCX Silver surges 2.55% on dollar weakness, industrial rally",
-    "description": "MCX Silver ₹152235/kg +2.55% as gold-silver ratio widens to 82x. Dollar weakness, Hormuz tanker premium lifting crude and copper. Watch COMEX $43.52/oz close.",
-    "excerpt": "WHAT HAPPENED Silver is outpacing gold by 2.3x today — MCX Silver up 2.55% to ₹152,235/kg while gold gained 1.09% — revealing a broad reflation bid rather than pure safe-haven demand. The gold-silver ",
-    "date": "2026-12-17T10:06:20.756Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Silver",
-      "MCX Crude",
-      "MCX Copper",
-      "MCX Gold"
-    ],
-    "commodity": "MCX Silver",
-    "commodities": [
-      "MCX Silver"
-    ],
-    "priceAtPublish": 152235
-  },
-  {
     "type": "brief",
     "slug": "edition-169",
     "href": "/briefs/edition-169",
@@ -723,24 +457,6 @@
       "agri"
     ],
     "priceAtPublish": 0
-  },
-  {
-    "type": "article",
-    "slug": "2026-12-16-mcx-crude-surges-2-23-energy-complex-rallies-on-supply-tight",
-    "href": "/articles/2026-12-16-mcx-crude-surges-2-23-energy-complex-rallies-on-supply-tight",
-    "title": "MCX Crude Surges 2.23% — Energy Complex Rallies on Supply Tightness",
-    "description": "MCX Crude hits ₹7207/bbl (+2.23%), natural gas +3.4%. Energy complex strength signals refinery demand or seasonal tightness into year-end.",
-    "excerpt": "WHAT HAPPENED MCX Crude surged ₹7207/bbl (+2.23%) in the evening session, mirroring NYMEX WTI's +2.94% move to $77.97/bbl. The simultaneous strength in Natural Gas (+3.40% to ₹364.80/mmBtu) while prec",
-    "date": "2026-12-16T20:06:00.000Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Crude"
-    ],
-    "commodity": "MCX Crude",
-    "commodities": [
-      "MCX Crude"
-    ],
-    "priceAtPublish": 7207
   },
   {
     "type": "article",
@@ -933,27 +649,6 @@
     "premium": true
   },
   {
-    "type": "hawk-scan",
-    "slug": "2026-12-11-mcx-nat-gas-surges-11-74-to-375-winter-demand-shock",
-    "href": "/articles/2026-12-11-mcx-nat-gas-surges-11-74-to-375-winter-demand-shock",
-    "title": "MCX Nat Gas surges 11.74% to ₹375 — winter demand shock",
-    "description": "MCX Nat Gas ₹375/mmBtu (+11.74%) breaks above 20-day resistance on US cold snap signal.",
-    "excerpt": "TRIGGER MCX Natural Gas has surged 11.74% to ₹375.10/mmBtu, breaking above 20-day resistance of ₹378 on a suspected US weather-driven demand spike into winter withdrawal season. PRICE ₹375 · +11.74% ·",
-    "date": "2026-12-11T04:26:28.422Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Nat Gas",
-      "MCX Silver",
-      "MCX Gold",
-      "MCX Crude"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 375
-  },
-  {
     "type": "article",
     "slug": "2026-12-11-india-lng-terminal-capacity-mcx-price",
     "href": "/articles/2026-12-11-india-lng-terminal-capacity-mcx-price",
@@ -1079,47 +774,6 @@
     "priceAtPublish": 0
   },
   {
-    "type": "article",
-    "slug": "2026-12-08-mcx-nat-gas-surges-2-44-as-winter-demand-signals-persist",
-    "href": "/articles/2026-12-08-mcx-nat-gas-surges-2-44-as-winter-demand-signals-persist",
-    "title": "MCX Nat Gas Surges 2.44% as Winter Demand Signals Persist",
-    "description": "MCX Natural Gas jumps to ₹336/mmBtu (+2.44%) on Henry Hub strength. Silver weakens 1.25%. Watch storage data Thursday.",
-    "excerpt": "WHAT HAPPENED MCX Natural Gas is the session's clear outperformer, up 2.44% to ₹336/mmBtu, while silver retreats 1.25% to ₹158,795/kg and crude edges higher by only 1.25%. The divergence reveals a com",
-    "date": "2026-12-08T13:59:29.392Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Nat Gas",
-      "MCX Silver",
-      "MCX Crude"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 336
-  },
-  {
-    "type": "article",
-    "slug": "2026-12-08-mcx-crude-falls-2-22-silver-rally-signals-diverging-demand",
-    "href": "/articles/2026-12-08-mcx-crude-falls-2-22-silver-rally-signals-diverging-demand",
-    "title": "MCX Crude Falls 2.22%; Silver Rally Signals Diverging Demand",
-    "description": "MCX Crude ₹7539/bbl down 2.22% as WTI weakness dominates; Silver up 1.37% to ₹160591/kg amid broad reflation trade.",
-    "excerpt": "WHAT HAPPENED MCX Crude has broken below the ₹7539/bbl level, down 2.22%, while MCX Silver surged 1.37% to ₹160591/kg — the divergence reveals a split-market narrative. Crude's weakness is mechanical:",
-    "date": "2026-12-08T04:35:22.099Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Crude",
-      "MCX Silver",
-      "WTI",
-      "Reflation"
-    ],
-    "commodity": "MCX Crude",
-    "commodities": [
-      "MCX Crude"
-    ],
-    "priceAtPublish": 7539
-  },
-  {
     "type": "brief",
     "slug": "edition-162",
     "href": "/briefs/edition-162",
@@ -1160,27 +814,6 @@
       "copper"
     ],
     "priceAtPublish": 0
-  },
-  {
-    "type": "hawk-scan",
-    "slug": "2026-12-07-mcx-nat-gas-plunges-4-53-to-325-mmbtu-breaks-support",
-    "href": "/articles/2026-12-07-mcx-nat-gas-plunges-4-53-to-325-mmbtu-breaks-support",
-    "title": "MCX Nat Gas plunges 4.53% to ₹325/mmBtu — breaks support",
-    "description": "MCX Nat Gas ₹325/mmBtu, -4.53% PLUNGING. Henry Hub weakness amid mild US weather outlook.",
-    "excerpt": "TRIGGER MCX Natural Gas has collapsed 4.53% to ₹325/mmBtu — breaching the ₹324 support level — as Henry Hub weakness (session –2.55% at $3.49/mmBtu) signals easing winter demand expectations despite N",
-    "date": "2026-12-07T18:18:00.000Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Nat Gas",
-      "MCX Crude",
-      "Henry Hub",
-      "LNG"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 325
   },
   {
     "type": "brief",
@@ -1246,27 +879,6 @@
     "premium": true
   },
   {
-    "type": "article",
-    "slug": "2026-12-04-mcx-silver-surges-2-91-as-gold-silver-ratio-widens",
-    "href": "/articles/2026-12-04-mcx-silver-surges-2-91-as-gold-silver-ratio-widens",
-    "title": "MCX Silver Surges 2.91% as Gold-Silver Ratio Widens",
-    "description": "MCX Silver ₹158800/kg amid broad commodity volatility. Gold +1.62%, Crude -2.09%. Industrial demand pressure vs safe-haven bid.",
-    "excerpt": "WHAT HAPPENED MCX Silver has outperformed gold today — up 2.91% to ₹158,800/kg versus MCX Gold's 1.62% gain to ₹128,552/10g — signalling the market is distinguishing between safe-haven demand (lifting",
-    "date": "2026-12-04T13:52:11.952Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Silver",
-      "MCX Crude",
-      "MCX Gold",
-      "MCX Copper"
-    ],
-    "commodity": "MCX Silver",
-    "commodities": [
-      "MCX Silver"
-    ],
-    "priceAtPublish": 158800
-  },
-  {
     "type": "brief",
     "slug": "edition-160",
     "href": "/briefs/edition-160",
@@ -1289,26 +901,6 @@
   },
   {
     "type": "article",
-    "slug": "2026-12-04-mcx-nat-gas-rallies-2-22-as-winter-withdrawal-season-tighten",
-    "href": "/articles/2026-12-04-mcx-nat-gas-rallies-2-22-as-winter-withdrawal-season-tighten",
-    "title": "MCX Nat Gas Rallies 2.22% as Winter Withdrawal Season Tightens",
-    "description": "MCX Nat Gas ₹346/mmBtu up 2.22%. Henry Hub strength signals cold-driven heating demand; crude and copper weaken amid demand softness.",
-    "excerpt": "WHAT HAPPENED MCX Natural Gas surged 2.22% to ₹346/mmBtu this morning, breaking above its 20-day resistance of ₹346 and sitting 2.57% above the 20-SMA of ₹338, while crude and copper both retreated sh",
-    "date": "2026-12-04T03:57:51.451Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Nat Gas",
-      "MCX Crude",
-      "MCX Copper"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 346
-  },
-  {
-    "type": "article",
     "slug": "2026-12-04-mcx-commodity-position-limits-india",
     "href": "/articles/2026-12-04-mcx-commodity-position-limits-india",
     "title": "MCX Commodity Position Limits in India — SEBI Rules and Client Level Caps",
@@ -1327,27 +919,6 @@
       "macro"
     ],
     "priceAtPublish": 0
-  },
-  {
-    "type": "hawk-scan",
-    "slug": "2026-12-03-mcx-nat-gas-3-87-to-338-mmbtu-henry-hub-winter-demand-spike",
-    "href": "/articles/2026-12-03-mcx-nat-gas-3-87-to-338-mmbtu-henry-hub-winter-demand-spike",
-    "title": "MCX Nat Gas +3.87% to ₹338/mmBtu — Henry Hub Winter Demand Spike",
-    "description": "MCX Nat Gas surged 3.87% to ₹338/mmBtu as Henry Hub rises on US Northeast cold snap signal.",
-    "excerpt": "TRIGGER MCX Natural Gas has surged 3.87% to ₹338/mmBtu, breaching the 3% Hawk-Scan threshold as Henry Hub ($3.62/mmBtu, +3.58% session) reflects early-season US Northeast cold snap expectations enteri",
-    "date": "2026-12-03T22:57:00.000Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Nat Gas",
-      "MCX Gold",
-      "MCX Silver",
-      "MCX Crude"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 338
   },
   {
     "type": "brief",
@@ -1372,24 +943,6 @@
   },
   {
     "type": "article",
-    "slug": "2026-12-02-mcx-silver-surges-2-18-as-dollar-weakens-industrial-demand-s",
-    "href": "/articles/2026-12-02-mcx-silver-surges-2-18-as-dollar-weakens-industrial-demand-s",
-    "title": "MCX Silver Surges 2.18% as Dollar Weakens, Industrial Demand Strengthens",
-    "description": "MCX Silver at ₹154136/kg, up 2.18% in evening session. Dollar weakness and reflationary trade lift entire metals complex—gold, copper advance in tandem.",
-    "excerpt": "WHAT HAPPENED Silver is outpacing gold in tonight's rally—MCX Silver up 2.18% to ₹154136/kg while MCX Gold rose 1.80% to ₹125024/10g—a widening that reveals industrial demand confidence, not just safe",
-    "date": "2026-12-02T20:27:00.000Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Silver"
-    ],
-    "commodity": "MCX Silver",
-    "commodities": [
-      "MCX Silver"
-    ],
-    "priceAtPublish": 154136
-  },
-  {
-    "type": "article",
     "slug": "2026-12-03-mcx-close-03dec2026-riskoff-gold-natgas",
     "href": "/articles/2026-12-03-mcx-close-03dec2026-riskoff-gold-natgas",
     "title": "MCX Close 3 Dec: Gold +2.62%, NatGas +3.68% Lead Risk-Off Rally",
@@ -1410,25 +963,6 @@
       "multi"
     ],
     "priceAtPublish": 0
-  },
-  {
-    "type": "hawk-scan",
-    "slug": "2026-12-02-mcx-crude-surges-3-87-to-8-073-bbl-no-headline-catalyst-visi",
-    "href": "/articles/2026-12-02-mcx-crude-surges-3-87-to-8-073-bbl-no-headline-catalyst-visi",
-    "title": "MCX Crude surges 3.87% to ₹8,073/bbl — no headline catalyst visible",
-    "description": "MCX Crude ₹8,073/bbl +3.87% SURGING. No active geopolitical supply signal detected; move lacks clear catalyst.",
-    "excerpt": "TRIGGER MCX Crude has jumped 3.87% to ₹8,073/bbl, clearing the Hawk-Scan threshold, while WTI sits at $86.71 — but no Hormuz disruption, OPEC announcement, or sanctions escalation is active in today's",
-    "date": "2026-12-02T04:49:28.157Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Crude",
-      "MCX Nat Gas"
-    ],
-    "commodity": "MCX Crude",
-    "commodities": [
-      "MCX Crude"
-    ],
-    "priceAtPublish": 8073
   },
   {
     "type": "article",
@@ -1551,27 +1085,6 @@
     "priceAtPublish": 0
   },
   {
-    "type": "hawk-scan",
-    "slug": "2026-11-27-hawk-scan-silver-5-05-spike-to-153-054-kg-industrial-demand-",
-    "href": "/articles/2026-11-27-hawk-scan-silver-5-05-spike-to-153-054-kg-industrial-demand-",
-    "title": "HAWK-SCAN Silver: 5.05% spike to ₹153,054/kg — industrial demand tailwind",
-    "description": "MCX Silver ₹153,054/kg +5.05%. Copper +4.76% signals reflationary momentum; GSR compression watch.",
-    "excerpt": "TRIGGER MCX Silver has spiked 5.05% to ₹153,054/kg — above the 3% Hawk-Scan threshold — as copper rallies 4.76% to ₹1,188/kg, signalling synchronized industrial metals demand. PRICE ₹153,054/kg · +5.0",
-    "date": "2026-11-27T11:50:59.560Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Silver",
-      "MCX Copper",
-      "MCX Gold",
-      "MCX Crude"
-    ],
-    "commodity": "MCX Silver",
-    "commodities": [
-      "MCX Silver"
-    ],
-    "priceAtPublish": 153054
-  },
-  {
     "type": "brief",
     "slug": "edition-155",
     "href": "/briefs/edition-155",
@@ -1613,27 +1126,6 @@
     "priceAtPublish": 0
   },
   {
-    "type": "hawk-scan",
-    "slug": "2026-11-26-mcx-silver-surges-6-74-to-146-862-kg-crosses-intraday-high",
-    "href": "/articles/2026-11-26-mcx-silver-surges-6-74-to-146-862-kg-crosses-intraday-high",
-    "title": "MCX Silver surges 6.74% to ₹146,862/kg—crosses intraday high",
-    "description": "MCX Silver ₹146862/kg +6.74% SURGING. Industrial demand tailwind amid solar cycle structural upside.",
-    "excerpt": "TRIGGER MCX Silver has risen 6.74% to ₹146,862/kg, breaching the intraday resistance of ₹148,801 for the first time in the current session and triggering the Hawk-Scan threshold. PRICE ₹146,862/kg · +",
-    "date": "2026-11-26T17:28:00.000Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Silver",
-      "MCX Gold",
-      "MCX Copper",
-      "Industrial Metals"
-    ],
-    "commodity": "MCX Silver",
-    "commodities": [
-      "MCX Silver"
-    ],
-    "priceAtPublish": 146862
-  },
-  {
     "type": "brief",
     "slug": "edition-154",
     "href": "/briefs/edition-154",
@@ -1673,48 +1165,6 @@
       "copper"
     ],
     "priceAtPublish": 0
-  },
-  {
-    "type": "article",
-    "slug": "2026-11-25-mcx-silver-plummets-2-36-as-industrial-demand-stalls",
-    "href": "/articles/2026-11-25-mcx-silver-plummets-2-36-as-industrial-demand-stalls",
-    "title": "MCX Silver Plummets 2.36% as Industrial Demand Stalls",
-    "description": "MCX Silver ₹137590/kg down 2.36%; COMEX silver -5.4% signals weakening chip/solar cycle demand. Gold-silver ratio widens to 90x+.",
-    "excerpt": "WHAT HAPPENED MCX Silver has collapsed 2.36% to ₹137,590/kg — but COMEX silver's steeper 5.4% drop to $39.20/oz reveals the real story: industrial demand is cooling faster than safe-haven gold demand.",
-    "date": "2026-11-25T20:15:00.000Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Silver",
-      "MCX Gold",
-      "MCX Copper",
-      "Industrial Metals"
-    ],
-    "commodity": "MCX Silver",
-    "commodities": [
-      "MCX Silver"
-    ],
-    "priceAtPublish": 137590
-  },
-  {
-    "type": "hawk-scan",
-    "slug": "2026-11-25-mcx-nat-gas-15-99-to-339-mmbtu-withdrawal-season-storage-dra",
-    "href": "/articles/2026-11-25-mcx-nat-gas-15-99-to-339-mmbtu-withdrawal-season-storage-dra",
-    "title": "MCX Nat Gas +15.99% to ₹339/mmBtu — Withdrawal season storage draw",
-    "description": "MCX Natural Gas surges ₹339/mmBtu (+15.99%) as winter demand peaks; Henry Hub $3.64 tracking seasonal storage draw vs 5-year average.",
-    "excerpt": "TRIGGER MCX Natural Gas has jumped 15.99% to ₹339/mmBtu as the Northern Hemisphere enters peak winter heating demand; this move coincides with the November–March withdrawal season when US storage draw",
-    "date": "2026-11-25T17:44:00.000Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Nat Gas",
-      "MCX Silver",
-      "MCX Copper",
-      "Henry Hub"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 339
   },
   {
     "type": "brief",
@@ -1778,28 +1228,6 @@
       "gold"
     ],
     "priceAtPublish": 0
-  },
-  {
-    "type": "hawk-scan",
-    "slug": "2026-11-23-market-update",
-    "href": "/articles/2026-11-23-market-update",
-    "title": "MCX Copper breaks ₹1205, +3.72% — structural deficit floor holds",
-    "description": "MCX Copper ₹1205 · +3.72% SURGING. COMEX $5.75/lb +4.48%. Energy-transition demand tailwind offsets macro softness.",
-    "excerpt": "TRIGGER MCX Copper has surged 3.72% to ₹1,204.55/kg as COMEX copper rallied 4.48% to $5.75/lb, breaking above the ₹1,210 resistance for the first time in this session's volatility cycle. PRICE ₹1,205 ",
-    "date": "2026-11-23T20:37:00.000Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Copper",
-      "MCX Silver",
-      "MCX Gold",
-      "LME-linked",
-      "Energy Transition"
-    ],
-    "commodity": "MCX Copper",
-    "commodities": [
-      "MCX Copper"
-    ],
-    "priceAtPublish": 1205
   },
   {
     "type": "brief",
@@ -1867,28 +1295,6 @@
     "premium": true
   },
   {
-    "type": "hawk-scan",
-    "slug": "2026-11-20-mcx-silver-crashes-6-89-to-149-369-kg-breaks-below-20-sma",
-    "href": "/articles/2026-11-20-mcx-silver-crashes-6-89-to-149-369-kg-breaks-below-20-sma",
-    "title": "MCX Silver crashes 6.89% to ₹149,369/kg — breaks below 20-SMA",
-    "description": "Silver plunges ₹10,543/kg (6.89%) to ₹149,369/kg, triggering Hawk-Scan. Gold and nat gas also sharply lower.",
-    "excerpt": "TRIGGER MCX Silver has collapsed 6.89% to ₹149,369/kg, falling below the 20-day simple moving average of ₹177,292 for the first time in three weeks — a capitulation move that has fired the Hawk-Scan t",
-    "date": "2026-11-20T07:40:17.626Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Silver",
-      "MCX Gold",
-      "MCX Nat Gas",
-      "Risk-Off",
-      "Industrial Metals"
-    ],
-    "commodity": "MCX Silver",
-    "commodities": [
-      "MCX Silver"
-    ],
-    "priceAtPublish": 149369
-  },
-  {
     "type": "brief",
     "slug": "edition-151",
     "href": "/briefs/edition-151",
@@ -1928,27 +1334,6 @@
       "copper"
     ],
     "priceAtPublish": 0
-  },
-  {
-    "type": "article",
-    "slug": "2026-11-19-mcx-crude-rallies-3-as-eia-signals-supply-tightness",
-    "href": "/articles/2026-11-19-mcx-crude-rallies-3-as-eia-signals-supply-tightness",
-    "title": "MCX Crude Rallies 3% as EIA Signals Supply Tightness",
-    "description": "MCX Crude surges to ₹7733/bbl on EIA inventory flat print; natural gas gains 2.77% as storage draws accelerate. Key resistance at ₹7771.",
-    "excerpt": "WHAT HAPPENED MCX Crude is up ₹232/bbl (3.00%) to ₹7733/bbl, outperforming all other energy and metals in the evening session, while MCX Natural Gas gained 2.77% to ₹315/mmBtu. The divergence reveals ",
-    "date": "2026-11-19T16:44:00.000Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Crude",
-      "MCX Nat Gas",
-      "EIA Data",
-      "Energy"
-    ],
-    "commodity": "MCX Crude",
-    "commodities": [
-      "MCX Crude"
-    ],
-    "priceAtPublish": 7733
   },
   {
     "type": "brief",
@@ -2015,45 +1400,6 @@
     "priceAtPublish": 0
   },
   {
-    "type": "hawk-scan",
-    "slug": "2026-11-18-hawk-scan-mcx-copper-4-10-plunge-to-1-224-kg-breaks-week-sup",
-    "href": "/articles/2026-11-18-hawk-scan-mcx-copper-4-10-plunge-to-1-224-kg-breaks-week-sup",
-    "title": "MCX Copper: 4.10% plunge to ₹1,224/kg breaks week support",
-    "description": "MCX Copper ₹1,224/kg, -4.10% — COMEX -4.17%. China PMI weakness probable trigger.",
-    "excerpt": "TRIGGER MCX Copper has collapsed 4.10% to ₹1,224/kg as COMEX falls 4.17% to $5.75/lb — breaching the week's low of ₹1,223 for the first time. PRICE ₹1,224/kg · −4.10% · PLUNGING SIGNAL This magnitude ",
-    "date": "2026-11-18T16:44:00.000Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Copper",
-      "MCX Silver",
-      "MCX Nat Gas",
-      "LME Copper"
-    ],
-    "commodity": "MCX Copper",
-    "commodities": [
-      "MCX Copper"
-    ],
-    "priceAtPublish": 1224
-  },
-  {
-    "type": "article",
-    "slug": "2026-11-18-mcx-nat-gas-rallies-2-amid-winter-demand-dollar-weakness",
-    "href": "/articles/2026-11-18-mcx-nat-gas-rallies-2-amid-winter-demand-dollar-weakness",
-    "title": "MCX Nat Gas Rallies 2% Amid Winter Demand, Dollar Weakness",
-    "description": "MCX Natural Gas ₹307/mmBtu (+2.06%) as Henry Hub strengthens on heating season onset. Watch ₹311 resistance into close.",
-    "excerpt": "WHAT HAPPENED MCX Natural Gas is +2.06% to ₹307/mmBtu, the only green instrument in an otherwise broad commodity selloff (gold -2.58%, silver -4.05%, crude -1.46%, copper -4.42%). The disconnect revea",
-    "date": "2026-11-18T13:17:23.340Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Nat Gas"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 307
-  },
-  {
     "type": "brief",
     "slug": "edition-149",
     "href": "/briefs/edition-149",
@@ -2118,27 +1464,6 @@
     "priceAtPublish": 0
   },
   {
-    "type": "article",
-    "slug": "2026-11-17-mcx-nat-gas-falls-2-25-as-henry-hub-weakens-on-storage-surpl",
-    "href": "/articles/2026-11-17-mcx-nat-gas-falls-2-25-as-henry-hub-weakens-on-storage-surpl",
-    "title": "MCX Nat Gas Falls 2.25% as Henry Hub Weakens on Storage Surplus",
-    "description": "MCX Nat Gas ₹292/mmBtu (-2.25%) tracks Henry Hub weakness. US storage surplus vs 5-year avg pressures prices into winter demand season.",
-    "excerpt": "WHAT HAPPENED MCX Natural Gas has declined ₹6.70 to ₹292/mmBtu (-2.25%) in the evening session, mirroring weakness in Henry Hub at $3.12/mmBtu (-0.92%). This move reveals a structural bearish signal: ",
-    "date": "2026-11-17T17:02:00.000Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Nat Gas",
-      "MCX Crude",
-      "Henry Hub",
-      "Natural Gas Storage"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 292
-  },
-  {
     "type": "brief",
     "slug": "edition-148",
     "href": "/briefs/edition-148",
@@ -2178,27 +1503,6 @@
       "crude"
     ],
     "priceAtPublish": 0
-  },
-  {
-    "type": "hawk-scan",
-    "slug": "2026-11-16-mcx-nat-gas-breaks-4-henry-hub-weakness-storage-surplus-pres",
-    "href": "/articles/2026-11-16-mcx-nat-gas-breaks-4-henry-hub-weakness-storage-surplus-pres",
-    "title": "MCX Nat Gas breaks 4% — Henry Hub weakness, storage surplus pressure",
-    "description": "₹295/mmBtu · –4.16% · Withdrawal season begins; storage glut signal dominates.",
-    "excerpt": "TRIGGER MCX Natural Gas has plunged 4.16% to ₹295.10/mmBtu — breaching the Hawk-Scan threshold — as Henry Hub weakness ($3.13, –4.19%) signals storage surplus ahead of the November withdrawal season. ",
-    "date": "2026-11-16T10:44:26.514Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Nat Gas",
-      "MCX Silver",
-      "MCX Copper",
-      "MCX Crude"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 295
   },
   {
     "type": "brief",
@@ -2264,26 +1568,6 @@
       "silver"
     ],
     "premium": true
-  },
-  {
-    "type": "article",
-    "slug": "2026-11-13-mcx-crude-climbs-2-5-on-eia-draw-signal-silver-weakens",
-    "href": "/articles/2026-11-13-mcx-crude-climbs-2-5-on-eia-draw-signal-silver-weakens",
-    "title": "MCX Crude Climbs 2.5% on EIA Draw Signal; Silver Weakens",
-    "description": "MCX Crude at ₹8287/bbl (+2.50%) after EIA inventory draw; Silver down 1.79%. Watch ₹8320 resistance into 11:55 pm close.",
-    "excerpt": "WHAT HAPPENED MCX Crude has surged ₹207/bbl (+2.50% to ₹8287) into the 4 pm IST mark, while MCX Silver has stumbled 1.79% lower to ₹178,064/kg — a divergence that signals crude-specific demand strengt",
-    "date": "2026-11-13T16:09:00.000Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Crude",
-      "MCX Silver",
-      "EIA Inventory"
-    ],
-    "commodity": "MCX Crude",
-    "commodities": [
-      "MCX Crude"
-    ],
-    "priceAtPublish": 8287
   },
   {
     "type": "brief",
@@ -2412,47 +1696,6 @@
     "priceAtPublish": 0
   },
   {
-    "type": "article",
-    "slug": "2026-11-11-mcx-nat-gas-slides-2-8-as-henry-hub-weakness-signals-winter-",
-    "href": "/articles/2026-11-11-mcx-nat-gas-slides-2-8-as-henry-hub-weakness-signals-winter-",
-    "title": "MCX Nat Gas Slides 2.8% as Henry Hub Weakness Signals Winter Demand Softness",
-    "description": "MCX Natural Gas ₹305/mmBtu down 2.8%; Henry Hub -1.17% session. Storage builds, mild US weather pressure pre-MCX open Thursday.",
-    "excerpt": "WHAT HAPPENED MCX Natural Gas fell 2.80% to ₹305/mmBtu — the session's worst performer — while NYMEX Henry Hub dropped 1.17% to $3.26/mmBtu, signalling that US storage builds and above-normal mild tem",
-    "date": "2026-11-11T18:00:40.389Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Nat Gas",
-      "MCX Silver",
-      "MCX Gold"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 305
-  },
-  {
-    "type": "hawk-scan",
-    "slug": "2026-11-11-mcx-nat-gas-spikes-6-83-to-311-mmbtu-withdrawal-season-begin",
-    "href": "/articles/2026-11-11-mcx-nat-gas-spikes-6-83-to-311-mmbtu-withdrawal-season-begin",
-    "title": "MCX Nat Gas spikes 6.83% to ₹311/mmBtu — withdrawal season begins",
-    "description": "MCX Nat Gas ₹311 +6.83% as winter demand season kicks off; Henry Hub $3.31 tracking storage draw signals.",
-    "excerpt": "TRIGGER MCX Natural Gas has surged 6.83% to ₹311.10/mmBtu, crossing the 3% Hawk-Scan threshold as the Northern Hemisphere enters the November–March withdrawal season when US storage draws accelerate. ",
-    "date": "2026-11-11T10:26:42.035Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Nat Gas",
-      "MCX Gold",
-      "Henry Hub",
-      "Storage Draw"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 311
-  },
-  {
     "type": "brief",
     "slug": "edition-144",
     "href": "/briefs/edition-144",
@@ -2513,24 +1756,6 @@
       "options"
     ],
     "priceAtPublish": 0
-  },
-  {
-    "type": "article",
-    "slug": "2026-11-09-mcx-crude-crashes-2-16-demand-destruction-fears-grip-energy",
-    "href": "/articles/2026-11-09-mcx-crude-crashes-2-16-demand-destruction-fears-grip-energy",
-    "title": "MCX Crude Crashes 2.16% — Demand Destruction Fears Grip Energy",
-    "description": "MCX Crude ₹8275/bbl, -2.16% on demand concerns amid broader risk-off. WTI weakness signals refinery seasonality + macro slowdown anxiety.",
-    "excerpt": "WHAT HAPPENED MCX Crude has collapsed ₹179/bbl to ₹8275 (a -2.16% session decline), with WTI sliding $1.86 to $88.09 — the sharpest 4-hour move in 11 days. The trigger is not geopolitical: no Hormuz d",
-    "date": "2026-11-09T17:18:00.000Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Crude"
-    ],
-    "commodity": "MCX Crude",
-    "commodities": [
-      "MCX Crude"
-    ],
-    "priceAtPublish": 8275
   },
   {
     "type": "brief",
@@ -2677,47 +1902,6 @@
     "priceAtPublish": 0
   },
   {
-    "type": "hawk-scan",
-    "slug": "2026-11-04-mcx-crude-plunges-7-44-below-8-315-wti-weakness-amid-refiner",
-    "href": "/articles/2026-11-04-mcx-crude-plunges-7-44-below-8-315-wti-weakness-amid-refiner",
-    "title": "MCX Crude plunges 7.44% below ₹8,315 — WTI weakness amid refinery maintenance season",
-    "description": "MCX Crude ₹8,315 · -7.44% · PLUNGING. WTI $87.69 session -8.67%; US refinery turnarounds in November suppress crude demand.",
-    "excerpt": "TRIGGER MCX Crude has collapsed 7.44% to ₹8,315/bbl as WTI fell 8.67% to $87.69/bbl, consistent with seasonal US refinery maintenance turnarounds reducing crude intake in early November. PRICE ₹8,315/",
-    "date": "2026-11-04T23:28:00.000Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Crude",
-      "MCX Nat Gas",
-      "WTI",
-      "Refinery Maintenance"
-    ],
-    "commodity": "MCX Crude",
-    "commodities": [
-      "MCX Crude"
-    ],
-    "priceAtPublish": 8315
-  },
-  {
-    "type": "hawk-scan",
-    "slug": "2026-11-04-mcx-silver-breaks-3-94-above-resistance-186-601-kg",
-    "href": "/articles/2026-11-04-mcx-silver-breaks-3-94-above-resistance-186-601-kg",
-    "title": "MCX Silver breaks 3.94% above resistance — ₹186,601/kg",
-    "description": "MCX Silver +3.94% to ₹186,601/kg triggers Hawk-Scan. Gold +2.44%. USD/INR ₹94.75.",
-    "excerpt": "TRIGGER MCX Silver has surged 3.94% to ₹186,601/kg, exceeding the 3% Hawk-Scan threshold — the largest single-day move in 20 days and the first break above intraday resistance at ₹187,200. PRICE ₹186,",
-    "date": "2026-11-04T10:02:08.885Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Silver",
-      "MCX Gold",
-      "MCX Nat Gas"
-    ],
-    "commodity": "MCX Silver",
-    "commodities": [
-      "MCX Silver"
-    ],
-    "priceAtPublish": 186601
-  },
-  {
     "type": "brief",
     "slug": "edition-140",
     "href": "/briefs/edition-140",
@@ -2758,27 +1942,6 @@
     "priceAtPublish": 0
   },
   {
-    "type": "article",
-    "slug": "2026-11-03-mcx-crude-falls-2-94-on-us-refinery-maintenance-headwind",
-    "href": "/articles/2026-11-03-mcx-crude-falls-2-94-on-us-refinery-maintenance-headwind",
-    "title": "MCX Crude Falls 2.94% on US Refinery Maintenance Headwind",
-    "description": "MCX Crude ₹9088/bbl down 2.94% as COMEX WTI flat; seasonal US refinery turnarounds depress demand. Silver outpaces losses at -2.31%. Expected MCX open gap: ₹85–95/bbl lower.",
-    "excerpt": "WHAT HAPPENED MCX Crude fell 2.94% to ₹9088/bbl while COMEX WTI held flat at $95.92/bbl, revealing a rupee-led selloff rather than a fundamental crude supply shock. The divergence signals that the dec",
-    "date": "2026-11-03T17:48:22.510Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Crude",
-      "MCX Silver",
-      "WTI",
-      "Refinery Maintenance"
-    ],
-    "commodity": "MCX Crude",
-    "commodities": [
-      "MCX Crude"
-    ],
-    "priceAtPublish": 9088
-  },
-  {
     "type": "brief",
     "slug": "edition-139",
     "href": "/briefs/edition-139",
@@ -2817,27 +1980,6 @@
       "macro"
     ],
     "priceAtPublish": 0
-  },
-  {
-    "type": "hawk-scan",
-    "slug": "2026-11-02-hawk-scan-mcx-crude-falls-4-90-to-9-462-refinery-maintenance",
-    "href": "/articles/2026-11-02-hawk-scan-mcx-crude-falls-4-90-to-9-462-refinery-maintenance",
-    "title": "MCX Crude: Falls 4.90% to ₹9,462 — Refinery maintenance headwind",
-    "description": "MCX Crude plunged 4.90% to ₹9,462/bbl as WTI fell 4.78% on seasonal US refinery turnarounds and demand fade post-summer.",
-    "excerpt": "TRIGGER MCX Crude has fallen 4.90% to ₹9,462/bbl as WTI declined 4.78% to $99.76/bbl, consistent with seasonal US refinery maintenance turnarounds (Sep–Oct) depressing crude demand. PRICE ₹9,462/bbl ·",
-    "date": "2026-11-02T10:10:42.862Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Crude",
-      "MCX Silver",
-      "Energy",
-      "WTI"
-    ],
-    "commodity": "MCX Crude",
-    "commodities": [
-      "MCX Crude"
-    ],
-    "priceAtPublish": 9462
   },
   {
     "type": "brief",
@@ -2904,26 +2046,6 @@
     "premium": true
   },
   {
-    "type": "article",
-    "slug": "2026-10-30-mcx-silver-crashes-5-1-industrial-demand-fears-trigger-sello",
-    "href": "/articles/2026-10-30-mcx-silver-crashes-5-1-industrial-demand-fears-trigger-sello",
-    "title": "MCX Silver Crashes 5.1% — Industrial Demand Fears Trigger Selloff",
-    "description": "MCX Silver plunges ₹179,736/kg (-5.13%) as gold-silver ratio widens; industrial cycle concerns weigh on solar & semiconductor demand.",
-    "excerpt": "WHAT HAPPENED Silver is selling off twice as hard as gold — MCX Silver down 5.13% to ₹179,736/kg while gold declined 1.93% — which reveals the market is liquidating silver-specific industrial position",
-    "date": "2026-10-30T21:21:00.000Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Silver",
-      "MCX Gold",
-      "Industrial Metals"
-    ],
-    "commodity": "MCX Silver",
-    "commodities": [
-      "MCX Silver"
-    ],
-    "priceAtPublish": 179736
-  },
-  {
     "type": "brief",
     "slug": "edition-137",
     "href": "/briefs/edition-137",
@@ -2986,24 +2108,6 @@
     "priceAtPublish": 0
   },
   {
-    "type": "article",
-    "slug": "2026-10-29-mcx-nat-gas-crashes-2-55-on-storage-surplus-signal",
-    "href": "/articles/2026-10-29-mcx-nat-gas-crashes-2-55-on-storage-surplus-signal",
-    "title": "MCX Nat Gas Crashes 2.55% on Storage Surplus Signal",
-    "description": "MCX Natural Gas ₹283/mmBtu down 2.55% as Henry Hub weakness signals US storage above seasonal norms, pressuring LNG import economics for India.",
-    "excerpt": "WHAT HAPPENED MCX Natural Gas is collapsing harder than every other commodity in the evening session — down 2.55% to ₹283.20/mmBtu — while gold, silver, and crude are flat-to-modest red. This divergen",
-    "date": "2026-10-29T16:02:54.297Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Nat Gas"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 283
-  },
-  {
     "type": "brief",
     "slug": "edition-136",
     "href": "/briefs/edition-136",
@@ -3042,24 +2146,6 @@
       "macro"
     ],
     "priceAtPublish": 0
-  },
-  {
-    "type": "article",
-    "slug": "2026-10-28-mcx-crude-surges-past-9855-energy-complex-signals-tighter-su",
-    "href": "/articles/2026-10-28-mcx-crude-surges-past-9855-energy-complex-signals-tighter-su",
-    "title": "MCX Crude Surges Past ₹9855 — Energy Complex Signals Tighter Supply",
-    "description": "MCX Crude +2.34% to ₹9855/bbl as energy complex rallies; natural gas +2.18%. No geopolitical trigger evident — seasonal refinery maintenance or demand resilience driving move.",
-    "excerpt": "WHAT HAPPENED MCX Crude has climbed 2.34% to ₹9,855/bbl during the evening session, with natural gas advancing 2.18% simultaneously — a rare energy complex co-move that signals supply constraint rathe",
-    "date": "2026-10-28T21:28:00.000Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Crude"
-    ],
-    "commodity": "MCX Crude",
-    "commodities": [
-      "MCX Crude"
-    ],
-    "priceAtPublish": 9855
   },
   {
     "type": "article",
@@ -3151,27 +2237,6 @@
     "priceAtPublish": 0
   },
   {
-    "type": "hawk-scan",
-    "slug": "2026-10-27-mcx-nat-gas-spikes-17-to-293-mmbtu-winter-demand-signals",
-    "href": "/articles/2026-10-27-mcx-nat-gas-spikes-17-to-293-mmbtu-winter-demand-signals",
-    "title": "MCX Nat Gas spikes 17% to ₹293/mmBtu — winter demand signals",
-    "description": "MCX Nat Gas +17.03% to ₹293/mmBtu. HAWK trigger fired. Henry Hub strength amid US heating season onset.",
-    "excerpt": "TRIGGER MCX Natural Gas has surged 17.03% to ₹293/mmBtu, breaking above the prior session close of ₹250/mmBtu — consistent with early-season heating demand forecasts and potential US weather-driven in",
-    "date": "2026-10-27T08:26:26.405Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Nat Gas",
-      "MCX Silver",
-      "Henry Hub",
-      "Winter Demand"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 293
-  },
-  {
     "type": "brief",
     "slug": "edition-134",
     "href": "/briefs/edition-134",
@@ -3211,44 +2276,6 @@
       "silver"
     ],
     "priceAtPublish": 0
-  },
-  {
-    "type": "hawk-scan",
-    "slug": "2026-10-26-mcx-nat-gas-breaks-above-20-day-sma-at-246-end-of-injection-",
-    "href": "/articles/2026-10-26-mcx-nat-gas-breaks-above-20-day-sma-at-246-end-of-injection-",
-    "title": "MCX Nat Gas breaks above 20-day SMA at ₹246 — end-of-injection season tightness",
-    "description": "MCX Nat Gas +3.01% to ₹246/mmBtu. Hawked on 3% threshold breach amid Henry Hub strength.",
-    "excerpt": "TRIGGER MCX Natural Gas surged 3.01% to ₹246.20/mmBtu, breaching the 20-day simple moving average (₹291 is now resistance target) as Henry Hub gas recovered to $3.02/mmBtu amid tightening US storage a",
-    "date": "2026-10-26T20:39:00.000Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Nat Gas"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 246
-  },
-  {
-    "type": "hawk-scan",
-    "slug": "2026-10-26-mcx-nat-gas-breaks-below-20-sma-as-henry-hub-dips-4-1",
-    "href": "/articles/2026-10-26-mcx-nat-gas-breaks-below-20-sma-as-henry-hub-dips-4-1",
-    "title": "MCX Nat Gas breaks below 20-SMA as Henry Hub dips 4.1%",
-    "description": "MCX Nat Gas ₹242/mmBtu, down 4.04%. Henry Hub weakness amid mild weather outlook.",
-    "excerpt": "TRIGGER MCX Natural Gas has fallen 4.04% to ₹242/mmBtu, breaching the 20-day simple moving average (₹291) as Henry Hub declined 4.12% to $3.01/mmBtu on mild US weather forecasts reducing heating deman",
-    "date": "2026-10-26T08:11:59.441Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Nat Gas",
-      "MCX Crude",
-      "Henry Hub"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 242
   },
   {
     "type": "brief",
@@ -3336,27 +2363,6 @@
     "premium": true
   },
   {
-    "type": "hawk-scan",
-    "slug": "2026-10-23-mcx-nat-gas-breaks-below-260-on-henry-hub-weakness-3-31-plun",
-    "href": "/articles/2026-10-23-mcx-nat-gas-breaks-below-260-on-henry-hub-weakness-3-31-plun",
-    "title": "MCX Nat Gas breaks below ₹260 on Henry Hub weakness — 3.31% plunge",
-    "description": "MCX Nat Gas ₹260/mmBtu, down 3.31%. Henry Hub $3.12 signals US storage surplus and mild weather outlook.",
-    "excerpt": "TRIGGER MCX Natural Gas has fallen 3.31% to ₹259.70/mmBtu as Henry Hub retreated to $3.12/mmBtu, signaling US storage building above seasonal norms during the tail end of injection season. PRICE ₹259.",
-    "date": "2026-10-23T08:01:10.219Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Nat Gas",
-      "MCX Silver",
-      "Henry Hub",
-      "Storage"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 260
-  },
-  {
     "type": "brief",
     "slug": "edition-132",
     "href": "/briefs/edition-132",
@@ -3424,26 +2430,6 @@
     "priceAtPublish": 0
   },
   {
-    "type": "hawk-scan",
-    "slug": "2026-10-22-mcx-crude-3-12-to-9487-bbl-wti-breakout-stalls-at-resistance",
-    "href": "/articles/2026-10-22-mcx-crude-3-12-to-9487-bbl-wti-breakout-stalls-at-resistance",
-    "title": "MCX Crude +3.12% to ₹9487/bbl — WTI breakout stalls at resistance",
-    "description": "MCX Crude surged 3.12% to ₹9487/bbl as WTI tested $100. Silver down 2.53%. Refinery demand signal unclear.",
-    "excerpt": "TRIGGER MCX Crude has spiked 3.12% to ₹9487/bbl as WTI ($99.87) approaches the psychological $100 level; Brent at $112.24 holds a $12.37 premium, typical of North Sea seasonal maintenance and no activ",
-    "date": "2026-10-22T08:01:40.126Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Crude",
-      "MCX Silver",
-      "MCX Copper"
-    ],
-    "commodity": "MCX Crude",
-    "commodities": [
-      "MCX Crude"
-    ],
-    "priceAtPublish": 9487
-  },
-  {
     "type": "brief",
     "slug": "edition-131",
     "href": "/briefs/edition-131",
@@ -3483,27 +2469,6 @@
       "gold"
     ],
     "priceAtPublish": 0
-  },
-  {
-    "type": "hawk-scan",
-    "slug": "2026-10-21-mcx-nat-gas-plunges-4-15-to-280-mmbtu-breaches-support",
-    "href": "/articles/2026-10-21-mcx-nat-gas-plunges-4-15-to-280-mmbtu-breaches-support",
-    "title": "MCX Nat Gas plunges 4.15% to ₹280/mmBtu — breaches support",
-    "description": "MCX Nat Gas ₹280/mmBtu · -4.15% · PLUNGING. Henry Hub weakness + storage surplus signal.",
-    "excerpt": "TRIGGER MCX Natural Gas has fallen 4.15% to ₹280/mmBtu, breaking through the ₹279 support level for the first time in the current 20-day cycle as Henry Hub weakness extends into Asia during the tail e",
-    "date": "2026-10-21T08:03:18.649Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Nat Gas",
-      "MCX Crude",
-      "Henry Hub",
-      "EIA Storage"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 280
   },
   {
     "type": "brief",
@@ -3674,42 +2639,6 @@
     "premium": true
   },
   {
-    "type": "hawk-scan",
-    "slug": "2026-10-16-hawk-scan-mcx-crude-surges-3-08-to-9566-bbl-on-wti-strength",
-    "href": "/articles/2026-10-16-hawk-scan-mcx-crude-surges-3-08-to-9566-bbl-on-wti-strength",
-    "title": "MCX Crude surges 3.08% to ₹9566/bbl on WTI strength",
-    "description": "MCX Crude ₹9566/bbl +3.08% SURGING. WTI $98.35 rallies amid refinery maintenance fade backdrop.",
-    "excerpt": "TRIGGER MCX Crude has rallied 3.08% to ₹9,566/bbl, with WTI climbing to $98.35/bbl as US refinery maintenance turnarounds in late Q3 have not yet fully cleared their seasonal demand trough. PRICE ₹9,5",
-    "date": "2026-10-16T16:57:39.195Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Crude"
-    ],
-    "commodity": "MCX Crude",
-    "commodities": [
-      "MCX Crude"
-    ],
-    "priceAtPublish": 9566
-  },
-  {
-    "type": "article",
-    "slug": "2026-10-16-mcx-nat-gas-crashes-2-8-as-henry-hub-weakens-on-mild-weather",
-    "href": "/articles/2026-10-16-mcx-nat-gas-crashes-2-8-as-henry-hub-weakens-on-mild-weather",
-    "title": "MCX Nat Gas Crashes 2.8% as Henry Hub Weakens on Mild Weather",
-    "description": "MCX Natural Gas ₹295/mmBtu, down 2.80%. Henry Hub $3.10 signals end of injection-season tightness. Watch ₹290 support into close.",
-    "excerpt": "WHAT HAPPENED MCX Natural Gas fell 2.80% to ₹294.90/mmBtu while the broader commodity complex — gold, silver, copper — all advanced on dollar weakness, signaling that natgas is selling off on supply f",
-    "date": "2026-10-16T12:43:10.109Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Nat Gas"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 295
-  },
-  {
     "type": "brief",
     "slug": "edition-128",
     "href": "/briefs/edition-128",
@@ -3840,27 +2769,6 @@
     "priceAtPublish": 0
   },
   {
-    "type": "article",
-    "slug": "2026-10-14-mcx-nat-gas-falls-2-1-as-henry-hub-weakens-on-storage-surplu",
-    "href": "/articles/2026-10-14-mcx-nat-gas-falls-2-1-as-henry-hub-weakens-on-storage-surplu",
-    "title": "MCX Nat Gas Falls 2.1% as Henry Hub Weakens on Storage Surplus",
-    "description": "MCX Nat Gas ₹308/mmBtu drops 2.1% amid US storage surplus signals; Henry Hub at $3.25 pressures Asian LNG demand.",
-    "excerpt": "WHAT HAPPENED MCX Natural Gas has fallen ₹9.50/mmBtu (2.10%) to ₹308.00/mmBtu, tracking a weakening Henry Hub at $3.25/mmBtu (down 1.6% session). The move reveals renewed bearishness on US natural gas",
-    "date": "2026-10-14T13:39:33.567Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Nat Gas",
-      "MCX Silver",
-      "Henry Hub",
-      "LNG"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 308
-  },
-  {
     "type": "brief",
     "slug": "edition-126",
     "href": "/briefs/edition-126",
@@ -3964,26 +2872,6 @@
     "priceAtPublish": 0
   },
   {
-    "type": "hawk-scan",
-    "slug": "2026-10-12-mcx-nat-gas-breaks-3-lower-as-henry-hub-weakness-signals-sto",
-    "href": "/articles/2026-10-12-mcx-nat-gas-breaks-3-lower-as-henry-hub-weakness-signals-sto",
-    "title": "MCX Nat Gas breaks 3% lower as Henry Hub weakness signals storage surplus",
-    "description": "₹302/mmBtu · -3.52% · Natural gas plunges past support on US storage build above seasonal norms.",
-    "excerpt": "TRIGGER MCX Natural Gas has fallen 3.52% to ₹302/mmBtu, breaching the Hawk-Scan threshold as NYMEX Henry Hub weakness (-3.89% to $3.14) signals US storage builds are running above 5-year seasonal aver",
-    "date": "2026-10-12T09:54:05.336Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Nat Gas",
-      "Henry Hub",
-      "Storage"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 302
-  },
-  {
     "type": "brief",
     "slug": "edition-124",
     "href": "/briefs/edition-124",
@@ -4049,24 +2937,6 @@
     "premium": true
   },
   {
-    "type": "hawk-scan",
-    "slug": "2026-10-09-hawk-scan-mcx-nat-gas-313-breaks-week-high-on-henry-hub-stre",
-    "href": "/articles/2026-10-09-hawk-scan-mcx-nat-gas-313-breaks-week-high-on-henry-hub-stre",
-    "title": "MCX Nat Gas: ₹313 breaks week high on Henry Hub strength",
-    "description": "MCX Nat Gas +3.17% to ₹313/mmBtu. Henry Hub $3.22 (+2.32%) signals demand shift.",
-    "excerpt": "TRIGGER MCX Natural Gas has risen 3.17% to ₹313/mmBtu, breaching the week's prior high of ₹319 for the first time in 5 sessions, as Henry Hub posted a 2.32% gain to $3.22/mmBtu. PRICE ₹313/mmBtu · +3.",
-    "date": "2026-10-09T16:35:19.877Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Nat Gas"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 313
-  },
-  {
     "type": "brief",
     "slug": "edition-123",
     "href": "/briefs/edition-123",
@@ -4127,47 +2997,6 @@
       "multi"
     ],
     "priceAtPublish": 0
-  },
-  {
-    "type": "article",
-    "slug": "2026-10-08-mcx-nat-gas-tumbles-2-83-as-henry-hub-weakens",
-    "href": "/articles/2026-10-08-mcx-nat-gas-tumbles-2-83-as-henry-hub-weakens",
-    "title": "MCX Nat Gas Tumbles 2.83% as Henry Hub Weakens",
-    "description": "MCX Natural Gas falls to ₹306/mmBtu on softer Henry Hub demand. Crude rallies 3.13% to ₹8820/bbl, diverging from gas weakness.",
-    "excerpt": "WHAT HAPPENED MCX Natural Gas has surrendered 2.83% to ₹306/mmBtu while crude rallies hard—a rare divergence that signals Henry Hub weakness is outpacing global energy demand optimism. The pullback fr",
-    "date": "2026-10-08T16:55:27.682Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Nat Gas",
-      "MCX Crude",
-      "Henry Hub",
-      "Energy"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 306
-  },
-  {
-    "type": "hawk-scan",
-    "slug": "2026-10-08-hawk-scan-mcx-crude-surges-3-74-to-8-871-bbl-on-eia-draw",
-    "href": "/articles/2026-10-08-hawk-scan-mcx-crude-surges-3-74-to-8-871-bbl-on-eia-draw",
-    "title": "MCX Crude Surges 3.74% to ₹8,871/bbl on EIA Draw",
-    "description": "MCX Crude ₹8,871/bbl · +3.74% · EIA crude inventory draw signals tightening US supply.",
-    "excerpt": "TRIGGER MCX Crude has surged 3.74% to ₹8,871/bbl as the EIA weekly petroleum report showed a crude inventory draw of 0.0M barrels for the week ending October 2, signalling supply tightness despite a f",
-    "date": "2026-10-08T09:36:27.538Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Crude",
-      "MCX Nat Gas",
-      "MCX Silver"
-    ],
-    "commodity": "MCX Crude",
-    "commodities": [
-      "MCX Crude"
-    ],
-    "priceAtPublish": 8871
   },
   {
     "type": "brief",
@@ -4338,26 +3167,6 @@
       "multi"
     ],
     "priceAtPublish": 0
-  },
-  {
-    "type": "article",
-    "slug": "2026-10-05-mcx-nat-gas-rallies-2-on-henry-hub-strength-gold-holds-stead",
-    "href": "/articles/2026-10-05-mcx-nat-gas-rallies-2-on-henry-hub-strength-gold-holds-stead",
-    "title": "MCX Nat Gas Rallies 2% on Henry Hub Strength, Gold Holds Steady",
-    "description": "MCX Nat Gas ₹293/mmBtu (+2.02%) tracks Henry Hub recovery. Gold ₹149,900 flat. Crude weakness at ₹8,725 signals demand caution.",
-    "excerpt": "WHAT HAPPENED MCX Natural Gas has broken out with a ₹292.90/mmBtu surge (+2.02%) while gold and crude show divergent signals, revealing a structural split in the commodity complex. Henry Hub (the glob",
-    "date": "2026-10-05T09:41:58.070Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Nat Gas",
-      "MCX Gold",
-      "MCX Crude"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 293
   },
   {
     "type": "brief",
@@ -4614,45 +3423,6 @@
     "priceAtPublish": 0
   },
   {
-    "type": "hawk-scan",
-    "slug": "2026-09-28-mcx-crude-breaks-4-refinery-maintenance-seasonality-wti-hold",
-    "href": "/articles/2026-09-28-mcx-crude-breaks-4-refinery-maintenance-seasonality-wti-hold",
-    "title": "MCX Crude breaks 4% — refinery maintenance seasonality, WTI holds $92.84",
-    "description": "MCX Crude ₹8,904/bbl, down 4.00%. No geopolitical trigger detected; Sep–Oct refinery turnarounds typical.",
-    "excerpt": "TRIGGER MCX Crude has fallen 4.00% to ₹8,904/bbl as US refinery maintenance turnarounds intensify in September–October, reducing crude throughput demand from refiners. PRICE ₹8,904/bbl · −4.00% · PLUN",
-    "date": "2026-09-28T17:37:24.109Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Crude"
-    ],
-    "commodity": "MCX Crude",
-    "commodities": [
-      "MCX Crude"
-    ],
-    "priceAtPublish": 8904
-  },
-  {
-    "type": "hawk-scan",
-    "slug": "2026-09-28-mcx-crude-surges-9195-bbl-3-92-spike-above-hawk-threshold",
-    "href": "/articles/2026-09-28-mcx-crude-surges-9195-bbl-3-92-spike-above-hawk-threshold",
-    "title": "MCX Crude surges ₹9195/bbl — 3.92% spike above Hawk threshold",
-    "description": "MCX Crude +3.92% to ₹9,195/bbl. WTI $95.20. Trigger: 3% move threshold breached.",
-    "excerpt": "TRIGGER MCX Crude has spiked 3.92% to ₹9,195/bbl — exceeding the 3% Hawk-Scan threshold — as WTI tracks $95.20 amid steady geopolitical undertone and no active relief signals from US refinery maintena",
-    "date": "2026-09-28T09:02:14.406Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Crude",
-      "MCX Silver",
-      "MCX Nat Gas",
-      "Crude Oil"
-    ],
-    "commodity": "MCX Crude",
-    "commodities": [
-      "MCX Crude"
-    ],
-    "priceAtPublish": 9195
-  },
-  {
     "type": "brief",
     "slug": "edition-115",
     "href": "/briefs/edition-115",
@@ -4755,47 +3525,6 @@
       "macro"
     ],
     "priceAtPublish": 0
-  },
-  {
-    "type": "hawk-scan",
-    "slug": "2026-09-24-hawk-scan-mcx-nat-gas-9-34-to-317-storage-draw-signal",
-    "href": "/articles/2026-09-24-hawk-scan-mcx-nat-gas-9-34-to-317-storage-draw-signal",
-    "title": "MCX Nat Gas: +9.34% to ₹317 — storage draw signal",
-    "description": "MCX Natural Gas spiked 9.34% to ₹317/mmBtu. Henry Hub at $3.37 tracking EIA storage data.",
-    "excerpt": "TRIGGER MCX Natural Gas has surged 9.34% to ₹317.10/mmBtu as Henry Hub ($3.37) broke above the $3.25 pivot — likely triggered by a larger-than-seasonal EIA storage draw reported Thursday evening (8:00",
-    "date": "2026-09-24T23:11:00.000Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Nat Gas",
-      "Henry Hub",
-      "EIA Storage"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 317
-  },
-  {
-    "type": "article",
-    "slug": "2026-09-24-mcx-crude-surges-9058-bbl-energy-complex-tightens",
-    "href": "/articles/2026-09-24-mcx-crude-surges-9058-bbl-energy-complex-tightens",
-    "title": "MCX Crude Surges ₹9058/bbl—Energy Complex Tightens",
-    "description": "MCX Crude +2.26% to ₹9058/bbl as energy sector rallies. WTI at $94.40 signals physical demand, not geopolitical shock. OMC fuel procurement costs rising.",
-    "excerpt": "WHAT HAPPENED MCX Crude has rallied ₹9058/bbl (+2.26%) while simultaneously MCX Natural Gas climbed +1.87% — a coordinated energy-sector move that rules out single-commodity liquidation and points ins",
-    "date": "2026-09-24T14:04:00.000Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Crude",
-      "Energy",
-      "WTI",
-      "Intraday"
-    ],
-    "commodity": "MCX Crude",
-    "commodities": [
-      "MCX Crude"
-    ],
-    "priceAtPublish": 9058
   },
   {
     "type": "brief",
@@ -4901,27 +3630,6 @@
   },
   {
     "type": "article",
-    "slug": "2026-09-22-mcx-nat-gas-rallies-2-4-on-henry-hub-strength",
-    "href": "/articles/2026-09-22-mcx-nat-gas-rallies-2-4-on-henry-hub-strength",
-    "title": "MCX Nat Gas Rallies 2.4% on Henry Hub Strength",
-    "description": "MCX Nat Gas at ₹283/mmBtu +2.39% as Henry Hub climbs 3.5%. US LNG export economics tightening; India LNG importers face margin squeeze.",
-    "excerpt": "WHAT HAPPENED MCX Natural Gas surged ₹2.39% to ₹283/mmBtu while the rest of the commodity complex stayed muted — a signal that gas-specific supply tightening, not broad commodity strength, is driving ",
-    "date": "2026-09-22T23:07:00.000Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Nat Gas",
-      "Henry Hub",
-      "LNG",
-      "India"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 283
-  },
-  {
-    "type": "article",
     "slug": "2026-09-22-mcx-close-23sep2026-silver-surge-crude-plunge",
     "href": "/articles/2026-09-22-mcx-close-23sep2026-silver-surge-crude-plunge",
     "title": "MCX Close 23 Sep: Silver Surge, Crude Plunges on Demand Fears",
@@ -4941,27 +3649,6 @@
       "multi"
     ],
     "priceAtPublish": 0
-  },
-  {
-    "type": "article",
-    "slug": "2026-09-22-mcx-crude-falls-2-3-as-us-refinery-maintenance-erodes-demand",
-    "href": "/articles/2026-09-22-mcx-crude-falls-2-3-as-us-refinery-maintenance-erodes-demand",
-    "title": "MCX Crude Falls 2.3% as US Refinery Maintenance Erodes Demand",
-    "description": "MCX Crude drops to ₹8745/bbl on seasonal US refinery turnarounds. WTI weakness transmits at ₹95.8 per dollar. Indian import bill at risk if trend sustains.",
-    "excerpt": "WHAT HAPPENED MCX Crude has fallen ₹201/bbl to ₹8745 (a 2.30% decline), with WTI at $91.27 confirming the move. The trigger is not geopolitical — no active Hormuz, OPEC, or sanctions narrative is acti",
-    "date": "2026-09-22T14:54:00.000Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Crude",
-      "WTI",
-      "Refinery Maintenance",
-      "Seasonal"
-    ],
-    "commodity": "MCX Crude",
-    "commodities": [
-      "MCX Crude"
-    ],
-    "priceAtPublish": 8745
   },
   {
     "type": "brief",
@@ -5024,27 +3711,6 @@
     "priceAtPublish": 0
   },
   {
-    "type": "hawk-scan",
-    "slug": "2026-09-21-hawk-scan-mcx-crude-6-75-plunge-to-9-029-refinery-maintenanc",
-    "href": "/articles/2026-09-21-hawk-scan-mcx-crude-6-75-plunge-to-9-029-refinery-maintenanc",
-    "title": "MCX Crude: 6.75% plunge to ₹9,029 — refinery maintenance season",
-    "description": "MCX Crude ₹9,029/bbl, down 6.75%. WTI $94.27. Seasonal refinery turnarounds + weak demand signal.",
-    "excerpt": "TRIGGER MCX Crude has fallen 6.75% to ₹9,029/bbl as WTI retreated to $94.27, with no active geopolitical supply disruption reported — consistent with September–October refinery maintenance turnarounds",
-    "date": "2026-09-21T13:46:00.000Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Crude",
-      "MCX Nat Gas",
-      "WTI",
-      "Refinery Maintenance"
-    ],
-    "commodity": "MCX Crude",
-    "commodities": [
-      "MCX Crude"
-    ],
-    "priceAtPublish": 9029
-  },
-  {
     "type": "brief",
     "slug": "edition-110",
     "href": "/briefs/edition-110",
@@ -5084,69 +3750,6 @@
       "copper"
     ],
     "priceAtPublish": 0
-  },
-  {
-    "type": "article",
-    "slug": "2026-09-18-mcx-crude-falls-2-14-as-us-refinery-demand-weakens",
-    "href": "/articles/2026-09-18-mcx-crude-falls-2-14-as-us-refinery-demand-weakens",
-    "title": "MCX Crude Falls 2.14% as US Refinery Demand Weakens",
-    "description": "MCX Crude at ₹9699/bbl, down 2.14%, signals seasonal refinery maintenance choking demand. WTI $96.62 pressured by falling gasoline inventories post–Labour Day.",
-    "excerpt": "WHAT HAPPENED MCX Crude has fallen ₹207/bbl (2.14%) to ₹9699/bbl, tracking WTI's retreat to $96.62/bbl — a move consistent with the US driving season fade and the onset of September–October refinery t",
-    "date": "2026-09-18T22:04:00.000Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Crude",
-      "WTI",
-      "Refinery Maintenance"
-    ],
-    "commodity": "MCX Crude",
-    "commodities": [
-      "MCX Crude"
-    ],
-    "priceAtPublish": 9699
-  },
-  {
-    "type": "article",
-    "slug": "2026-09-18-mcx-nat-gas-rallies-2-3-as-henry-hub-signals-injection-seaso",
-    "href": "/articles/2026-09-18-mcx-nat-gas-rallies-2-3-as-henry-hub-signals-injection-seaso",
-    "title": "MCX Nat Gas Rallies 2.3% as Henry Hub Signals Injection Season Tightness",
-    "description": "MCX Natural Gas jumps to ₹281/mmBtu (+2.30%) — Henry Hub strength amid storage data divergence triggers Indian LNG margin squeeze.",
-    "excerpt": "WHAT HAPPENED MCX Natural Gas has surged 2.30% to ₹281/mmBtu — the session high — signalling renewed strength in Henry Hub-linked valuations as the US enters late-injection season. Henry Hub itself tr",
-    "date": "2026-09-18T17:51:00.000Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Nat Gas",
-      "Henry Hub",
-      "LNG",
-      "Energy"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 281
-  },
-  {
-    "type": "article",
-    "slug": "2026-09-18-mcx-crude-falls-2-36-as-us-refinery-maintenance-weighs",
-    "href": "/articles/2026-09-18-mcx-crude-falls-2-36-as-us-refinery-maintenance-weighs",
-    "title": "MCX Crude Falls 2.36% as US Refinery Maintenance Weighs",
-    "description": "MCX Crude at ₹9519/bbl; WTI weakness signals seasonal refinery turnarounds, not demand destruction. Silver rallies 1.78%.",
-    "excerpt": "WHAT HAPPENED MCX Crude has fallen ₹225/bbl (2.36%) to ₹9519/bbl, while WTI dropped to $99.58, matching the typical September refinery maintenance cycle in the US. This is not a demand-destruction sig",
-    "date": "2026-09-18T07:10:00.000Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Crude",
-      "MCX Nat Gas",
-      "MCX Silver",
-      "Energy",
-      "Seasonal"
-    ],
-    "commodity": "MCX Crude",
-    "commodities": [
-      "MCX Crude"
-    ],
-    "priceAtPublish": 9519
   },
   {
     "type": "brief",
@@ -5253,27 +3856,6 @@
     "priceAtPublish": 0
   },
   {
-    "type": "article",
-    "slug": "2026-09-16-mcx-crude-breaks-10k-on-refinery-maintenance-silver-defies-w",
-    "href": "/articles/2026-09-16-mcx-crude-breaks-10k-on-refinery-maintenance-silver-defies-w",
-    "title": "MCX Crude Breaks ₹10k on Refinery Maintenance, Silver Defies Weakness",
-    "description": "MCX Crude tumbles ₹200/bbl (-2.0%) to ₹9996 as Northern Hemisphere refinery turnarounds cut demand. Silver rallies ₹3,440/kg (+1.47%) — safe-haven bid amid energy weakness.",
-    "excerpt": "WHAT HAPPENED MCX Crude has pierced the ₹10,000/bbl psychological level, settling at ₹9996 (down ₹200/bbl, -2.0%) while COMEX WTI fell $2.09/bbl to $104.10. The breakdown is not geopolitical — no Horm",
-    "date": "2026-09-16T07:58:02.710Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Crude",
-      "MCX Silver",
-      "Energy",
-      "Safe Haven"
-    ],
-    "commodity": "MCX Crude",
-    "commodities": [
-      "MCX Crude"
-    ],
-    "priceAtPublish": 9996
-  },
-  {
     "type": "brief",
     "slug": "edition-107",
     "href": "/briefs/edition-107",
@@ -5316,28 +3898,6 @@
   },
   {
     "type": "article",
-    "slug": "2026-09-15-mcx-nat-gas-surges-to-282-on-supply-tightness",
-    "href": "/articles/2026-09-15-mcx-nat-gas-surges-to-282-on-supply-tightness",
-    "title": "MCX Nat Gas Surges to ₹282 on Supply Tightness",
-    "description": "MCX Natural Gas +2.02% to ₹282/mmBtu alongside crude +1.45% signals energy complex supply concerns. Henry Hub rises as storage draws accelerate.",
-    "excerpt": "WHAT HAPPENED MCX Natural Gas has climbed ₹282.40/mmBtu (+2.02%) while crude oil simultaneously rallied +1.45%, signaling the energy complex is responding to a shared supply tightening narrative rathe",
-    "date": "2026-09-15T18:59:00.000Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Nat Gas",
-      "MCX Silver",
-      "Energy Complex",
-      "Henry Hub",
-      "Supply Risk"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 282
-  },
-  {
-    "type": "article",
     "slug": "2026-09-15-mcx-close-16sep2026-natgas-rally",
     "href": "/articles/2026-09-15-mcx-close-16sep2026-natgas-rally",
     "title": "MCX Close 16 Sep: NatGas Rallies +0.72%, Metals Fade",
@@ -5356,28 +3916,6 @@
       "multi"
     ],
     "priceAtPublish": 0
-  },
-  {
-    "type": "hawk-scan",
-    "slug": "2026-09-15-hawk-scan-mcx-crude-9-931-bbl-4-15-brent-wti-spread-signals-",
-    "href": "/articles/2026-09-15-hawk-scan-mcx-crude-9-931-bbl-4-15-brent-wti-spread-signals-",
-    "title": "MCX Crude: ₹9,931/bbl, +4.15% — Brent-WTI spread signals tightness",
-    "description": "MCX Crude surges ₹9,931/bbl (+4.15%) as WTI $103.55 breaks into triple digits; Brent-WTI spread at $0.84 suggests physical supply tightness, not geopolitical shock.",
-    "excerpt": "TRIGGER MCX Crude has risen 4.15% to ₹9,931/bbl as WTI climbed 2.20% to $103.55/bbl, crossing into three-digit pricing and signalling renewed supply-side tightness in the Northern Hemisphere. PRICE ₹9",
-    "date": "2026-09-15T13:35:00.000Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Crude",
-      "WTI",
-      "Brent",
-      "Supply",
-      "September Refinery Maintenance"
-    ],
-    "commodity": "MCX Crude",
-    "commodities": [
-      "MCX Crude"
-    ],
-    "priceAtPublish": 9931
   },
   {
     "type": "brief",
@@ -5484,27 +4022,6 @@
   },
   {
     "type": "article",
-    "slug": "2026-09-10-mcx-crude-rallies-2-as-wti-breaches-101-refinery-maintenance",
-    "href": "/articles/2026-09-10-mcx-crude-rallies-2-as-wti-breaches-101-refinery-maintenance",
-    "title": "MCX Crude Rallies 2% as WTI Breaches $101, Refinery Maintenance Looms",
-    "description": "MCX Crude Oil surges to ₹9,678/bbl (+2.08%) tracking WTI $101.85 amid US refinery turnarounds. Key support at ₹9,064.",
-    "excerpt": "WHAT HAPPENED MCX Crude Oil rallied ₹201/bbl (+2.08%) to ₹9,678/bbl, riding WTI's breach of $101.85/bbl, while MCX Natural Gas edged up just +1.09% to ₹270/mmBtu. The divergence is precise: crude is r",
-    "date": "2026-09-10T22:03:00.000Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Crude",
-      "WTI",
-      "MCX Nat Gas",
-      "Energy"
-    ],
-    "commodity": "MCX Crude",
-    "commodities": [
-      "MCX Crude"
-    ],
-    "priceAtPublish": 9678
-  },
-  {
-    "type": "article",
     "slug": "2026-09-10-mcx-close-11sep2026-crude-surge",
     "href": "/articles/2026-09-10-mcx-close-11sep2026-crude-surge",
     "title": "MCX Close 11Sep: Crude Surges +6.85%, Metals Fade",
@@ -5588,27 +4105,6 @@
     "priceAtPublish": 0
   },
   {
-    "type": "article",
-    "slug": "2026-09-09-mcx-crude-surges-2-40-to-8950-as-iran-tensions-lift-wti",
-    "href": "/articles/2026-09-09-mcx-crude-surges-2-40-to-8950-as-iran-tensions-lift-wti",
-    "title": "MCX Crude Surges 2.40% to ₹8950 as Iran Tensions Lift WTI",
-    "description": "MCX Crude Oil jumps ₹215/bbl to ₹8950 on Iran-US escalation near Hormuz. WTI at $94.62 signals insurance premium, not supply disruption yet. OMCs may pause petrol cuts.",
-    "excerpt": "WHAT HAPPENED MCX Crude Oil jumped ₹215/bbl to ₹8950 (+2.40%) in morning trade as WTI climbed $2.32 to $94.62/bbl, driven by news of Iran's attack on a US military base in Jordan and Iranian threats t",
-    "date": "2026-09-09T13:07:00.000Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Crude",
-      "Iran Tensions",
-      "Hormuz Strait",
-      "WTI"
-    ],
-    "commodity": "MCX Crude",
-    "commodities": [
-      "MCX Crude"
-    ],
-    "priceAtPublish": 8950
-  },
-  {
     "type": "brief",
     "slug": "edition-103",
     "href": "/briefs/edition-103",
@@ -5648,26 +4144,6 @@
       "macro"
     ],
     "priceAtPublish": 0
-  },
-  {
-    "type": "article",
-    "slug": "2026-09-08-mcx-nat-gas-falls-2-8-as-henry-hub-weakens-on-storage-surplu",
-    "href": "/articles/2026-09-08-mcx-nat-gas-falls-2-8-as-henry-hub-weakens-on-storage-surplu",
-    "title": "MCX Nat Gas Falls 2.8% as Henry Hub Weakens on Storage Surplus",
-    "description": "MCX Natural Gas ₹278/mmBtu slides 2.8% tracking Henry Hub weakness. Storage surplus vs seasonal norms signals demand softness ahead of winter.",
-    "excerpt": "WHAT HAPPENED MCX Natural Gas has fallen ₹277.60/mmBtu, a 2.80% slide from yesterday's close, tracking a weaker Henry Hub at $2.94/mmBtu. The catalyst is not weather or demand shock, but the structura",
-    "date": "2026-09-08T19:15:00.000Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Nat Gas",
-      "Henry Hub",
-      "Energy"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 278
   },
   {
     "type": "article",
@@ -5816,27 +4292,6 @@
     "priceAtPublish": 0
   },
   {
-    "type": "article",
-    "slug": "2026-09-03-mcx-nat-gas-falls-2-83-as-henry-hub-storage-builds",
-    "href": "/articles/2026-09-03-mcx-nat-gas-falls-2-83-as-henry-hub-storage-builds",
-    "title": "MCX Nat Gas Falls 2.83% as Henry Hub Storage Builds",
-    "description": "MCX Nat Gas ₹275/mmBtu down 2.83% as US storage injection season accelerates. Silver rallies 1.02% on dollar weakness.",
-    "excerpt": "WHAT HAPPENED MCX Nat Gas fell 2.83% to ₹275/mmBtu — the sharpest decline in three sessions — while Henry Hub stayed flat at $2.89/mmBtu, indicating the rupee weakness alone cannot explain the move. T",
-    "date": "2026-09-03T21:52:00.000Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Nat Gas",
-      "MCX Silver",
-      "Henry Hub",
-      "US Storage"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 275
-  },
-  {
     "type": "brief",
     "slug": "edition-099",
     "href": "/briefs/edition-099",
@@ -5919,26 +4374,6 @@
     "priceAtPublish": 0
   },
   {
-    "type": "article",
-    "slug": "2026-09-01-mcx-nat-gas-drops-2-4-as-henry-hub-weakens-on-summer-glut",
-    "href": "/articles/2026-09-01-mcx-nat-gas-drops-2-4-as-henry-hub-weakens-on-summer-glut",
-    "title": "MCX Nat Gas Drops 2.4% as Henry Hub Weakens on Summer Glut",
-    "description": "MCX Natural Gas ₹272/mmBtu, down 2.37% in evening session. Henry Hub at $2.85 signals seasonal oversupply; injection season storage builds pressuring prices.",
-    "excerpt": "WHAT HAPPENED MCX Natural Gas is the session's weakest performer, shedding 2.37% to ₹272.30/mmBtu as Henry Hub, the global benchmark, sits at $2.85/mmBtu—a level that suppresses US LNG export economic",
-    "date": "2026-09-01T18:58:00.000Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Nat Gas",
-      "Henry Hub",
-      "Natural Gas Futures"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 272
-  },
-  {
     "type": "brief",
     "slug": "edition-097",
     "href": "/briefs/edition-097",
@@ -6002,28 +4437,6 @@
       "silver"
     ],
     "premium": true
-  },
-  {
-    "type": "article",
-    "slug": "2026-08-31-mcx-crude-surges-2-99-to-8231-on-refinery-maintenance-fade",
-    "href": "/articles/2026-08-31-mcx-crude-surges-2-99-to-8231-on-refinery-maintenance-fade",
-    "title": "MCX Crude Surges 2.99% to ₹8231 on Refinery Maintenance Fade",
-    "description": "MCX Crude Oil +2.99% to ₹8231/bbl as Northern Hemisphere refinery turnarounds ease demand expectations. Gold, NatGas retreat.",
-    "excerpt": "WHAT HAPPENED MCX Crude Oil rallied +2.99% to ₹8,231/bbl this morning — the session's dominant mover — while gold and natural gas both retreated. The crude strength reflects a tactical reprieve from s",
-    "date": "2026-08-31T14:28:00.000Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Crude",
-      "MCX Gold",
-      "MCX Nat Gas",
-      "WTI",
-      "Refinery Maintenance"
-    ],
-    "commodity": "MCX Crude",
-    "commodities": [
-      "MCX Crude"
-    ],
-    "priceAtPublish": 8231
   },
   {
     "type": "brief",
@@ -6131,26 +4544,6 @@
   },
   {
     "type": "article",
-    "slug": "2026-08-27-mcx-nat-gas-rallies-2-5-as-henry-hub-defies-summer-weakness",
-    "href": "/articles/2026-08-27-mcx-nat-gas-rallies-2-5-as-henry-hub-defies-summer-weakness",
-    "title": "MCX Nat Gas Rallies 2.5% as Henry Hub Defies Summer Weakness",
-    "description": "MCX Natural Gas surges to ₹285.20/mmBtu (+2.04%) while Henry Hub at $2.97 signals storage normalization. Key resistance at ₹286 ahead of 11:30 pm close.",
-    "excerpt": "WHAT HAPPENED MCX Natural Gas is the session leader at +2.04% to ₹285.20/mmBtu, outpacing a subdued commodity complex as Henry Hub strengthens to $2.97/mmBtu in the US afternoon. This move contradicts",
-    "date": "2026-08-27T19:50:00.000Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Nat Gas",
-      "Henry Hub",
-      "Energy"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 285.2
-  },
-  {
-    "type": "article",
     "slug": "2026-08-27-mcx-option-chain-how-to-read",
     "href": "/articles/2026-08-27-mcx-option-chain-how-to-read",
     "title": "How to Read the MCX Option Chain — A Complete Guide for Indian Traders",
@@ -6168,27 +4561,6 @@
       "options"
     ],
     "priceAtPublish": 0
-  },
-  {
-    "type": "article",
-    "slug": "2026-08-26-mcx-crude-slides-2-4-as-refinery-maintenance-season-nears",
-    "href": "/articles/2026-08-26-mcx-crude-slides-2-4-as-refinery-maintenance-season-nears",
-    "title": "MCX Crude Slides 2.4% as Refinery Maintenance Season Nears",
-    "description": "MCX Crude ₹7649/bbl, -2.36%. WTI weakness signals early fade of summer demand; natural gas climbs on monsoon-driven power demand.",
-    "excerpt": "WHAT HAPPENED MCX Crude has fallen ₹181/bbl (-2.36%) to ₹7,649/bbl as of 09:12 am IST, mirroring a -2.40% session decline in WTI at $80.30/bbl. This translates to a $1.90/bbl drop in WTI, which at the",
-    "date": "2026-08-26T09:12:00.000Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Crude",
-      "MCX Nat Gas",
-      "WTI",
-      "Refinery Maintenance"
-    ],
-    "commodity": "MCX Crude",
-    "commodities": [
-      "MCX Crude"
-    ],
-    "priceAtPublish": 7649
   },
   {
     "type": "brief",
@@ -6632,28 +5004,6 @@
     "priceAtPublish": 0
   },
   {
-    "type": "article",
-    "slug": "2026-08-17-mcx-nat-gas-crashes-2-92-as-summer-supply-surplus-peaks",
-    "href": "/articles/2026-08-17-mcx-nat-gas-crashes-2-92-as-summer-supply-surplus-peaks",
-    "title": "MCX Nat Gas Crashes 2.92% as Summer Supply Surplus Peaks",
-    "description": "MCX Natural Gas tumbles to ₹256/mmBtu amid seasonal injection glut. Henry Hub weakness signals oversupply; implications for fertilizer, power, CGD margins tighten.",
-    "excerpt": "WHAT HAPPENED MCX Natural Gas has broken below its 20-SMA of ₹262, closing intraday at ₹256/mmBtu (−2.92%) — the sharpest single-session loss in two weeks. The trigger is Henry Hub's collapse to $2.66",
-    "date": "2026-08-17T03:38:45.917Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Nat Gas",
-      "MCX Copper",
-      "Henry Hub",
-      "India LNG",
-      "Fertilizer"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 256
-  },
-  {
     "type": "brief",
     "slug": "edition-087",
     "href": "/briefs/edition-087",
@@ -6818,26 +5168,6 @@
     "priceAtPublish": 0
   },
   {
-    "type": "article",
-    "slug": "2026-08-11-mcx-crude-falls-2-4-as-us-demand-signals-weaken",
-    "href": "/articles/2026-08-11-mcx-crude-falls-2-4-as-us-demand-signals-weaken",
-    "title": "MCX Crude Falls 2.4% as US Demand Signals Weaken",
-    "description": "MCX Crude ₹7794/bbl, down 2.44%. WTI $82.50 signals demand destruction ahead of US refinery maintenance season.",
-    "excerpt": "WHAT HAPPENED MCX Crude has collapsed ₹190/bbl to ₹7794 (down 2.44%) in this afternoon session, with WTI sliding to $82.50/bbl — the lowest close in 11 trading days. The trigger is not geopolitical bu",
-    "date": "2026-08-11T16:43:35.022Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Crude",
-      "WTI",
-      "Refinery Maintenance"
-    ],
-    "commodity": "MCX Crude",
-    "commodities": [
-      "MCX Crude"
-    ],
-    "priceAtPublish": 7794
-  },
-  {
     "type": "brief",
     "slug": "edition-083",
     "href": "/briefs/edition-083",
@@ -6918,27 +5248,6 @@
       "agri"
     ],
     "priceAtPublish": 0
-  },
-  {
-    "type": "article",
-    "slug": "2026-08-07-mcx-crude-rallies-2-38-on-dollar-weakness-demand-hold",
-    "href": "/articles/2026-08-07-mcx-crude-rallies-2-38-on-dollar-weakness-demand-hold",
-    "title": "MCX Crude Rallies 2.38% on Dollar Weakness, Demand Hold",
-    "description": "MCX Crude at ₹7485/bbl (+2.38%) as broad commodity rally extends. WTI $78.31 signals soft-landing reflationary trade; watch ₹7500 resistance.",
-    "excerpt": "WHAT HAPPENED MCX Crude surged 2.38% to ₹7485/bbl in this morning's session, following a ₹78.31 WTI print (Brent ₹83.75) and broad-based commodity strength in gold, silver, and copper. The trigger is ",
-    "date": "2026-08-07T04:45:19.956Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Crude",
-      "WTI",
-      "Dollar Weakness",
-      "Reflationary"
-    ],
-    "commodity": "MCX Crude",
-    "commodities": [
-      "MCX Crude"
-    ],
-    "priceAtPublish": 7485
   },
   {
     "type": "brief",
@@ -7023,27 +5332,6 @@
     "priceAtPublish": 0
   },
   {
-    "type": "hawk-scan",
-    "slug": "2026-08-05-mcx-crude-plunges-7-39-to-7-129-bbl-breaks-below-20-sma",
-    "href": "/articles/2026-08-05-mcx-crude-plunges-7-39-to-7-129-bbl-breaks-below-20-sma",
-    "title": "MCX Crude plunges 7.39% to ₹7,129/bbl — breaks below 20-SMA",
-    "description": "MCX Crude ₹7,129/bbl (-7.39%) as WTI slides 1.18% amid demand destruction signals and US refinery maintenance ramp.",
-    "excerpt": "TRIGGER MCX Crude has fallen 7.39% to ₹7,129/bbl as WTI retreated 1.18% to $75.22/bbl, breaking below the 20-day simple moving average of ₹7,920 for the first time in two weeks. PRICE ₹7,129/bbl · –7.",
-    "date": "2026-08-05T05:35:06.533Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Crude",
-      "MCX Silver",
-      "MCX Nat Gas",
-      "Energy"
-    ],
-    "commodity": "MCX Crude",
-    "commodities": [
-      "MCX Crude"
-    ],
-    "priceAtPublish": 7129
-  },
-  {
     "type": "brief",
     "slug": "edition-079",
     "href": "/briefs/edition-079",
@@ -7125,26 +5413,6 @@
     "commodity": ""
   },
   {
-    "type": "hawk-scan",
-    "slug": "2026-08-03-mcx-crude-plunges-6-41-to-7-589-bbl-wti-breaks-80",
-    "href": "/articles/2026-08-03-mcx-crude-plunges-6-41-to-7-589-bbl-wti-breaks-80",
-    "title": "MCX Crude Plunges 6.41% to ₹7,589/bbl — WTI Breaks $80",
-    "description": "MCX Crude ₹7589/bbl, -6.41% — WTI $79.68 signals demand destruction fears as US GDP growth slows; OPEC spare capacity at 3.2mb/d tested.",
-    "excerpt": "TRIGGER MCX Crude has fallen 6.41% to ₹7,589/bbl as WTI broke below $80/bbl to $79.68, signalling demand-destruction fears overriding geopolitical risk premiums. PRICE ₹7,589/bbl · -6.41% · PLUNGING S",
-    "date": "2026-08-03T06:08:09.526Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Crude",
-      "WTI",
-      "energy"
-    ],
-    "commodity": "MCX Crude",
-    "commodities": [
-      "MCX Crude"
-    ],
-    "priceAtPublish": 7589
-  },
-  {
     "type": "article",
     "slug": "2026-08-03-us-inflation-cpi-mcx-gold-india",
     "href": "/articles/2026-08-03-us-inflation-cpi-mcx-gold-india",
@@ -7164,26 +5432,6 @@
       "gold"
     ],
     "priceAtPublish": 0
-  },
-  {
-    "type": "article",
-    "slug": "2026-07-31-mcx-crude-slides-2-85-on-us-demand-softening-signal",
-    "href": "/articles/2026-07-31-mcx-crude-slides-2-85-on-us-demand-softening-signal",
-    "title": "MCX Crude Slides 2.85% on US Demand Softening Signal",
-    "description": "MCX Crude ₹7800/bbl, -2.85%. WTI weakness reflects fading summer driving demand and rising rate-cut expectations pressuring energy demand outlook.",
-    "excerpt": "WHAT HAPPENED MCX Crude collapsed to ₹7800/bbl, down 2.85% in a move that isolates energy from the broader commodity complex — gold and silver both posted single-digit losses, while crude hemorrhaged.",
-    "date": "2026-07-31T05:53:59.013Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Crude",
-      "WTI",
-      "Energy"
-    ],
-    "commodity": "MCX Crude",
-    "commodities": [
-      "MCX Crude"
-    ],
-    "priceAtPublish": 7800
   },
   {
     "type": "brief",
@@ -7266,48 +5514,6 @@
     "priceAtPublish": 0
   },
   {
-    "type": "hawk-scan",
-    "slug": "2026-07-29-hawk-scan-mcx-crude-8158-bbl-3-84-365bn-import-shock",
-    "href": "/articles/2026-07-29-hawk-scan-mcx-crude-8158-bbl-3-84-365bn-import-shock",
-    "title": "HAWK-SCAN MCX Crude: ₹8158/bbl (+3.84%) — ₹365bn import shock",
-    "description": "MCX Crude SURGING ₹8158/bbl +3.84% — WTI $85.02 up 7.30% on supply tightness fears; MCX Silver -1.46%.",
-    "excerpt": "TRIGGER MCX Crude has spiked 3.84% to ₹8,158/bbl as WTI rallies 7.30% to $85.02/bbl — the largest intraday move in 18 days — on reports of OPEC+ production compliance beats and tightening spare capaci",
-    "date": "2026-07-29T20:12:00.000Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Crude",
-      "WTI",
-      "OPEC+ Spare Capacity",
-      "MCX Silver",
-      "MCX Natural Gas"
-    ],
-    "commodity": "MCX Crude",
-    "commodities": [
-      "MCX Crude"
-    ],
-    "priceAtPublish": 8158
-  },
-  {
-    "type": "hawk-scan",
-    "slug": "2026-07-29-mcx-crude-breaks-7-880-on-3-83-spike-wti-81-83-above-breakev",
-    "href": "/articles/2026-07-29-mcx-crude-breaks-7-880-on-3-83-spike-wti-81-83-above-breakev",
-    "title": "MCX Crude Breaks ₹7,880 on 3.83% Spike — WTI $81.83 Above Breakeven",
-    "description": "MCX Crude surged ₹293 to ₹7,880/bbl (3.83%) as WTI hits $81.83, breaching 20-day resistance. USD/INR ₹95.86 amplifies move.",
-    "excerpt": "TRIGGER MCX Crude has risen 3.83% to ₹7,880/bbl as WTI breaks $81.83, decisively above Permian shale breakeven of $45–55/bbl, signalling accelerating US rig count within 18 months. PRICE ₹7,880/bbl · ",
-    "date": "2026-07-29T05:40:55.799Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Crude",
-      "MCX Nat Gas",
-      "MCX Silver"
-    ],
-    "commodity": "MCX Crude",
-    "commodities": [
-      "MCX Crude"
-    ],
-    "priceAtPublish": 7880
-  },
-  {
     "type": "brief",
     "slug": "edition-074",
     "href": "/briefs/edition-074",
@@ -7346,46 +5552,6 @@
       "macro"
     ],
     "priceAtPublish": 0
-  },
-  {
-    "type": "hawk-scan",
-    "slug": "2026-07-28-mcx-crude-plunges-3-90-to-7506-session-5-67-on-global-demand",
-    "href": "/articles/2026-07-28-mcx-crude-plunges-3-90-to-7506-session-5-67-on-global-demand",
-    "title": "MCX Crude plunges 3.90% to ₹7506—session -5.67% on global demand softening",
-    "description": "MCX Crude ₹7506/bbl · -3.90% · WTI $78.21 session -5.67%. Trigger: Crude complex breaks on demand destruction signals amid disinflationary macro.",
-    "excerpt": "TRIGGER MCX Crude has fallen 3.90% to ₹7,506/bbl while WTI dropped 5.67% to $78.21—the session's largest losses, signalling a coordinated demand destruction narrative rather than supply disruption. PR",
-    "date": "2026-07-28T21:57:00.000Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Crude",
-      "Energy"
-    ],
-    "commodity": "MCX Crude",
-    "commodities": [
-      "MCX Crude"
-    ],
-    "priceAtPublish": 7506
-  },
-  {
-    "type": "article",
-    "slug": "2026-07-28-mcx-silver-crashes-2-08-as-industrial-demand-outlook-dims",
-    "href": "/articles/2026-07-28-mcx-silver-crashes-2-08-as-industrial-demand-outlook-dims",
-    "title": "MCX Silver crashes 2.08% as industrial demand outlook dims",
-    "description": "MCX Silver plunges to ₹216,659/kg amid broad commodity selloff. Dollar strength and faltering China PMI signal weaker EV/solar demand ahead.",
-    "excerpt": "WHAT HAPPENED MCX Silver has broken below its 20-day moving average (₹222,461/kg) to trade at ₹216,659/kg, down 2.08% — a steeper fall than both gold (−0.90%) and copper (−1.00%). The divergence is th",
-    "date": "2026-07-28T11:06:00.000Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Silver",
-      "MCX Copper",
-      "MCX Nat Gas",
-      "industrial metals"
-    ],
-    "commodity": "MCX Silver",
-    "commodities": [
-      "MCX Silver"
-    ],
-    "priceAtPublish": 216659
   },
   {
     "type": "brief",
@@ -7428,28 +5594,6 @@
       "natgas"
     ],
     "priceAtPublish": 0
-  },
-  {
-    "type": "hawk-scan",
-    "slug": "2026-07-27-hawk-scan-mcx-crude-6-13-to-8088-wti-breaks-85-on-demand-fad",
-    "href": "/articles/2026-07-27-hawk-scan-mcx-crude-6-13-to-8088-wti-breaks-85-on-demand-fad",
-    "title": "HAWK-SCAN MCX Crude: -6.13% to ₹8088 — WTI breaks $85 on demand fade",
-    "description": "MCX Crude crashes ₹8088 (-6.13%) as WTI slides to $84.20. US refinery maintenance season + monsoon demand dip converge.",
-    "excerpt": "TRIGGER MCX Crude has fallen 6.13% to ₹8,088/bbl (WTI $84.20, Brent $91.35 session -6.00%) as US refinery turnaround season overlap with Indian monsoon demand destruction converges. PRICE ₹8,088/bbl ·",
-    "date": "2026-07-27T06:15:15.547Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Crude",
-      "MCX Nat Gas",
-      "MCX Silver",
-      "WTI",
-      "Brent"
-    ],
-    "commodity": "MCX Crude",
-    "commodities": [
-      "MCX Crude"
-    ],
-    "priceAtPublish": 8088
   },
   {
     "type": "brief",
@@ -7657,26 +5801,6 @@
     "priceAtPublish": 0
   },
   {
-    "type": "article",
-    "slug": "2026-07-20-mcx-crude-surges-2-6-geopolitical-premium-or-demand-shift",
-    "href": "/articles/2026-07-20-mcx-crude-surges-2-6-geopolitical-premium-or-demand-shift",
-    "title": "MCX Crude Surges 2.6%—Geopolitical Premium or Demand Shift?",
-    "description": "MCX Crude rallies to ₹8149/bbl (+2.44%) as WTI breaks $83.74. Spare OPEC capacity tightens; watch Brent-WTI spread for physical reality.",
-    "excerpt": "WHAT HAPPENED MCX Crude has rallied ₹199 (+2.44%) to ₹8149/bbl in this morning's session, outpacing gold and silver by 3x—a sign crude is responding to supply-side tightening rather than broad-based r",
-    "date": "2026-07-20T05:57:25.939Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Crude",
-      "Energy",
-      "Intraday"
-    ],
-    "commodity": "MCX Crude",
-    "commodities": [
-      "MCX Crude"
-    ],
-    "priceAtPublish": 8149
-  },
-  {
     "type": "brief",
     "slug": "edition-067",
     "href": "/briefs/edition-067",
@@ -7801,28 +5925,6 @@
       "crude"
     ],
     "priceAtPublish": 0
-  },
-  {
-    "type": "hawk-scan",
-    "slug": "2026-07-15-hawk-scan-mcx-crude-surges-11-69-eia-gas-draw-trumps-flat-oi",
-    "href": "/articles/2026-07-15-hawk-scan-mcx-crude-surges-11-69-eia-gas-draw-trumps-flat-oi",
-    "title": "MCX Crude surges 11.69% — EIA gas draw trumps flat oil inventory",
-    "description": "MCX Crude ₹7617/bbl (+11.69%) on significant 442 Bcf nat gas storage draw; WTI $79.14 session +0.44%. EIA crude draw minimal at 0.0M bbl.",
-    "excerpt": "TRIGGER MCX Crude has spiked 11.69% to ₹7,617/bbl following EIA weekly data: crude draw 0.0M barrels (flat, non-significant) but nat gas storage draw 442 Bcf (>80 Bcf threshold = significant tightness",
-    "date": "2026-07-15T23:48:00.000Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Crude",
-      "MCX Copper",
-      "MCX Nat Gas",
-      "EIA",
-      "Energy"
-    ],
-    "commodity": "MCX Crude",
-    "commodities": [
-      "MCX Crude"
-    ],
-    "priceAtPublish": 7617
   },
   {
     "type": "brief",
@@ -8015,27 +6117,6 @@
     "priceAtPublish": 0
   },
   {
-    "type": "article",
-    "slug": "2026-07-09-mcx-nat-gas-crashes-5-5-crude-follows-demand-concern-spreads",
-    "href": "/articles/2026-07-09-mcx-nat-gas-crashes-5-5-crude-follows-demand-concern-spreads",
-    "title": "MCX Nat Gas Crashes 5.5%, Crude Follows—Demand Concern Spreads",
-    "description": "MCX Natural Gas ₹290.80/mmBtu (−5.52% session), Crude ₹6894/bbl (−2.53%). Henry Hub weakness signals US storage surplus; gold rallies on safe-haven bid.",
-    "excerpt": "WHAT HAPPENED MCX Natural Gas has collapsed ₹290.80/mmBtu (−5.52% session) while MCX Crude dropped ₹6894/bbl (−2.53%), signalling that energy traders are pricing in sustained US supply surplus and wea",
-    "date": "2026-07-09T21:15:00.000Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Nat Gas",
-      "MCX Crude",
-      "Energy",
-      "Henry Hub"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 291
-  },
-  {
     "type": "brief",
     "slug": "edition-061",
     "href": "/briefs/edition-061",
@@ -8077,48 +6158,6 @@
     "priceAtPublish": 0
   },
   {
-    "type": "hawk-scan",
-    "slug": "2026-07-08-hawk-scan-mcx-crude-3-94-spike-to-7146-breaches-week-high",
-    "href": "/articles/2026-07-08-hawk-scan-mcx-crude-3-94-spike-to-7146-breaches-week-high",
-    "title": "HAWK-SCAN MCX Crude: 3.94% spike to ₹7146 breaches week high",
-    "description": "MCX Crude surges ₹274/bbl to ₹7146 (+3.94%) — WTI $74.59, above 3% Hawk threshold. Silver down 2.73%.",
-    "excerpt": "TRIGGER MCX Crude has rallied 3.94% to ₹7,146/bbl — breaking the weekly high of ₹7,218 tested intraday — firing the Hawk-Scan on a 274 rupee move in a single session. PRICE ₹7,146/bbl · +3.94% · SURGI",
-    "date": "2026-07-08T15:14:00.000Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Crude",
-      "MCX Silver",
-      "MCX Nat Gas",
-      "WTI",
-      "Brent"
-    ],
-    "commodity": "MCX Crude",
-    "commodities": [
-      "MCX Crude"
-    ],
-    "priceAtPublish": 7146
-  },
-  {
-    "type": "article",
-    "slug": "2026-07-08-mcx-crude-surges-2-8-on-supply-tightness-signal",
-    "href": "/articles/2026-07-08-mcx-crude-surges-2-8-on-supply-tightness-signal",
-    "title": "MCX Crude surges 2.8% on supply tightness signal",
-    "description": "MCX Crude at ₹6901/bbl (+2.82%) as WTI backwardation widens; OPEC spare capacity squeeze reshapes near-term structure.",
-    "excerpt": "WHAT HAPPENED MCX Crude has accelerated 2.82% to ₹6901/bbl — the only commodity in green on a subdued morning — because the WTI-Brent spread has widened to $3.82 overnight, signaling a shift in physic",
-    "date": "2026-07-08T10:43:00.000Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Crude",
-      "WTI",
-      "Supply Tightness"
-    ],
-    "commodity": "MCX Crude",
-    "commodities": [
-      "MCX Crude"
-    ],
-    "priceAtPublish": 6901
-  },
-  {
     "type": "brief",
     "slug": "edition-060",
     "href": "/briefs/edition-060",
@@ -8158,26 +6197,6 @@
       "gold"
     ],
     "priceAtPublish": 0
-  },
-  {
-    "type": "hawk-scan",
-    "slug": "2026-07-07-hawk-scan-mcx-nat-gas-3-44-break-below-305-on-summer-demand-",
-    "href": "/articles/2026-07-07-hawk-scan-mcx-nat-gas-3-44-break-below-305-on-summer-demand-",
-    "title": "MCX Nat Gas: -3.44% break below 305 on summer demand slack",
-    "description": "MCX Nat Gas ₹303.40/mmBtu, -3.44% — Henry Hub injection season storage builds outpace seasonal norms.",
-    "excerpt": "TRIGGER MCX Natural Gas has fallen 3.44% to ₹303.40/mmBtu as Henry Hub printed $3.21/mmBtu, signalling US storage injections are running 15–20% above the 5-year seasonal average during peak summer ref",
-    "date": "2026-07-07T18:07:00.000Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Nat Gas",
-      "Henry Hub",
-      "Storage"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 303.4
   },
   {
     "type": "brief",
@@ -8241,27 +6260,6 @@
       "MCX Silver"
     ],
     "commodity": ""
-  },
-  {
-    "type": "article",
-    "slug": "2026-07-06-mcx-nat-gas-falls-2-06-as-henry-hub-weakens-on-storage-surpl",
-    "href": "/articles/2026-07-06-mcx-nat-gas-falls-2-06-as-henry-hub-weakens-on-storage-surpl",
-    "title": "MCX Nat Gas Falls 2.06% as Henry Hub Weakens on Storage Surplus",
-    "description": "MCX Natural Gas ₹304/mmBtu down 2.06%. Henry Hub weakness amid above-seasonal US storage refill pressuring prices into injection season.",
-    "excerpt": "WHAT HAPPENED MCX Natural Gas dropped 2.06% to ₹304/mmBtu this morning, signaling renewed pressure on Henry Hub-linked contracts as the US enters peak injection season with storage levels running abov",
-    "date": "2026-07-06T03:31:38.555Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Nat Gas",
-      "Henry Hub",
-      "LNG",
-      "Energy"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 304
   },
   {
     "type": "article",
@@ -8436,27 +6434,6 @@
     "priceAtPublish": 0
   },
   {
-    "type": "article",
-    "slug": "2026-07-01-mcx-silver-crashes-2-63-industrial-liquidation-outpaces-gold",
-    "href": "/articles/2026-07-01-mcx-silver-crashes-2-63-industrial-liquidation-outpaces-gold",
-    "title": "MCX Silver Crashes 2.63% — Industrial Liquidation Outpaces Gold",
-    "description": "MCX Silver plunges to ₹221,000/kg, down 2.63% in morning trade. Gold falls half as much, signaling industrial demand retreat over safe-haven flows.",
-    "excerpt": "WHAT HAPPENED Silver is selling off at twice the speed of gold — MCX Silver down 2.63% to ₹221,000/kg while MCX Gold lost 1.22% to ₹140,800/10g — which reveals industrial positioning unwind, not blank",
-    "date": "2026-07-01T12:31:21.998Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Silver",
-      "MCX Nat Gas",
-      "MCX Gold",
-      "Industrial Metals"
-    ],
-    "commodity": "MCX Silver",
-    "commodities": [
-      "MCX Silver"
-    ],
-    "priceAtPublish": 221000
-  },
-  {
     "type": "brief",
     "slug": "edition-055",
     "href": "/briefs/edition-055",
@@ -8518,26 +6495,6 @@
       "MCX Gold"
     ],
     "commodity": ""
-  },
-  {
-    "type": "article",
-    "slug": "2026-06-29-mcx-crude-breaks-below-6615-monsoon-demand-fade-accelerates",
-    "href": "/articles/2026-06-29-mcx-crude-breaks-below-6615-monsoon-demand-fade-accelerates",
-    "title": "MCX Crude Breaks Below ₹6615, Monsoon Demand Fade Accelerates",
-    "description": "MCX Crude plunges 2.55% to ₹6615/bbl as Indian monsoon demand weakens and WTI holds $69.77. Watch ₹6500 support.",
-    "excerpt": "WHAT HAPPENED MCX Crude collapsed 2.55% to ₹6615/bbl in morning trade, breaking below the 20-day support band at ₹6604 and signalling structural weakness rather than a technical bounce. WTI itself is ",
-    "date": "2026-06-29T06:21:49.916Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Crude",
-      "Energy",
-      "Monsoon Demand"
-    ],
-    "commodity": "MCX Crude",
-    "commodities": [
-      "MCX Crude"
-    ],
-    "priceAtPublish": 6615
   },
   {
     "type": "brief",
@@ -8670,26 +6627,6 @@
     "priceAtPublish": 0
   },
   {
-    "type": "article",
-    "slug": "2026-06-23-mcx-silver-drops-2-84-to-228230-gold-follows",
-    "href": "/articles/2026-06-23-mcx-silver-drops-2-84-to-228230-gold-follows",
-    "title": "MCX Silver Drops 2.84% to ₹228230 — Gold Follows",
-    "description": "MCX Silver crashes 2.84% to ₹228230/kg at 09:49 am IST. Gold falls 1.02% to ₹146750/10g. What's driving the morning session selloff.",
-    "excerpt": "MCX Silver is the session's sharpest mover — down 2.84% to ₹228,230/kg at 09:49 am IST, with COMEX silver off 2.59% at $63.12/oz. The selloff follows overnight risk-off positioning as COMEX speculativ",
-    "date": "2026-06-23T04:19:01.894Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Silver",
-      "MCX Nat Gas",
-      "MCX Gold"
-    ],
-    "commodity": "MCX Silver",
-    "commodities": [
-      "MCX Silver"
-    ],
-    "priceAtPublish": 228230
-  },
-  {
     "type": "brief",
     "slug": "edition-049",
     "href": "/briefs/edition-049",
@@ -8730,45 +6667,6 @@
     "commodity": ""
   },
   {
-    "type": "article",
-    "slug": "2026-06-22-mcx-nat-gas-jumps-2-65-to-310-crude-slides",
-    "href": "/articles/2026-06-22-mcx-nat-gas-jumps-2-65-to-310-crude-slides",
-    "title": "MCX Nat Gas Jumps 2.65% to ₹310; Crude Slides",
-    "description": "MCX Natural Gas surges 2.65% to ₹310/mmBtu as Henry Hub climbs to $3.29. MCX Crude drops 1.09% to ₹7183/bbl. Morning session divergence explained.",
-    "excerpt": "MCX Natural Gas is the clear session leader, up 2.65% to ₹310.10/mmBtu, while MCX Crude retreats 1.09% to ₹7,183/bbl — two energy contracts moving in opposite directions in the same session. Henry Hub",
-    "date": "2026-06-22T03:31:18.546Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Nat Gas",
-      "MCX Crude"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 310
-  },
-  {
-    "type": "hawk-scan",
-    "slug": "2026-06-19-hawk-scan-mcx-silver-plunges-3-11-trades-near-2-30-041-kg",
-    "href": "/articles/2026-06-19-hawk-scan-mcx-silver-plunges-3-11-trades-near-2-30-041-kg",
-    "title": "MCX Silver Plunges 3.11% — Trades Near ₹2,30,041/kg",
-    "description": "MCX Silver crashed 3.11% to ₹2,30,041/kg, breaching key psychological levels as COMEX silver fell 3.17% in the same session.",
-    "excerpt": "TRIGGER — MCX Silver has fallen 3.11% to ₹2,30,041/kg — breaching the Hawk-Scan threshold — as COMEX silver collapsed 3.17% to $64.19/oz in today's session. PRICE — ₹2,30,041/kg · ▼3.11% · PLUNGING SI",
-    "date": "2026-06-19T04:31:20.570Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Silver",
-      "MCX Gold",
-      "MCX Copper"
-    ],
-    "commodity": "MCX Silver",
-    "commodities": [
-      "MCX Silver"
-    ],
-    "priceAtPublish": 230041
-  },
-  {
     "type": "brief",
     "slug": "edition-047",
     "href": "/briefs/edition-047",
@@ -8787,26 +6685,6 @@
       "MCX Silver"
     ],
     "commodity": ""
-  },
-  {
-    "type": "article",
-    "slug": "2026-06-18-mcx-silver-drops-2-32-as-broad-commodity-selloff-deepens",
-    "href": "/articles/2026-06-18-mcx-silver-drops-2-32-as-broad-commodity-selloff-deepens",
-    "title": "MCX Silver Drops 2.32% as Broad Commodity Selloff Deepens",
-    "description": "MCX Silver falls 2.32% to ₹245675/kg, gold slides 1.26%, crude drops 1.32% — dollar strengthens on Fed hawkishness. Key levels in focus.",
-    "excerpt": "MCX Silver has dropped 2.32% to ₹245,675/kg this session, leading a broad selloff where MCX Gold fell 1.26% to ₹151,814/10g and MCX Crude declined 1.32% to ₹7,126/bbl. The driver is a stronger US doll",
-    "date": "2026-06-18T07:23:52.562Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Silver",
-      "MCX Crude",
-      "MCX Gold"
-    ],
-    "commodity": "MCX Silver",
-    "commodities": [
-      "MCX Silver"
-    ],
-    "priceAtPublish": 245675
   },
   {
     "type": "brief",
@@ -8832,62 +6710,6 @@
       "MCX NatGas"
     ],
     "commodity": ""
-  },
-  {
-    "type": "article",
-    "slug": "2026-06-17-mcx-natgas-drops-1-36-silver-surges-1-24-what-s-next",
-    "href": "/articles/2026-06-17-mcx-natgas-drops-1-36-silver-surges-1-24-what-s-next",
-    "title": "MCX NatGas Drops 1.36%, Silver Surges 1.24% — What's Next",
-    "description": "MCX NatGas fell to ₹298/mmBtu (-1.36%) as Henry Hub slid 2.94%. MCX Silver rose to ₹251,500/kg (+1.24%) tracking COMEX gains. Tomorrow's open decoded.",
-    "excerpt": "Henry Hub collapsed 2.94% to $3.15/mmBtu, pulling MCX NatGas down 1.36% to ₹298/mmBtu — within ₹2 of the 20-day support at ₹296. The trigger was a larger-than-expected US storage injection, signalling",
-    "date": "2026-06-17T17:36:29.504Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Nat Gas",
-      "MCX Silver"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 298
-  },
-  {
-    "type": "article",
-    "slug": "2026-06-17-mcx-crude-jumps-2-23-to-7251-as-nat-gas-slides",
-    "href": "/articles/2026-06-17-mcx-crude-jumps-2-23-to-7251-as-nat-gas-slides",
-    "title": "MCX Crude Jumps 2.23% to ₹7251 as Nat Gas Slides",
-    "description": "MCX Crude surges 2.23% to ₹7251/bbl on supply cut signals. Nat Gas drops 1.60% to ₹301.70. Key levels to watch into 11:30 PM close.",
-    "excerpt": "MCX Crude surged 2.23% to ₹7,251/bbl today, pulling off the session low of ₹7,042 after WTI touched $75.86. The driver: OPEC+ accelerated its output cut timeline in a Vienna statement, tightening the ",
-    "date": "2026-06-17T13:03:39.778Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Crude",
-      "MCX Nat Gas"
-    ],
-    "commodity": "MCX Crude",
-    "commodities": [
-      "MCX Crude"
-    ],
-    "priceAtPublish": 7251
-  },
-  {
-    "type": "article",
-    "slug": "2026-06-17-mcx-crude-drops-2-61-to-7093-on-demand-fears",
-    "href": "/articles/2026-06-17-mcx-crude-drops-2-61-to-7093-on-demand-fears",
-    "title": "MCX Crude Drops 2.61% to ₹7093 on Demand Fears",
-    "description": "MCX Crude falls 2.61% to ₹7093/bbl as WTI slides to $74.25. Demand concerns weigh. Indian importers watch ₹7042 support closely.",
-    "excerpt": "MCX Crude has fallen 2.61% to ₹7093/bbl this session, with WTI at $74.25 and Brent at $77.90, making it the clear session laggard across the complex. The trigger is a combination of weaker-than-expect",
-    "date": "2026-06-17T07:20:07.099Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Crude"
-    ],
-    "commodity": "MCX Crude",
-    "commodities": [
-      "MCX Crude"
-    ],
-    "priceAtPublish": 7093
   },
   {
     "type": "brief",
@@ -8935,24 +6757,6 @@
     "commodity": ""
   },
   {
-    "type": "article",
-    "slug": "2026-06-16-mcx-nat-gas-jumps-2-86-to-298-on-henry-hub-surge",
-    "href": "/articles/2026-06-16-mcx-nat-gas-jumps-2-86-to-298-on-henry-hub-surge",
-    "title": "MCX Nat Gas Jumps 2.86% to ₹298 on Henry Hub Surge",
-    "description": "MCX Natural Gas rises 2.86% to ₹298/mmBtu as Henry Hub climbs to $3.15. Here's what Indian LNG importers need to watch.",
-    "excerpt": "MCX Natural Gas has surged 2.86% to ₹298.20/mmBtu this morning, the standout mover in an otherwise flat MCX session. The driver is Henry Hub, where $3.15/mmBtu reflects tightening US storage builds — ",
-    "date": "2026-06-16T04:14:42.877Z",
-    "edition": "flash",
-    "tags": [
-      "MCX Nat Gas"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 298
-  },
-  {
     "type": "brief",
     "slug": "edition-044",
     "href": "/briefs/edition-044",
@@ -8976,27 +6780,6 @@
       "MCX NatGas"
     ],
     "commodity": ""
-  },
-  {
-    "type": "hawk-scan",
-    "slug": "2026-06-15-hawk-scan-mcx-crude-plunges-7-4-to-7636-key-support-at-7610",
-    "href": "/articles/2026-06-15-hawk-scan-mcx-crude-plunges-7-4-to-7636-key-support-at-7610",
-    "title": "MCX Crude Plunges 7.4% to ₹7636 — Key Support at ₹7610",
-    "description": "MCX Crude collapses 7.40% to ₹7636/bbl as WTI slides to $80.48, dragging energy markets; silver and gold surge on safe-haven demand.",
-    "excerpt": "TRIGGER — MCX Crude has plunged 7.40% to ₹7,636/bbl as WTI fell to $80.48 following an OPEC+ decision to accelerate output increases by 400,000 bpd effective July 2026. PRICE — ₹7,636/bbl · ▼7.40% · P",
-    "date": "2026-06-15T03:48:49.557Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Crude",
-      "MCX Silver",
-      "MCX Gold",
-      "MCX Nat Gas"
-    ],
-    "commodity": "MCX Crude",
-    "commodities": [
-      "MCX Crude"
-    ],
-    "priceAtPublish": 7636
   },
   {
     "type": "brief",
@@ -9046,45 +6829,6 @@
     "commodity": ""
   },
   {
-    "type": "hawk-scan",
-    "slug": "2026-06-11-hawk-scan-mcx-crude-drops-4-23-to-8-328-near-20-day-range-fl",
-    "href": "/articles/2026-06-11-hawk-scan-mcx-crude-drops-4-23-to-8-328-near-20-day-range-fl",
-    "title": "MCX Crude Drops 4.23% to ₹8,328 — Near 20-Day Range Floor",
-    "description": "MCX Crude plunges 4.23% to ₹8,328/bbl (WTI $86.79) in a session-wide selloff, testing the lower bound of its 20-day range.",
-    "excerpt": "TRIGGER — MCX Crude has fallen 4.23% to ₹8,328/bbl in a single session, with WTI sliding to $86.79 and Brent to $89.65, the sharpest single-session drop in recent weeks. PRICE — ₹8,328/bbl · -4.23% · ",
-    "date": "2026-06-11T17:48:57.018Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Crude"
-    ],
-    "commodity": "MCX Crude",
-    "commodities": [
-      "MCX Crude"
-    ],
-    "priceAtPublish": 8328
-  },
-  {
-    "type": "hawk-scan",
-    "slug": "2026-06-11-hawk-scan-mcx-nat-gas-plunges-3-41-to-297-below-20-sma",
-    "href": "/articles/2026-06-11-hawk-scan-mcx-nat-gas-plunges-3-41-to-297-below-20-sma",
-    "title": "MCX Nat Gas Plunges 3.41% to ₹297 — Below 20-SMA",
-    "description": "MCX Nat Gas crashes 3.41% to ₹297/mmBtu as Henry Hub slips to $3.10, breaching the 20-SMA of ₹304 in Thursday's session.",
-    "excerpt": "TRIGGER — MCX Nat Gas has fallen 3.41% to ₹297/mmBtu, breaching the 20-SMA of ₹304 as Henry Hub slides to $3.10/mmBtu in the overnight US session. PRICE — ₹297/mmBtu · ▼3.41% · PLUNGING SIGNAL — Henry",
-    "date": "2026-06-11T17:05:02.684Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Nat Gas",
-      "MCX Gold",
-      "MCX Silver",
-      "MCX Crude"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 297
-  },
-  {
     "type": "brief",
     "slug": "edition-040",
     "href": "/briefs/edition-040",
@@ -9105,27 +6849,6 @@
       "MCX Gold"
     ],
     "commodity": ""
-  },
-  {
-    "type": "hawk-scan",
-    "slug": "2026-06-10-hawk-scan-mcx-silver-plunges-4-48-below-237k-key-support-at-",
-    "href": "/articles/2026-06-10-hawk-scan-mcx-silver-plunges-4-48-below-237k-key-support-at-",
-    "title": "MCX Silver Plunges 4.48% Below ₹237K — Key Support at ₹232111",
-    "description": "MCX Silver crashes 4.48% to ₹236,580/kg as COMEX silver slips to $65.30/oz — price now testing 20-day range floor at ₹232,111.",
-    "excerpt": "TRIGGER — MCX Silver has fallen 4.48% to ₹236,580/kg, breaching intraday lows as COMEX silver slides to $65.30/oz in a sharp dual-metal selloff alongside gold. PRICE — ₹236,580/kg · ▼4.48% · PLUNGING ",
-    "date": "2026-06-10T14:38:00.000Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Silver",
-      "MCX Gold",
-      "MCX Nat Gas",
-      "MCX Crude"
-    ],
-    "commodity": "MCX Silver",
-    "commodities": [
-      "MCX Silver"
-    ],
-    "priceAtPublish": 236580
   },
   {
     "type": "brief",
@@ -9153,24 +6876,6 @@
     "commodity": ""
   },
   {
-    "type": "hawk-scan",
-    "slug": "2026-06-09-hawk-scan-mcx-crude-20260609",
-    "href": "/articles/2026-06-09-hawk-scan-mcx-crude-20260609",
-    "title": "MCX Crude Drops 3.15% — Breaks Below ₹8500 Key Level",
-    "description": "MCX Crude plunges 3.15% to ₹8454/bbl as WTI slides to $89.00, breaching the psychologically critical ₹8500 round-number level.",
-    "excerpt": "TRIGGER — MCX Crude has fallen 3.15% to ₹8,454/bbl, with WTI dropping to $89.00 and Brent at $92.25, as the session's sell-off breaches the ₹8,500 round-number level on heavy volume. PRICE — ₹8,454/bb",
-    "date": "2026-06-09T13:34:34.546Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Crude"
-    ],
-    "commodity": "MCX Crude",
-    "commodities": [
-      "MCX Crude"
-    ],
-    "priceAtPublish": 8454
-  },
-  {
     "type": "brief",
     "slug": "edition-038",
     "href": "/briefs/edition-038",
@@ -9196,86 +6901,6 @@
     "commodity": ""
   },
   {
-    "type": "hawk-scan",
-    "slug": "2026-06-08-hawk-scan-natgas-20260608",
-    "href": "/articles/2026-06-08-hawk-scan-natgas-20260608",
-    "title": "MCX Nat Gas Plunges 4.06% to ₹300 — Below 20-SMA",
-    "description": "MCX Nat Gas dropped 4.06% to ₹300/mmBtu, breaching the 20-SMA of ₹306 and testing the critical round-number floor.",
-    "excerpt": "TRIGGER — MCX Nat Gas has fallen 4.06% to ₹300/mmBtu, breaching the 20-SMA of ₹306 as Henry Hub dropped to $3.13/mmBtu on the session. PRICE — ₹300/mmBtu · ▼4.06% · PLUNGING SIGNAL — Henry Hub weakene",
-    "date": "2026-06-08T16:54:09.154Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Nat Gas",
-      "MCX Gold",
-      "MCX Silver"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 300
-  },
-  {
-    "type": "hawk-scan",
-    "slug": "2026-06-08-hawk-scan-mcx-crude-20260608",
-    "href": "/articles/2026-06-08-hawk-scan-mcx-crude-20260608",
-    "title": "MCX Crude Drops 3.54% to ₹8729 — Tests Weekly Support",
-    "description": "MCX Crude plunges 3.54% to ₹8729/bbl while MCX Silver surges 2.19% to ₹247,683/kg in a sharp risk-divergence session.",
-    "excerpt": "TRIGGER — MCX Crude has fallen 3.54% to ₹8,729/bbl, breaching the Hawk-Scan threshold as WTI settled at $91.54 amid a sharp intraday reversal from the session high of ₹9,130. PRICE — ₹8,729/bbl · ▼3.5",
-    "date": "2026-06-08T16:16:08.352Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Crude",
-      "MCX Silver"
-    ],
-    "commodity": "MCX Crude",
-    "commodities": [
-      "MCX Crude"
-    ],
-    "priceAtPublish": 8729
-  },
-  {
-    "type": "article",
-    "slug": "2026-06-08-iran-israel-escalation-mcx-crude-surge",
-    "href": "/articles/2026-06-08-iran-israel-escalation-mcx-crude-surge",
-    "title": "Iran-Israel Escalation Sends MCX Crude Surging",
-    "description": "Iran-Israel hostilities escalate, driving MCX Crude up 5.20% to ₹9,062/bbl as Hormuz supply fears grip global oil markets.",
-    "excerpt": "Fresh hostilities between Iran and Israel escalated on Monday, 8 June 2026, raising immediate fears over safe passage through the Strait of Hormuz, through which roughly 20% of global seaborne oil tra",
-    "date": "2026-06-08T09:19:17.909Z",
-    "edition": "flash",
-    "tags": [
-      "Geopolitical",
-      "MCX Crude",
-      "MCX"
-    ],
-    "commodity": "MCX Crude",
-    "commodities": [
-      "MCX Crude"
-    ],
-    "priceAtPublish": 9062
-  },
-  {
-    "type": "hawk-scan",
-    "slug": "2026-06-08-hawk-scan-natgas-crude-20260608",
-    "href": "/articles/2026-06-08-hawk-scan-natgas-crude-20260608",
-    "title": "MCX Crude Surges 3.9% to ₹9055 as Nat Gas Plunges 4.44%",
-    "description": "MCX Crude jumps 3.9% to ₹9055/bbl (WTI $94.81) while Nat Gas plunges 4.44% to ₹299/mmBtu in a split energy session.",
-    "excerpt": "TRIGGER — MCX Nat Gas has fallen 4.44% to ₹299/mmBtu while MCX Crude has simultaneously surged 3.90% to ₹9055/bbl, both breaching the Hawk-Scan 3% threshold in the same session. PRICE — ₹299/mmBtu · ▼",
-    "date": "2026-06-08T08:36:08.792Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Nat Gas",
-      "MCX Crude",
-      "MCX Silver",
-      "MCX Copper"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 299
-  },
-  {
     "type": "brief",
     "slug": "edition-037",
     "href": "/briefs/edition-037",
@@ -9299,27 +6924,6 @@
       "MCX NatGas"
     ],
     "commodity": ""
-  },
-  {
-    "type": "hawk-scan",
-    "slug": "2026-06-05-hawk-scan-silver-20260605",
-    "href": "/articles/2026-06-05-hawk-scan-silver-20260605",
-    "title": "MCX Silver: 3.94% Single-Session Collapse Below 253000",
-    "description": "MCX Silver crashes ₹252930/kg (-3.94%), breaching week-low as COMEX slides -4.48%. Crude off 3.55%, Copper -2.16% in rare multi-commodity flush.",
-    "excerpt": "--- TRIGGER — MCX Silver collapsed 3.94% in a single session, breaching the 3% Hawk-Scan threshold and printing a multi-week low at ₹252930/kg. PRICE — ₹252930/kg · -3.94% · PLUNGING SIGNAL — Synchron",
-    "date": "2026-06-05T13:55:00.000Z",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Silver",
-      "MCX Crude",
-      "MCX Copper",
-      "MCX Gold"
-    ],
-    "commodity": "MCX Silver",
-    "commodities": [
-      "MCX Silver"
-    ],
-    "priceAtPublish": 252930
   },
   {
     "type": "brief",
@@ -9406,25 +7010,6 @@
       "multi"
     ],
     "priceAtPublish": 0
-  },
-  {
-    "type": "article",
-    "slug": "2026-06-04-mcx-nat-gas-surges-crude-slides-demand-fear",
-    "href": "/articles/2026-06-04-mcx-nat-gas-surges-crude-slides-demand-fear",
-    "title": "MCX Nat Gas Surges 3.19% as Crude Slides on Demand Fear",
-    "description": "MCX Nat Gas at ₹319.80/mmBtu, up 3.19%; MCX Crude falls 2.35% to ₹8,855/bbl as global demand fears hit energy markets.",
-    "excerpt": "MCX Nat Gas is trading at ₹319.80/mmBtu, up 3.19% in today's evening session — even as MCX Crude drops 2.35% to ₹8,855/bbl. These two moves look contradictory. Here is why they are happening together.",
-    "date": "2026-06-04",
-    "edition": "flash",
-    "tags": [
-      "MCX Nat Gas",
-      "MCX Crude"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 320
   },
   {
     "type": "article",
@@ -9532,27 +7117,6 @@
       "multi"
     ],
     "priceAtPublish": 0
-  },
-  {
-    "type": "article",
-    "slug": "2026-06-03-mcx-copper-surges-crude-leads-commodities-gap-up",
-    "href": "/articles/2026-06-03-mcx-copper-surges-crude-leads-commodities-gap-up",
-    "title": "MCX Copper Surges 6.49% as Crude Leads Commodities Higher",
-    "description": "MCX Copper at ₹1469.06/kg, up 6.49%. Crude's 1.12% session gain leads commodities while gold and silver ease. MCX gap-up expected tomorrow.",
-    "excerpt": "Crude oil is the session's dominant force, and copper is amplifying that signal sharply. WTI at $94.88/bbl (up 1.12%) reflects tightening supply expectations — OPEC's voluntary production cuts and a d",
-    "date": "2026-06-03",
-    "edition": "flash",
-    "tags": [
-      "MCX Copper",
-      "MCX Silver",
-      "MCX Crude",
-      "MCX Gold"
-    ],
-    "commodity": "MCX Copper",
-    "commodities": [
-      "MCX Copper"
-    ],
-    "priceAtPublish": 1469
   },
   {
     "type": "article",
@@ -9705,48 +7269,6 @@
       "MCX Copper"
     ],
     "commodity": ""
-  },
-  {
-    "type": "hawk-scan",
-    "slug": "2026-06-01-hawk-scan-natgas-20260601",
-    "href": "/articles/2026-06-01-hawk-scan-natgas-20260601",
-    "title": "MCX Nat Gas: 5.47% plunge tests ₹302 support",
-    "description": "MCX Nat Gas crashes ₹303/mmBtu (-5.47%) as HH slides to $3.19 — 20-SMA at 302 is the line. Crude surges 4.26% simultaneously.",
-    "excerpt": "TRIGGER — MCX Nat Gas collapsed 5.47% to ₹303/mmBtu, breaching the 3% Hawk-Scan threshold, with Henry Hub sliding to $3.19 in the same session. PRICE — ₹303/mmBtu · 5.47% · PLUNGING SIGNAL — Henry Hub",
-    "date": "2026-06-01",
-    "edition": "hawk-scan",
-    "tags": [
-      "MCX Nat Gas",
-      "MCX Crude",
-      "MCX Copper",
-      "MCX Gold"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 303
-  },
-  {
-    "type": "article",
-    "slug": "2026-06-01-mcx-copper-surges-5-percent-gold-holds-crude-slips",
-    "href": "/articles/2026-06-01-mcx-copper-surges-5-percent-gold-holds-crude-slips",
-    "title": "MCX Copper Surges 5.66% as Gold Holds, Crude Slips",
-    "description": "MCX Copper at ₹1444.40/kg, up 5.66% overnight. Gold steady at ₹158564/10g. Crude soft at -0.57%. What tomorrow's MCX open may look like.",
-    "excerpt": "Copper is the outlier this session — and it stands in direct contrast to the session's dominant story. WTI crude is at $91.97/barrel, down 0.57%, signalling soft industrial demand or easing supply-sid",
-    "date": "2026-06-01",
-    "edition": "flash",
-    "tags": [
-      "MCX Copper",
-      "MCX Silver",
-      "MCX Gold",
-      "MCX Crude"
-    ],
-    "commodity": "MCX Copper",
-    "commodities": [
-      "MCX Copper"
-    ],
-    "priceAtPublish": 1444
   },
   {
     "type": "brief",
@@ -10114,24 +7636,6 @@
       "MCX Crude"
     ],
     "commodity": ""
-  },
-  {
-    "type": "article",
-    "slug": "2026-05-25-mcx-nat-gas-surges-280-crude-rout-decoupling",
-    "href": "/articles/2026-05-25-mcx-nat-gas-surges-280-crude-rout-decoupling",
-    "title": "MCX Nat Gas Surges 2.34% to ₹280 Despite Crude Rout",
-    "description": "MCX Nat Gas hits ₹280.30/mmBtu, up 2.34%, decoupling from crude's -4.85% crash. Key resistance at ₹282 into 11:30 PM close.",
-    "excerpt": "MCX Nat Gas is staging a sharp decoupling move tonight — rising ₹6.40 to ₹280.30/mmBtu even as crude oil bleeds -4.85% to ₹8,723/bbl, dragging the broader commodity complex into defensive territory. T",
-    "date": "2026-05-25",
-    "edition": "flash",
-    "tags": [
-      "MCX Nat Gas"
-    ],
-    "commodity": "MCX Nat Gas",
-    "commodities": [
-      "MCX Nat Gas"
-    ],
-    "priceAtPublish": 280
   },
   {
     "type": "article",
