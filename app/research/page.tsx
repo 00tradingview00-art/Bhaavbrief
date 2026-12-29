@@ -8,7 +8,7 @@ export const revalidate = 900
 
 export const metadata: Metadata = {
   title:       'Pro Research — BhaavBrief',
-  description: 'Saturday Pro Weekly Catalyst: the macro, policy, and fundamental shift most likely to reprice MCX in the week ahead.',
+  description: 'Longer reads on the economic and policy events that matter for MCX commodities. The Weekly Catalyst is paused.',
   alternates: { canonical: 'https://bhaavbrief.in/research' },
 }
 
@@ -22,7 +22,7 @@ export default function ResearchIndexPage() {
         '@type':     'CollectionPage',
         '@id':       'https://bhaavbrief.in/research',
         name:        'Pro Research',
-        description: 'A Saturday analysis of the economic, policy, or fundamental catalyst most relevant for MCX next week.',
+        description: 'Longer reads on the economic and policy events that matter for MCX commodities.',
         url:         'https://bhaavbrief.in/research',
       },
       {
@@ -47,12 +47,18 @@ export default function ResearchIndexPage() {
         Pro Research
       </h1>
       <p style={{ fontSize: '0.88rem', color: 'var(--ink-3)', marginBottom: '2rem' }}>
-        Every Saturday: one evidence-led catalyst, the week&apos;s material shifts, and the data that can reprice MCX next.
+        Longer reads on the economic and policy events that matter for MCX commodities.
       </p>
+
+      <div role="note" style={{ border: '1px solid var(--border)', background: 'var(--surface-3)', borderRadius: 8, padding: '0.9rem 1rem', marginBottom: '1.5rem', fontSize: '0.88rem', lineHeight: 1.6, color: 'var(--ink-2)' }}>
+        <strong>The Weekly Catalyst is paused.</strong> On 29 December 2026 we withdrew all 13 past notes because
+        they relied on alerts we have since removed as wrong, and some gave wrong price moves. It will return
+        once every figure is checked before publishing.
+      </div>
 
       {articles.length === 0 ? (
         <p style={{ fontSize: '0.9rem', color: 'var(--ink-3)' }}>
-          No research articles published yet — check back soon.
+          No research articles are available right now.
         </p>
       ) : (
         <div style={{ display: 'grid', gap: '0.9rem' }}>

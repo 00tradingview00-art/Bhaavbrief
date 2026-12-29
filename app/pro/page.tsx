@@ -86,9 +86,9 @@ const PRO_WORKFLOWS: {
     href: '/basis',
   },
   {
-    title: 'The Weekly Catalyst',
-    description: 'Every Saturday: one macro, policy, or fundamental shift that can reprice MCX next week—plus the evidence and scenario map.',
-    chips: ['Saturday 9:30 AM', 'One clear thesis', 'MCX scenario map'],
+    title: 'The Weekly Catalyst (paused)',
+    description: 'Our Saturday note on what could move MCX prices in the week ahead. It is paused while we rebuild how its figures are checked, so it is not part of Pro right now.',
+    chips: ['Paused since 29 Dec 2026'],
     href: '/research',
   },
 ]
