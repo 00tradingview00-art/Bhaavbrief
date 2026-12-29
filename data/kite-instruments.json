@@ -55,27 +55,27 @@
     "symbol": "ELECDMBL26DECFUT",
     "expiry": "2026-12-30"
   },
-  "updatedAt": "2026-12-28T11:32:23.305Z",
+  "updatedAt": "2026-12-29T10:59:43.297Z",
   "currencies": {
     "usdinr": {
-      "token": 321283,
-      "symbol": "USDINR26DECFUT",
-      "expiry": "2026-12-29"
+      "token": 271619,
+      "symbol": "USDINR27JANFUT",
+      "expiry": "2027-01-27"
     },
     "eurinr": {
-      "token": 274691,
-      "symbol": "EURINR26DECFUT",
-      "expiry": "2026-12-29"
+      "token": 267011,
+      "symbol": "EURINR27JANFUT",
+      "expiry": "2027-01-27"
     },
     "gbpinr": {
-      "token": 283907,
-      "symbol": "GBPINR26DECFUT",
-      "expiry": "2026-12-29"
+      "token": 268803,
+      "symbol": "GBPINR27JANFUT",
+      "expiry": "2027-01-27"
     },
     "jpyinr": {
-      "token": 321027,
-      "symbol": "JPYINR26DECFUT",
-      "expiry": "2026-12-29"
+      "token": 271363,
+      "symbol": "JPYINR27JANFUT",
+      "expiry": "2027-01-27"
     }
   }
 }
