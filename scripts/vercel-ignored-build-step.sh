@@ -84,7 +84,7 @@ fi
 # Each path here is a pure runtime-fallback cache or internal bookkeeping
 # file — confirmed by grepping app/, components/, and lib/ for each
 # filename; none of them import it. (data/history/*.json, data/site's
-# market-structure.json, data/kite-instruments.json, data/engine-state.json,
+# market-structure.json, data/kite-instruments.json,
 # and anything under content/ were all checked too and deliberately left OUT
 # — each is read by a live page/route, directly or via a Redis-primary path
 # whose file fallback still matters for an external monitor.)
@@ -96,6 +96,8 @@ fi
 #                                  fails; never the primary ticker/price path.
 #   data/gate-log.jsonl         — scripts/lib/claimsCheck.mjs's audit trail;
 #                                  not imported anywhere under app/ or lib/.
+#   data/feed-log.jsonl         — what the feed published or blocked, and why;
+#                                  read only by the feed script itself.
 #   data/last-article-title.txt — read only by the next workflow run to build
 #                                  its own commit message; not app-facing.
 #   data/guardian-report.json   — scripts/site-guardian.mjs's own audit
@@ -113,7 +115,7 @@ fi
 #                                  at the latest).
 #   scripts/seen-macro.json       — only read by scripts/site-guardian.mjs itself.
 #   scripts/seen-geopolitical.json — only read by scripts/site-guardian.mjs itself.
-SAFE_PATHS_REGEX='^(data/(market-snapshot\.json|mcx-last-prices\.json|gate-log\.jsonl|last-article-title\.txt|guardian-report\.json|site-stats\.json|flash-state\.json|follower-history\.json|keyword-coverage\.json|market-pulse-history\.json)|scripts/seen-(macro|geopolitical)\.json)$'
+SAFE_PATHS_REGEX='^(data/(market-snapshot\.json|mcx-last-prices\.json|gate-log\.jsonl|feed-log\.jsonl|last-article-title\.txt|guardian-report\.json|site-stats\.json|flash-state\.json|follower-history\.json|keyword-coverage\.json|market-pulse-history\.json)|scripts/seen-(macro|geopolitical)\.json)$'
 
 # Intraday snapshot commits ("chore: snapshot HH:MM UTC", from
 # intelligence-engine.yml every 30 min and the "(no new brief)" runs) rewrite
