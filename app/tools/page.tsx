@@ -36,7 +36,7 @@ const PRO_TOOLS = [
   {
     href: '/basis',
     label: 'Basis Dashboard',
-    desc: 'Commodity arbitrage intelligence — MCX vs COMEX/WTI import-parity spread, 30-day chart with ±1σ / ±2σ reference bands.',
+    desc: 'How far MCX prices sit from COMEX and WTI prices converted to rupees, with import duty shown separately. 30-day chart with ±1σ / ±2σ reference bands.',
   },
   {
     href: '/research',
