@@ -40,7 +40,7 @@ export default async function ArcPage({ params }: { params: Promise<{ id: string
   const briefs = arc.editions.map(edition => {
     const slug = `edition-${String(edition).padStart(3, '0')}`
     return getBrief(slug)
-  }).filter(Boolean)
+  }).filter(b => b?.published)
 
   const statusColor  = arc.status === 'active' ? 'var(--up)' : 'var(--ink-4)'
   const statusBg     = arc.status === 'active' ? 'var(--up-bg)' : 'var(--surface-3)'
@@ -176,7 +176,7 @@ export default async function ArcPage({ params }: { params: Promise<{ id: string
         }}>
           <span>Started {new Date(arc.startDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' })}</span>
           {arc.endDate && <span>Resolved {new Date(arc.endDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' })}</span>}
-          <span>{arc.editions.length} brief{arc.editions.length !== 1 ? 's' : ''}</span>
+          <span>{briefs.length} brief{briefs.length !== 1 ? 's' : ''}</span>
         </div>
       </div>
 

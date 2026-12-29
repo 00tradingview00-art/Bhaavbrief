@@ -60,6 +60,7 @@ function indexBriefs() {
     .map(file => {
       const raw = fs.readFileSync(path.join(BRIEFS_DIR, file), 'utf8')
       const fm  = parseFrontmatter(raw)
+      if (fm.published === false || fm.published === 'false') return null
       const slug = file.replace(/\.(mdx|md)$/, '')
       const tags = Array.isArray(fm.tags) ? fm.tags : (fm.tags ? [fm.tags] : [])
       const rawCommodities = Array.isArray(fm.commodities) ? fm.commodities : (fm.commodities ? [fm.commodities] : [])
@@ -80,7 +81,7 @@ function indexBriefs() {
         commodity:   fm.commodity    ?? '',
       }
     })
-    .filter(e => e.title)
+    .filter(e => e?.title)
 }
 
 function indexArticles() {

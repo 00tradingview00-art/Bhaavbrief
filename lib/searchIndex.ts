@@ -50,7 +50,7 @@ function makeBriefEntry(file: string): ContentEntry | null {
     const raw  = fs.readFileSync(path.join(BRIEFS_DIR, file), 'utf8')
       .replace(/^```(?:mdx|md)?\n/, '').replace(/\n```\s*$/, '\n')
     const { data, content } = matter(raw)
-    if (!data.title) return null
+    if (!data.title || data.published === false) return null
     const slug = file.replace(/\.(mdx|md)$/, '')
     return {
       type:        'brief',
