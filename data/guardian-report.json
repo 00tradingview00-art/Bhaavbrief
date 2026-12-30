@@ -1,14 +1,21 @@
 {
-  "generatedAt": "2026-12-29T05:56:51.451Z",
+  "generatedAt": "2026-12-30T04:58:09.089Z",
   "overallStatus": "yellow",
   "health": {
     "status": "green",
     "issues": []
   },
   "audit": {
-    "learnIssues": [],
+    "learnIssues": [
+      {
+        "field": "MCX Gold trading hours",
+        "currentValue": "trades until 11:30 PM IST (11:55 PM from early November to mid-March)",
+        "correctValue": "MCX Gold trading hours are 9:00 AM to 11:30 PM IST year-round; there is no extension to 11:55 PM during November-March",
+        "location": "Learn page FAQ — 'What is the difference between NSE Gold Futures and MCX Gold?' answer"
+      }
+    ],
     "investIssues": [],
     "circularImpact": []
   },
-  "auditStatus": "failed"
+  "auditStatus": "completed"
 }
