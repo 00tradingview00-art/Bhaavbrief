@@ -1,6 +1,26 @@
 [
   {
     "type": "brief",
+    "slug": "edition-177",
+    "href": "/briefs/edition-177",
+    "title": "Crude Slips Back as Supply-Fear Trade Loses Ground",
+    "description": "MCX Crude fell ₹94 on Wednesday as the oil supply-concern story that drove last session's gains showed early signs of fading.",
+    "excerpt": "MCX Gold ₹123576 | Crude ₹7339 | USDINR ₹93.90 — Gold -0.09% | Crude -1.26% | Silver -0.38% Yesterday's Edge — Result: Edition #176 watched whether WTI would close above 79.89. Rejected ✗, now at 78.3",
+    "date": "2026-12-30T04:01:09.784Z",
+    "edition": "177",
+    "tags": [
+      "MCX Crude",
+      "Macro",
+      "MCX NatGas"
+    ],
+    "commodities": [
+      "MCX Crude",
+      "MCX NatGas"
+    ],
+    "commodity": ""
+  },
+  {
+    "type": "brief",
     "slug": "edition-176",
     "href": "/briefs/edition-176",
     "title": "Crude Jumps to ₹7600 as Oil Supply Concerns Return",
