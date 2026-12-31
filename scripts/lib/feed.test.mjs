@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { loadInput, publishPost, notYetReported, logBlocked } from './feedFiles.mjs'
+import { loadInput, publishPost, notYetReported, logBlocked, saveLastPrices } from './feedFiles.mjs'
 import { FEED_COMMODITIES, MAX_SOURCE_GAP_PTS, checkSources, closeMoves, rankMove, calendarFor } from './feedFacts.mjs'
 import { checkPost } from './feedCheck.mjs'
 import { runFeed } from './feedRun.mjs'
@@ -203,6 +203,19 @@ describe('feed files', () => {
     expect(() => publishPost(root, post, NOW)).toThrow(/already exists/)
     const later = new Date(NOW.getTime() + 10 * 60_000)
     expect(runFeed(loadInput(root, later))).toMatchObject({ post: null, waiting: expect.stringMatching(/Too soon/) })
+  })
+  it('saves only live prices, with the time they were fetched', () => {
+    const saved = () => JSON.parse(fs.readFileSync(path.join(root, 'data/mcx-last-prices.json'), 'utf8'))
+    const write = s => fs.writeFileSync(path.join(root, 'data/market-snapshot.json'), JSON.stringify(s))
+    write(snapshot({ MCX_SILVER: quote(146680, 146260, AT, { stale: true }) }))
+    expect(saveLastPrices(root, NOW)).toBe(true)
+    expect(saved()).toMatchObject({ ts: AT, crude: 7566, silver: null, silverPct: 0, gold: null })
+    expect(saved().crudePct).toBeCloseTo(-3.593, 3)
+    // a failed fetch leaves an old snapshot; prices without a trade time are not from Kite
+    expect(saveLastPrices(root, new Date(NOW.getTime() + 60 * 60_000))).toBe(false)
+    write(snapshot({ MCX_CRUDE: quote(1, 1), MCX_SILVER: quote(1, 1) }))
+    expect(saveLastPrices(root, NOW)).toBe(false)
+    expect(saved().crude).toBe(7566)
   })
   it('reports a blocked commodity once a day', () => {
     const blocked = [{ key: 'crude', name: 'MCX Crude', pct: -3.6, reasons: ['x'] }]

@@ -9,6 +9,7 @@ import path from 'node:path'
 import { istDate } from './mcxSession.js'
 import { stampArticle, todaysArticles } from './flashMoves.mjs'
 import { postTitle } from './feedPost.mjs'
+import { FEED_COMMODITIES, MAX_SNAPSHOT_AGE_MIN, isFresh } from './feedFacts.mjs'
 
 const ARTICLES = 'content/articles'
 const LOG = 'data/feed-log.jsonl'
@@ -33,6 +34,31 @@ export function loadInput(root, now) {
     events: readJSON('data/event-map.json').events,
     constants: readJSON('data/commodity-constants.json'),
   }
+}
+
+/**
+ * Save the last live MCX prices for when Kite is down: read by fetch-snapshot.mjs,
+ * lib/prices.ts and three learn pages. Only the hourly job may do this. The brief jobs
+ * also run fetch-snapshot.mjs but don't commit this file, and a changed file they don't
+ * commit stops the brief from being pushed when another job pushes first.
+ * @returns {boolean} false when there was no live price to save
+ */
+export function saveLastPrices(root, now) {
+  const { generatedAt, instruments } = JSON.parse(fs.readFileSync(path.join(root, 'data/market-snapshot.json'), 'utf8'))
+  // After a failed fetch the file still holds an earlier run's prices.
+  if (!isFresh(generatedAt, now, MAX_SNAPSHOT_AGE_MIN)) return false
+  const out = { ts: generatedAt }
+  let live = 0
+  for (const { key, mcxKey } of FEED_COMMODITIES) {
+    const q = instruments[mcxKey]
+    const ok = q?.price > 0 && !q.stale && q.asOf
+    if (ok) live++
+    out[key] = ok ? q.price : null
+    out[`${key}Pct`] = ok ? q.changePct : 0
+  }
+  if (!live) return false
+  fs.writeFileSync(path.join(root, 'data/mcx-last-prices.json'), JSON.stringify(out, null, 2), 'utf8')
+  return true
 }
 
 function appendLog(root, entries) {

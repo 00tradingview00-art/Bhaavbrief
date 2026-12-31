@@ -22,7 +22,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { isMcxOpen } from './lib/mcxSession.js'
 import { runFeed } from './lib/feedRun.mjs'
-import { loadInput, publishPost, notYetReported, logBlocked } from './lib/feedFiles.mjs'
+import { loadInput, publishPost, notYetReported, logBlocked, saveLastPrices } from './lib/feedFiles.mjs'
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -54,12 +54,14 @@ async function main() {
   const dryRun = process.argv.includes('--dry-run')
   console.log(`\nBhaavBrief Intelligence Engine — ${now.toISOString()}${dryRun ? ' (dry run)' : ''}\n`)
 
-  if (!dryRun && process.env.FEED_ENABLED !== 'true') {
-    console.log('The feed is switched off (FEED_ENABLED is not "true")')
-    return
-  }
   if (!isMcxOpen(now)) {
     console.log('MCX is closed — nothing to do')
+    return
+  }
+  // Before the feed's switch: the site needs these prices whether the feed is on or not.
+  if (!dryRun) console.log(saveLastPrices(ROOT, now) ? 'Saved the last live MCX prices' : 'No live MCX prices to save')
+  if (!dryRun && process.env.FEED_ENABLED !== 'true') {
+    console.log('The feed is switched off (FEED_ENABLED is not "true")')
     return
   }
 

@@ -29,12 +29,12 @@ export const FEED_COMMODITIES = [
 // moved 2% or more, the two sides were usually within 0.6 points of each other
 // (1.0 for silver). The false moves that were published were 2 to 14 apart.
 export const MAX_SOURCE_GAP_PTS = 1.5
-const MAX_SNAPSHOT_AGE_MIN = 20
+export const MAX_SNAPSHOT_AGE_MIN = 20
 const MAX_QUOTE_AGE_MIN = 30
 const MAX_RUPEE_GAP_PCT = 0.75
 
 const minutesOld = (iso, now) => (now - new Date(iso ?? NaN)) / 60_000
-const isFresh = (iso, now, max) => minutesOld(iso, now) <= max // false for a missing or bad time
+export const isFresh = (iso, now, max) => minutesOld(iso, now) <= max // false for a missing or bad time
 
 /**
  * @returns {{status: 'quiet'} | {status: 'blocked', pct: number, reasons: string[]} | {status: 'ok', pct: number, worldInRupeesPct: number, gapPts: number}}

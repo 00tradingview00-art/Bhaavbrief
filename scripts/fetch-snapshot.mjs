@@ -72,17 +72,6 @@ async function writeSnapshotToRedis(snapshot) {
   }
 }
 
-// The last live MCX prices, for when Kite is down: read above by getMCX(), by
-// lib/prices.ts and by three learn pages.
-function saveLastKnownPrices(kiteMCX, now) {
-  const out = { ts: now.toISOString() }
-  for (const key of ['gold', 'silver', 'crude', 'copper', 'natgas']) {
-    out[key] = kiteMCX[key]?.price ?? null
-    out[`${key}Pct`] = kiteMCX[key]?.changePct ?? 0
-  }
-  fs.writeFileSync(MCX_CACHE_FILE, JSON.stringify(out, null, 2), 'utf8')
-}
-
 // Load .env.local for local dev runs
 const envFile = path.join(ROOT, '.env.local')
 if (fs.existsSync(envFile)) {
@@ -268,7 +257,7 @@ async function main() {
   }
 
   const existing = loadJSON(SNAPSHOT_FILE)  // last good snapshot for stale fallback
-  const mcxCache = loadJSON(MCX_CACHE_FILE)  // last live Kite prices, written below on every good run
+  const mcxCache = loadJSON(MCX_CACHE_FILE)  // last live Kite prices, saved by the hourly job (saveLastPrices in lib/feedFiles.mjs)
 
   // Fetch all external data in parallel
   const [kiteMCX, kiteCDS, indianBasketCrude, ...yahooResults] = await Promise.all([
@@ -516,8 +505,6 @@ async function main() {
 
   fs.mkdirSync(path.dirname(SNAPSHOT_FILE), { recursive: true })
   fs.writeFileSync(SNAPSHOT_FILE, JSON.stringify(snapshot, null, 2), 'utf8')
-
-  if (kiteMCX) saveLastKnownPrices(kiteMCX, now)
 
   await writeSnapshotToRedis(snapshot)
 
