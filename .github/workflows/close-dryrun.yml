@@ -45,7 +45,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          ref: fix/close-brief-numbers
+          ref: main
           fetch-depth: 0
           persist-credentials: false
 
@@ -126,12 +126,6 @@ jobs:
           cat "$RUNNER_TEMP/gate.log"
           echo "exit_code=$CODE" >> "$GITHUB_OUTPUT"
           exit 0
-
-      - name: Show the draft (temporary)
-        if: steps.generate.outputs.brief_file != ''
-        env:
-          BRIEF_FILE: ${{ steps.generate.outputs.brief_file }}
-        run: cat "$BRIEF_FILE"
 
       - name: Write the run summary
         if: always()
