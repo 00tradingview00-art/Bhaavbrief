@@ -23,6 +23,8 @@ import { classifySemanticIssue } from "./lib/semanticDemote.mjs";
 import { checkStaleInstruments } from "./lib/staleInstrumentCheck.mjs";
 import { checkUnconfirmedMoves } from "./lib/worldQuotes.mjs";
 import { briefExcerptForSemanticCheck } from "./lib/briefExcerpt.mjs";
+import { checkCloseNumbers } from "./lib/closeNumbersCheck.mjs";
+import { tradingSessionDate } from "./lib/mcxSession.js";
 import { readabilityWarnings } from "./lib/readabilityCheck.mjs";
 
 const [, , snapshotPath, briefPath, briefTypeArg] = process.argv;
@@ -126,6 +128,10 @@ for (const [inst, levels] of Object.entries(briefTechnicals)) {
     if (typeof value === "number" && value > IGNORE_BELOW)
       snapshotNumbers.push({ key: `tech.${inst}.${field}`, value });
   }
+  // The evening brief states the day's range (high minus low). It was given to
+  // the writer but not to this check, so a correct range was rejected.
+  if (isEveningClose && levels.dayHigh > levels.dayLow)
+    snapshotNumbers.push({ key: `tech.${inst}.dayRange`, value: levels.dayHigh - levels.dayLow });
 }
 // Add COMEX/NYMEX overnight prices (USD) — written to brief-comex.json when available.
 // COMEX Gold (~$3,300/oz) and WTI Crude (~$68/bbl) are above IGNORE_BELOW but can never
@@ -214,7 +220,10 @@ for (const { name, inst } of dirChecks) {
 // 3. Date sanity: brief must reference the snapshot's own calendar month/year.
 //    We check the FULL file (including frontmatter) so the date: "YYYY-MM-DD"
 //    field also counts as a match.
-const istDate = new Date(snapshot.generatedAt).toLocaleDateString("en-GB", {
+//    An evening brief is about its trading session, which is the previous
+//    calendar date when the run is after midnight.
+const session = isEveningClose ? tradingSessionDate(new Date(snapshot.generatedAt)) : null;
+const istDate = new Date(session ? `${session}T12:00:00+05:30` : snapshot.generatedAt).toLocaleDateString("en-GB", {
   timeZone: "Asia/Kolkata",
   day: "numeric",
   month: "long",
@@ -346,6 +355,13 @@ try {
   issues.push(...checkUnconfirmedMoves(brief, snapshot.instruments));
 } catch (e) {
   pushInternalError(`unconfirmed move check threw: ${e.message}`);
+}
+
+// 7c. Evening brief: every figure must be exact, not merely within 15%.
+if (isEveningClose) try {
+  issues.push(...checkCloseNumbers(fullFile, snapshot.instruments, briefTechnicals));
+} catch (e) {
+  pushInternalError(`close numbers check threw: ${e.message}`);
 }
 
 // 8. Price Bridge foot (G-04): the "## Price Bridge" table's Global/FX/MCX
@@ -573,6 +589,13 @@ async function attemptSemanticCheck() {
     return { ok: false, retryable: false, reason: "ANTHROPIC_API_KEY not set" };
   }
 
+  // The evening brief is the only one that states the day's highs, lows and
+  // ranges. Without them the checker recomputed a range from the wrong pair.
+  const eveningContext = isEveningClose
+    ? `This brief reports the MCX session of ${istDate}. It may be written after midnight; "today" in it means that session.\n\n` +
+      `DAY HIGH AND LOW (from Kite, trust these; a day's range is high minus low):\n${JSON.stringify(briefTechnicals, null, 2)}\n\n`
+    : "";
+
   // Use Haiku for speed + cost efficiency on this validation task
   const res = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
@@ -599,6 +622,7 @@ async function attemptSemanticCheck() {
           role: "user",
           content:
             `Today's date (IST): ${istDate}\n\n` +
+            eveningContext +
             `MARKET SNAPSHOT (MCX closing prices only — see scope note below):\n${JSON.stringify(snapshot.instruments, null, 2)}\n\n` +
             `DERIVED VALUES (pre-computed — trust these, never recompute them yourself):\n${JSON.stringify(snapshot.derived ?? {}, null, 2)}\n\n` +
             `DRAFT BRIEF (full text):\n${briefExcerptForSemanticCheck(brief)}\n\n` +
