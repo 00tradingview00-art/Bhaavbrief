@@ -94,7 +94,7 @@ async function main() {
     expiries: Object.fromEntries(CLOSE_COMMODITIES.map(c => [c.key, instruments[c.key]?.expiry])),
   })
   for (const r of facts.rows) console.log(`  ${r.mcxKey}: ${r.price} (previous close ${r.prevClose}, day ${r.low} to ${r.high})`)
-  for (const l of facts.leftOut) console.warn(`  Left out ${l.key}: ${l.problem}`)
+  for (const l of [...facts.leftOut, ...facts.worldLeftOut]) console.warn(`  Left out ${l.key}: ${l.problem}`)
 
   fs.writeFileSync(TECHNICALS_FILE, JSON.stringify(dayRanges(facts), null, 2), 'utf8')
 

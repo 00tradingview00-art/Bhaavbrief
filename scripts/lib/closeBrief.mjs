@@ -13,6 +13,7 @@
 
 import { isMcxOpen } from './mcxSession.js'
 import { isWithinMcxHours, mcxCloseLabelIST } from './mcxHours.js'
+import { isWorldPriceCurrent } from './worldQuotes.mjs'
 import { slugDateToken, sessionAnchorISO, closeBriefSlug } from './closeBriefDates.mjs'
 
 // `decimals` is how MCX quotes the price.
@@ -40,6 +41,14 @@ export function quoteProblem(inst, quote, session) {
   return null
 }
 
+/** Why a world price can't be stated, or null. The brief goes out without it. */
+function worldProblem(inst, time, at) {
+  if (!(inst?.price > 0) || inst.stale) return 'no live price'
+  if (inst.moveUnconfirmed) return 'MCX does not support its move'
+  if (!isWorldPriceCurrent(time, at)) return `last moved ${time ?? 'at an unknown time'}`
+  return null
+}
+
 /**
  * Every fact the brief may state. Throws when there is not enough confirmed
  * data to write one: an incomplete brief is not published.
@@ -49,20 +58,24 @@ export function buildCloseFacts({ snapshot, quotes, session, now, releases = [],
   const age = (now - new Date(snapshot?.generatedAt ?? NaN)) / 60_000
   if (!(age >= 0 && age <= MAX_SNAPSHOT_AGE_MIN)) throw new Error('The saved prices are not from this run')
 
+  const at = new Date(snapshot.generatedAt)
   const rows = []
   const leftOut = []
+  const worldLeftOut = []
   for (const c of CLOSE_COMMODITIES) {
     const inst = snapshot.instruments?.[c.mcxKey]
     const quote = quotes[c.key]
     const problem = quoteProblem(inst, quote, session)
     if (problem) { leftOut.push({ key: c.key, problem }); continue }
     const world = snapshot.instruments[c.worldKey]
+    const noWorld = worldProblem(world, snapshot.worldPriceTimes?.[c.worldKey], at)
+    if (noWorld) worldLeftOut.push({ key: c.worldKey, problem: noWorld })
     rows.push({
       ...c,
       price: inst.price, prevClose: inst.prevClose, pct: inst.changePct, change: inst.price - inst.prevClose,
       high: quote.ohlc.high, low: quote.ohlc.low, open: quote.ohlc.open,
       expiry: expiries[c.key] ?? null,
-      world: world?.price > 0 && !world.stale && !world.moveUnconfirmed ? { price: world.price, pct: world.changePct } : null,
+      world: noWorld ? null : { price: world.price, pct: world.changePct },
     })
   }
   if (rows.length < MIN_COMMODITIES) {
@@ -71,9 +84,8 @@ export function buildCloseFacts({ snapshot, quotes, session, now, releases = [],
   rows.sort((a, b) => Math.abs(b.pct) - Math.abs(a.pct))
 
   const rupee = snapshot.instruments.USDINR
-  const at = new Date(snapshot.generatedAt)
   return {
-    session, at, rows, leftOut, releases,
+    session, at, rows, leftOut, worldLeftOut, releases,
     isOpen: isMcxOpen(at),
     // Only a normal evening ends at the usual time; a special session does not.
     closesAt: isMcxOpen(at) && isWithinMcxHours(at) ? mcxCloseLabelIST(session) : null,
@@ -154,13 +166,13 @@ ${f.leftOut.length ? '\nWe leave out any contract whose price we could not confi
 
 ${f.rows.map(r => `- **MCX ${r.name}**: ${inr(r.low, r.decimals)} to ${inr(r.high, r.decimals)}, a range of ${inr(r.high - r.low, r.decimals)}.${whereInRange(r) ? ` It ${f.isOpen ? 'is' : 'ended'} ${whereInRange(r)}.` : ''}`).join('\n')}
 ${world.length || f.rupee ? `
-## World prices and the rupee
+## ${world.length ? 'World prices and the rupee' : 'The rupee'}
 
 ${[
     ...world.map(r => `- ${r.worldName}: ${usd(r.world.price)}/${r.worldPer}, ${move(r.world.pct)}`),
     ...(f.rupee ? [`- US dollar: ${inr(f.rupee.price, 2)}, ${move(f.rupee.pct)} against the rupee`] : []),
   ].join('\n')}
-` : ''}
+${f.worldLeftOut.length ? '\nWe leave out any world price we could not confirm.\n' : ''}` : ''}
 ## Why prices moved
 
 We have not confirmed what caused the day's moves, so we are not naming a cause.

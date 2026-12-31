@@ -25,7 +25,7 @@ export const yahooChartUrl = (symbol) =>
 
 /**
  * @param {object | null | undefined} meta - chart.result[0].meta
- * @returns {{price: number, prevClose: number, changePct: number, contract: string | null} | null}
+ * @returns {{price: number, prevClose: number, changePct: number, contract: string | null, time: string | null} | null}
  *   null when Yahoo gives no price or no move of its own. A missing move is
  *   never reported as 0%: that reads as "flat".
  */
@@ -38,7 +38,23 @@ export function parseWorldQuote(meta) {
     prevClose: price / (1 + changePct / 100),
     changePct,
     contract: meta.shortName ?? null,
+    time: meta.regularMarketTime > 0 ? new Date(meta.regularMarketTime * 1000).toISOString() : null,
   }
+}
+
+// Yahoo's futures prices normally run about 10 minutes behind.
+export const MAX_WORLD_AGE_MIN = 30
+
+/**
+ * Whether a world price was still moving at `at`. On 31 Dec 2026 Yahoo's
+ * futures feed stopped and kept answering with a normal-looking old price; the
+ * price's own time is the only sign. No time means it can't be confirmed.
+ * @param {string | null | undefined} time  parseWorldQuote's `time`
+ * @param {Date} at
+ */
+export function isWorldPriceCurrent(time, at) {
+  const age = (at - new Date(time ?? NaN)) / 60_000
+  return age >= -5 && age <= MAX_WORLD_AGE_MIN
 }
 
 // Each world price and the MCX contract that follows it. Brent is left out:

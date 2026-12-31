@@ -47,6 +47,7 @@ export interface Snapshot {
   generatedAt:    string
   generatedAtIST: string
   source:         string
+  worldPriceTimes?: Record<string, string>  // when each world price last moved
   instruments: {
     MCX_GOLD:    SnapshotInstrument
     MCX_SILVER:  SnapshotInstrument
