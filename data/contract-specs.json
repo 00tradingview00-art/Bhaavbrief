@@ -37,8 +37,8 @@
   },
   "copper": {
     "name": "COPPER",
-    "tradingsymbol": "COPPER26DECFUT",
-    "expiry": "2026-12-31",
+    "tradingsymbol": "COPPER27JANFUT",
+    "expiry": "2027-01-29",
     "contractSize": 2500,
     "contractSizeStr": "2.5 MT (2500 kg)",
     "priceQuote": "per kg",

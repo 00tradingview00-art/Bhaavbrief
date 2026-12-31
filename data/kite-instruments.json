@@ -21,9 +21,9 @@
     "expiry": "2027-01-19"
   },
   "copper": {
-    "token": 148918791,
-    "symbol": "COPPER26DECFUT",
-    "expiry": "2026-12-31"
+    "token": 150313223,
+    "symbol": "COPPER27JANFUT",
+    "expiry": "2027-01-29"
   },
   "natgas": {
     "token": 148770567,
@@ -31,19 +31,19 @@
     "expiry": "2027-01-25"
   },
   "zinc": {
-    "token": 148920071,
-    "symbol": "ZINC26DECFUT",
-    "expiry": "2026-12-31"
+    "token": 150313991,
+    "symbol": "ZINC27JANFUT",
+    "expiry": "2027-01-29"
   },
   "lead": {
-    "token": 148919047,
-    "symbol": "LEAD26DECFUT",
-    "expiry": "2026-12-31"
+    "token": 149585927,
+    "symbol": "LEAD27JANFUT",
+    "expiry": "2027-01-29"
   },
   "aluminium": {
-    "token": 148918279,
-    "symbol": "ALUMINIUM26DECFUT",
-    "expiry": "2026-12-31"
+    "token": 150314759,
+    "symbol": "ALUMINIUM27JANFUT",
+    "expiry": "2027-01-29"
   },
   "nickel": {
     "token": 149586951,
@@ -55,7 +55,7 @@
     "symbol": "ELECDMBL27JANFUT",
     "expiry": "2027-01-29"
   },
-  "updatedAt": "2026-12-30T10:46:40.601Z",
+  "updatedAt": "2026-12-31T04:01:05.298Z",
   "currencies": {
     "usdinr": {
       "token": 271619,
