@@ -63,6 +63,20 @@ const EIA_REPORTS = [
 ]
 
 /**
+ * The first release of each EIA report on or after a day (YYYY-MM-DD, IST).
+ * @returns {{name: string, at: Date, today: boolean}[]}
+ */
+export function eiaReleases(day) {
+  return applyComputedDates(
+    EIA_REPORTS.map(([id]) => ({ id, cadence_type: 'rule_based', next_release_utc: '1970-01-01T00:00:00Z' })),
+    new Date(`${day}T00:00:00+05:30`), null,
+  ).map((event, i) => {
+    const at = new Date(event.next_release_utc)
+    return { name: EIA_REPORTS[i][1], at, today: istDate(at) === day }
+  })
+}
+
+/**
  * The day each EIA report is out, for every mention of it and not only the
  * "Tomorrow:" line. The event list above drops a report once it is released,
  * and briefs then called it "tonight's" or gave it the next session's day.
@@ -71,18 +85,13 @@ const EIA_REPORTS = [
  * @param {Date} now
  */
 export function eiaReleaseDaysBlock(today, now) {
-  const startOfDay = new Date(`${today}T00:00:00+05:30`)
-  const rows = applyComputedDates(
-    EIA_REPORTS.map(([id]) => ({ id, cadence_type: 'rule_based', next_release_utc: '1970-01-01T00:00:00Z' })),
-    startOfDay, null,
-  ).map((event, i) => {
-    const at = new Date(event.next_release_utc)
+  const rows = eiaReleases(today).map(({ name, at, today: isToday }) => {
     const when = new Intl.DateTimeFormat('en-IN', {
       timeZone: 'Asia/Kolkata', weekday: 'long', day: 'numeric', month: 'long',
       hour: 'numeric', minute: '2-digit', hour12: true,
     }).format(at) + ' IST'
-    const note = istDate(at) !== today ? 'NOT today' : at > now ? 'TODAY' : 'TODAY, already released'
-    return `- ${EIA_REPORTS[i][1]}: ${when} (${note})`
+    const note = !isToday ? 'NOT today' : at > now ? 'TODAY' : 'TODAY, already released'
+    return `- ${name}: ${when} (${note})`
   })
   return [
     'EIA RELEASE DAYS. These apply to every sentence that mentions an EIA report:',
