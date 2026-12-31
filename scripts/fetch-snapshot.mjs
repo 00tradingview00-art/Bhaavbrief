@@ -472,6 +472,10 @@ async function main() {
     generatedAtIST,
     source: kiteMCX ? 'kite+yahoo' : (cacheAgeHours < 2 ? 'cache+yahoo' : 'stale-cache+yahoo'),
     instruments,
+    // When each world price last moved. Kept out of `instruments`, which the
+    // brief writers and the gate hand to the AI whole.
+    worldPriceTimes: Object.fromEntries(Object.entries(yahooMap)
+      .filter(([key, q]) => key !== 'USDINR' && q.time).map(([key, q]) => [key, q.time])),
     derived: { importParityGoldINR, mcxComexGoldSpreadPct, importParitySilverINR, mcxComexSilverSpreadPct, goldSilverRatio },
     ...(warnings.length ? { warnings } : {}),
   }

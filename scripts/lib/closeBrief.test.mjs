@@ -19,6 +19,8 @@ function input(over = {}) {
         COMEX_GOLD: inst(3530.1, 3564.2), COMEX_SILVER: inst(40.1, 41), WTI: inst(76.4, 78.93), COMEX_COPPER: inst(5.61, 5.58), HENRY_HUB: inst(2.74, 2.77),
         USDINR: inst(93.9, 93.85),
       },
+      worldPriceTimes: Object.fromEntries(['COMEX_GOLD', 'COMEX_SILVER', 'WTI', 'COMEX_COPPER', 'HENRY_HUB']
+        .map(k => [k, new Date(now - 11 * 60_000).toISOString()])),
     },
     quotes: {
       gold: quote(123051, 123690, 122714, 124168), silver: quote(145283, 147323, 144851, 148388), crude: quote(7225, 7433, 7187, 7401),
@@ -103,7 +105,37 @@ describe('the evening brief', () => {
   test('leaves out a world move that MCX does not support', () => {
     const i = input()
     i.snapshot.instruments.WTI.moveUnconfirmed = true
-    expect(writeCloseBrief(buildCloseFacts(i)).mdx).not.toContain('WTI')
+    const { mdx } = writeCloseBrief(buildCloseFacts(i))
+    expect(mdx).not.toContain('WTI')
+    expect(mdx).toContain('- COMEX gold: $3,530.10/oz')
+  })
+
+  // 31 December 2026: Yahoo's futures feed stopped at 8:34 PM IST and kept
+  // answering with that price.
+  test('leaves out world prices that stopped moving, and keeps the MCX part', () => {
+    const i = input()
+    const whole = writeCloseBrief(buildCloseFacts(i)).mdx
+    expect(whole).toContain('## World prices and the rupee')
+    expect(whole).not.toContain('We leave out any world price')
+    for (const k of Object.keys(i.snapshot.worldPriceTimes)) i.snapshot.worldPriceTimes[k] = '2026-12-30T15:04:58.000Z'
+    const f = buildCloseFacts(i)
+    expect(f.worldLeftOut).toHaveLength(5)
+    expect(f.leftOut).toEqual([])
+    const { mdx } = writeCloseBrief(f)
+    expect(mdx).not.toMatch(/COMEX|WTI|Henry Hub|\$|World prices/)
+    expect(mdx).toContain('## The rupee\n\n- US dollar: ₹93.90')
+    expect(mdx).toContain('We leave out any world price we could not confirm.')
+    const mcxPart = t => t.slice(0, t.indexOf('## World prices and the rupee') === -1 ? t.indexOf('## The rupee') : t.indexOf('## World prices and the rupee'))
+    expect(mcxPart(mdx)).toBe(mcxPart(whole))
+  })
+
+  test('leaves out only the world price that is old, or has no time', () => {
+    const i = input()
+    i.snapshot.worldPriceTimes.WTI = new Date(i.now - 32 * 60_000).toISOString()
+    delete i.snapshot.worldPriceTimes.HENRY_HUB
+    const f = buildCloseFacts(i)
+    expect(f.worldLeftOut.map(l => l.key).sort()).toEqual(['HENRY_HUB', 'WTI'])
+    expect(writeCloseBrief(f).mdx).toContain('COMEX silver')
   })
 })
 

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import {
-  WORLD_SYMBOLS, yahooChartUrl, parseWorldQuote, unconfirmedWorldMoves, withoutUnconfirmedMoves, checkUnconfirmedMoves,
+  WORLD_SYMBOLS, yahooChartUrl, parseWorldQuote, isWorldPriceCurrent, unconfirmedWorldMoves, withoutUnconfirmedMoves, checkUnconfirmedMoves,
 } from './worldQuotes.mjs'
 
 describe('parseWorldQuote', () => {
@@ -21,9 +21,27 @@ describe('parseWorldQuote', () => {
     expect(parseWorldQuote(undefined)).toBeNull()
   })
 
+  it('keeps the time the price last moved', () => {
+    const q = { regularMarketPrice: 81.27, regularMarketChangePercent: 6.43 }
+    expect(parseWorldQuote({ ...q, regularMarketTime: 1798729498 }).time).toBe('2026-12-31T15:04:58.000Z')
+    expect(parseWorldQuote(q).time).toBeNull()
+  })
+
   it('escapes the symbol', () => {
     expect(yahooChartUrl(WORLD_SYMBOLS.WTI)).toContain('/CL%3DF?')
   })
+})
+
+describe('isWorldPriceCurrent', () => {
+  const at = new Date('2026-12-31T15:49:49Z')
+  it.each([
+    ['2026-12-31T15:39:58Z', true],
+    ['2026-12-31T15:19:49Z', true],  // exactly 30 minutes
+    ['2026-12-31T15:19:48Z', false],
+    ['2026-12-31T15:04:58Z', false], // what Yahoo gave the trial brief that night
+    ['2026-12-31T16:30:00Z', false], // a time still to come
+    ['not a time', false], [null, false], [undefined, false],
+  ])('%s -> %s', (time, current) => expect(isWorldPriceCurrent(time, at)).toBe(current))
 })
 
 describe('cross-check with MCX', () => {

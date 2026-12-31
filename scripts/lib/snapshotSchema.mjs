@@ -30,6 +30,8 @@ const snapshotSchema = z.object({
   generatedAtIST: z.string().min(1),
   source: z.string().min(1),
   instruments: z.record(z.string(), instrumentSchema),
+  // When each world price last moved (scripts/lib/worldQuotes.mjs).
+  worldPriceTimes: z.record(z.string(), z.string()).optional(),
   derived: z.record(z.string(), z.number()).optional(),
   warnings: z.array(z.unknown()).optional(),
 })
