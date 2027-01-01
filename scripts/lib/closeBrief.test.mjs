@@ -76,7 +76,11 @@ describe('the evening brief', () => {
   test.each([
     ['a stale price', i => { i.snapshot.instruments.MCX_COPPER.stale = true }],
     ['a trade from an earlier day', i => { i.quotes.copper.last_trade_time = '2026-12-29 23:54:59' }],
-    ['two different previous closes', i => { i.quotes.copper.ohlc.close = 1141 }],
+    ['two different previous closes before midnight', i => {
+      i.now = new Date('2026-12-30T18:25:00Z') // 11:55 PM
+      i.snapshot.generatedAt = i.now.toISOString()
+      i.quotes.copper.ohlc.close = 1141
+    }],
     ['a price outside its own range', i => { i.quotes.copper.ohlc.high = 1139 }],
     ['a move that does not fit its prices', i => { i.snapshot.instruments.MCX_COPPER.changePct = 3 }],
     ['no quote', i => { delete i.quotes.copper }],
@@ -89,6 +93,16 @@ describe('the evening brief', () => {
     const { mdx } = writeCloseBrief(f)
     expect(mdx).not.toMatch(/copper/i)
     expect(mdx).toContain('We leave out any contract whose price we could not confirm.')
+  })
+
+  // 1 January 2027, 2:59 AM: Kite had already replaced four of the five closes.
+  test('keeps the right moves when Kite has replaced its previous close after midnight', () => {
+    const i = input()
+    const replaced = { silver: 145283, crude: 7225, copper: 1141, natgas: 259.1 }
+    for (const [key, close] of Object.entries(replaced)) i.quotes[key].ohlc.close = close
+    const f = buildCloseFacts(i)
+    expect(f.leftOut).toEqual([])
+    expect(writeCloseBrief(f)).toEqual(writeCloseBrief(buildCloseFacts(input())))
   })
 
   test('writes nothing without enough confirmed prices, or from an old snapshot', () => {

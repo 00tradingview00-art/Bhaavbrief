@@ -23,6 +23,7 @@ GitHub Actions cron pipeline to Next.js/Vercel.
 | Fact | Owning module | Notes |
 |---|---|---|
 | Prices/FX | `lib/snapshot.ts` (brief generators, gate, email) | `lib/prices.ts` is a second, independent live-fetch path still used by the ticker/`\/api\/prices` — a known, documented C-01 gap, not yet consolidated. See the header comment in `lib/snapshot.ts`. |
+| Previous close, after midnight | `scripts/lib/previousClose.mjs` | Kite replaces a quote's `ohlc.close` with the day just ended, contract by contract, at no fixed hour of the night. A run after midnight takes the close from Kite's dated daily history instead. Before midnight `ohlc.close` is right. |
 | World prices and their daily move | `scripts/lib/worldQuotes.mjs` | The only reader of Yahoo quotes (snapshot, ticker, engine, Invest page). The move comes from Yahoo's own per-contract field, never `chartPreviousClose`. Also holds the cross-check against MCX that the publish gate uses. |
 | US oil and gas stocks (EIA) | `scripts/lib/eiaWeekly.mjs` | Crude is series `WCESTUS1` (commercial, without the reserve); rows with any other id are refused. |
 | Evening MCX brief (facts and text) | `scripts/lib/closeBrief.mjs` | Written by code, no AI. Prices come from the snapshot; Kite's quote supplies only the day's high and low. The publish gate checks every figure exactly (`scripts/lib/closeNumbersCheck.mjs`). |
