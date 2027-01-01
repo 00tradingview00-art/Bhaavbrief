@@ -12,6 +12,7 @@
  */
 
 import { isMcxOpen } from './mcxSession.js'
+import { quoteCloseMayBeReplaced } from './previousClose.mjs'
 import { isWithinMcxHours, mcxCloseLabelIST } from './mcxHours.js'
 import { slugDateToken, sessionAnchorISO, closeBriefSlug } from './closeBriefDates.mjs'
 
@@ -29,12 +30,13 @@ const MIN_COMMODITIES = 3
 const MAX_QUOTE_GAP_PCT = 1 // the quote is taken seconds after the snapshot
 
 /** Why a commodity can't be stated, or null when its two readings agree. */
-export function quoteProblem(inst, quote, session) {
+export function quoteProblem(inst, quote, session, now) {
   if (!inst || inst.stale || !(inst.price > 0) || !(inst.prevClose > 0)) return 'no live price in the snapshot'
   if (Math.abs((inst.price / inst.prevClose - 1) * 100 - inst.changePct) > 0.02) return 'its move does not fit its own prices'
   if (!quote) return 'no Kite quote for the day range'
   if (String(quote.last_trade_time ?? '').slice(0, 10) !== session) return `last traded ${quote.last_trade_time ?? 'at an unknown time'}, not in this session`
-  if (quote.ohlc?.close !== inst.prevClose) return `two previous closes: ${inst.prevClose} and ${quote.ohlc?.close}`
+  // After midnight the snapshot takes the previous close from Kite's history instead.
+  if (!quoteCloseMayBeReplaced(session, now) && quote.ohlc?.close !== inst.prevClose) return `two previous closes: ${inst.prevClose} and ${quote.ohlc?.close}`
   if (!(Math.abs(quote.last_price / inst.price - 1) * 100 <= MAX_QUOTE_GAP_PCT)) return `two prices: ${inst.price} and ${quote.last_price}`
   if (!(quote.ohlc.low > 0 && quote.ohlc.low <= inst.price && inst.price <= quote.ohlc.high)) return 'its price is outside its own day range'
   return null
@@ -54,7 +56,7 @@ export function buildCloseFacts({ snapshot, quotes, session, now, releases = [],
   for (const c of CLOSE_COMMODITIES) {
     const inst = snapshot.instruments?.[c.mcxKey]
     const quote = quotes[c.key]
-    const problem = quoteProblem(inst, quote, session)
+    const problem = quoteProblem(inst, quote, session, now)
     if (problem) { leftOut.push({ key: c.key, problem }); continue }
     const world = snapshot.instruments[c.worldKey]
     rows.push({

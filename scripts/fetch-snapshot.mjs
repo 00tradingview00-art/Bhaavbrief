@@ -50,6 +50,8 @@ import { todayIST, isTradingHoliday } from './lib/holidays.js'
 import { isMcxOpen, tradingSessionDate } from './lib/mcxSession.js'
 import { getExpiredCoreInstruments } from './lib/instrumentExpiryCheck.mjs'
 import { decideStaleOutcome, isKiteAuthStatus } from './lib/kiteSession.mjs'
+import { fetchKiteHistorical } from './lib/technicals.js'
+import { quoteCloseMayBeReplaced, closeBefore } from './lib/previousClose.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.join(__dirname, '..')
@@ -92,6 +94,30 @@ function loadJSON(file) {
 // source is down" when the stale limit trips.
 let kiteAuthRejected = false
 
+// After midnight the quote's own previous close can't be used: see previousClose.mjs.
+const SESSION = tradingSessionDate()
+const USE_HISTORY = quoteCloseMayBeReplaced(SESSION)
+
+/** One quote as price, previous close and move. null when the previous close can't be confirmed. */
+async function readKiteQuote(name, q) {
+  const price = q.last_price
+  let prevClose = q.ohlc?.close ?? 0
+  if (USE_HISTORY) {
+    prevClose = null
+    for (let attempt = 0; attempt < 2 && prevClose === null; attempt++) {
+      await new Promise(resolve => setTimeout(resolve, 400)) // Kite allows 3 history requests a second
+      prevClose = closeBefore(await fetchKiteHistorical(q.instrument_token, 14), SESSION, price)
+    }
+    if (prevClose === null) { console.warn(`  ${name}: previous close not confirmed`); return null }
+    if (prevClose !== q.ohlc?.close) console.log(`  ${name}: previous close ${prevClose} from history, the quote now says ${q.ohlc?.close}`)
+  }
+  return {
+    price,
+    prevClose: prevClose > 0 ? prevClose : price,
+    changePct: prevClose > 0 ? ((price - prevClose) / prevClose) * 100 : 0,
+  }
+}
+
 // ── Kite live MCX quotes ──────────────────────────────────────────────────────
 
 async function fetchKiteMCX() {
@@ -122,13 +148,7 @@ async function fetchKiteMCX() {
       const sym = instruments[key]?.symbol
       const q = data?.[`MCX:${sym}`]
       if (!q?.last_price) continue
-      const price = q.last_price
-      const prevClose = q.ohlc?.close ?? 0
-      result[key] = {
-        price,
-        prevClose: prevClose > 0 ? prevClose : price,
-        changePct: prevClose > 0 ? ((price - prevClose) / prevClose) * 100 : 0,
-      }
+      result[key] = await readKiteQuote(sym, q)
     }
     const n = Object.keys(result).length
     console.log(`  Kite: ${n}/${keys.filter(k => instruments[k]?.symbol).length} instruments`)
@@ -166,13 +186,7 @@ async function fetchKiteCurrencies() {
       const sym = instruments.currencies[key]?.symbol
       const q = data?.[`CDS:${sym}`]
       if (!q?.last_price) continue
-      const price = q.last_price
-      const prevClose = q.ohlc?.close ?? 0
-      result[key] = {
-        price,
-        prevClose: prevClose > 0 ? prevClose : price,
-        changePct: prevClose > 0 ? ((price - prevClose) / prevClose) * 100 : 0,
-      }
+      result[key] = await readKiteQuote(sym, q)
     }
     console.log(`  Kite CDS: ${Object.keys(result).length}/${pairs.length} pairs`)
     return Object.keys(result).length > 0 ? result : null
@@ -252,9 +266,9 @@ async function main() {
   const mcxCache = loadJSON(MCX_CACHE_FILE)  // intelligence-engine cache (refreshes every 15 min)
 
   // Fetch all external data in parallel
-  const [kiteMCX, kiteCDS, indianBasketCrude, ...yahooResults] = await Promise.all([
-    fetchKiteMCX(),
-    fetchKiteCurrencies(),
+  const [[kiteMCX, kiteCDS], indianBasketCrude, ...yahooResults] = await Promise.all([
+    // One after the other: both may read Kite's history, which limits requests.
+    fetchKiteMCX().then(async mcx => [mcx, await fetchKiteCurrencies()]),
     fetchIndianBasketCrude(),
     ...YAHOO_SYMBOLS.map(fetchYahooWithRetry),
     fetchFrankfurterUSDINR(),
@@ -276,7 +290,8 @@ async function main() {
     : 999
 
   function getMCX(key) {
-    if (kiteMCX?.[key]) return kiteMCX[key]
+    // null: Kite has a price but no confirmed previous close. The cache can't fix that.
+    if (kiteMCX && key in kiteMCX) return kiteMCX[key]
     const cachePrice = mcxCache?.[key]
     const cachePct = mcxCache?.[`${key}Pct`] ?? 0
     if (cachePrice > 0) {
@@ -285,7 +300,7 @@ async function main() {
         price: cachePrice,
         prevClose,
         changePct: cachePct,
-        stale: cacheAgeHours > 2,
+        stale: cacheAgeHours > 2 || USE_HISTORY, // its move came from the same quote field
       }
     }
     return null
