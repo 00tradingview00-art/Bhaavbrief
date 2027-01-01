@@ -42,7 +42,7 @@ import {
 import { fetchIndianBasketCrude } from '../lib/indianBasketCrude.mjs'
 import { buildIndianBasketInstrument } from './lib/buildIndianBasketInstrument.mjs'
 import { resolveUsdinr } from './lib/resolveUsdinr.mjs'
-import { WORLD_SYMBOLS, yahooChartUrl, parseWorldQuote, unconfirmedWorldMoves } from './lib/worldQuotes.mjs'
+import { WORLD_SYMBOLS, yahooChartUrl, parseWorldQuote, worldQuoteWhenShut, unconfirmedWorldMoves } from './lib/worldQuotes.mjs'
 import { validateSnapshot } from './lib/snapshotSchema.mjs'
 import { appendDailySnapshot } from './lib/historicalStore.mjs'
 import { redisSetJSON } from './lib/redisClient.js'
@@ -208,7 +208,9 @@ async function fetchYahooSymbol({ key, sym }) {
     })
     if (!r.ok) return null
     const { chart } = await r.json()
-    const quote = parseWorldQuote(chart?.result?.[0]?.meta)
+    const meta = chart?.result?.[0]?.meta
+    const saved = loadJSON(SNAPSHOT_FILE)
+    const quote = parseWorldQuote(meta) ?? worldQuoteWhenShut(meta, saved?.instruments?.[key], saved?.generatedAt, new Date())
     return quote && { key, ...quote }
   } catch {
     return null
@@ -331,6 +333,8 @@ async function main() {
         changePct: roundTo(data.changePct, 4),
         unit,
         ...(data.contract ? { contract: data.contract } : {}),
+        ...(data.marketShut ? { marketShut: true } : {}),
+        ...(data.moveUnconfirmed ? { moveUnconfirmed: true } : {}),
         ...(data.stale ? { stale: true } : {}),
       }
     }
