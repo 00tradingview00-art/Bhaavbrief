@@ -1,14 +1,50 @@
 {
-  "generatedAt": "2026-12-31T05:00:56.936Z",
+  "generatedAt": "2027-01-01T05:24:23.461Z",
   "overallStatus": "yellow",
   "health": {
-    "status": "green",
-    "issues": []
+    "status": "yellow",
+    "issues": [
+      {
+        "level": "yellow",
+        "component": "content/briefs",
+        "message": "No brief dated 2027-01-01 or 2026-12-31"
+      }
+    ]
   },
   "audit": {
-    "learnIssues": [],
-    "investIssues": [],
+    "learnIssues": [
+      {
+        "field": "MCX Gold lot size description",
+        "currentValue": "Gold Mini contract with a 100g lot size",
+        "correctValue": "Gold Mini contract lot size is 100g, but this is not reflected in the ground-truth contract-specs.json which only lists the standard 1kg GOLD27FEBFUT contract",
+        "location": "FAQ schema - 'What is the MCX Gold lot size in 2026?' answer"
+      },
+      {
+        "field": "MCX Gold margin estimate",
+        "currentValue": "Gold Mini requires approximately ₹55,000–₹75,000",
+        "correctValue": "Cannot verify against ground-truth data; no Gold Mini specs provided in contract-specs.json",
+        "location": "FAQ schema - 'What is the MCX Gold lot size in 2026?' answer"
+      },
+      {
+        "field": "NSE Gold trading hours",
+        "currentValue": "trades until 11:30 PM IST (11:55 PM from early November to mid-March)",
+        "correctValue": "MCX trades until 11:30 PM IST (11:55 PM from early November to mid-March) — the text conflates NSE Gold trading hours with MCX hours",
+        "location": "FAQ schema - 'What is the difference between NSE Gold Futures and MCX Gold?' answer"
+      }
+    ],
+    "investIssues": [
+      {
+        "item": "Metadata keyword currency",
+        "currentText": "2026",
+        "issue": "Keywords reference '2026' (e.g., 'best gold ETF India 2026', 'gold ETF tax India 2026') but today is 2027-01-01; keywords should be updated to 2027"
+      },
+      {
+        "item": "Page title currency",
+        "currentText": "Gold ETF, Silver ETF, Commodity MFs 2026",
+        "issue": "Title references 2026 but current date is 2027-01-01; should be updated to 2027"
+      }
+    ],
     "circularImpact": []
   },
-  "auditStatus": "failed"
+  "auditStatus": "completed"
 }
