@@ -23,6 +23,8 @@ const instrumentSchema = z.object({
   contract: z.string().optional(),
   // Set when MCX does not support this world move (scripts/lib/worldQuotes.mjs).
   moveUnconfirmed: z.boolean().optional(),
+  // US futures are shut: the last price, and the move of the day it is from.
+  marketShut: z.boolean().optional(),
 })
 
 const snapshotSchema = z.object({

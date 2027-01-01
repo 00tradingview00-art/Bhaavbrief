@@ -64,7 +64,7 @@ export function buildCloseFacts({ snapshot, quotes, session, now, releases = [],
       price: inst.price, prevClose: inst.prevClose, pct: inst.changePct, change: inst.price - inst.prevClose,
       high: quote.ohlc.high, low: quote.ohlc.low, open: quote.ohlc.open,
       expiry: expiries[c.key] ?? null,
-      world: world?.price > 0 && !world.stale && !world.moveUnconfirmed ? { price: world.price, pct: world.changePct } : null,
+      world: world?.price > 0 && !world.stale && !world.moveUnconfirmed && !world.marketShut ? { price: world.price, pct: world.changePct } : null,
     })
   }
   if (rows.length < MIN_COMMODITIES) {
@@ -156,7 +156,7 @@ ${f.leftOut.length ? '\nWe leave out any contract whose price we could not confi
 
 ${f.rows.map(r => `- **MCX ${r.name}**: ${inr(r.low, r.decimals)} to ${inr(r.high, r.decimals)}, a range of ${inr(r.high - r.low, r.decimals)}.${whereInRange(r) ? ` It ${f.isOpen ? 'is' : 'ended'} ${whereInRange(r)}.` : ''}`).join('\n')}
 ${world.length || f.rupee ? `
-## World prices and the rupee
+## ${world.length ? 'World prices and the rupee' : 'The rupee'}
 
 ${[
     ...world.map(r => `- ${r.worldName}: ${usd(r.world.price)}/${r.worldPer}, ${move(r.world.pct)}`),
