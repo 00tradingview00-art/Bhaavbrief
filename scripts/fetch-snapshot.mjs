@@ -94,7 +94,7 @@ function loadJSON(file) {
 // source is down" when the stale limit trips.
 let kiteAuthRejected = false
 
-// After midnight the quote's own previous close can't be used: see previousClose.mjs.
+// Once the session has ended the quote's own previous close can't be used: see previousClose.mjs.
 const SESSION = tradingSessionDate()
 const USE_HISTORY = quoteCloseMayBeReplaced(SESSION)
 
