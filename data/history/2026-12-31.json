@@ -11,26 +11,26 @@
     },
     "MCX_SILVER": {
       "price": 150200,
-      "prevClose": 150220,
-      "changePct": -0.0133,
+      "prevClose": 145283,
+      "changePct": 3.3844,
       "unit": "INR/kg"
     },
     "MCX_CRUDE": {
       "price": 7592,
-      "prevClose": 7574,
-      "changePct": 0.2377,
+      "prevClose": 7225,
+      "changePct": 5.0796,
       "unit": "INR/bbl"
     },
     "MCX_COPPER": {
       "price": 1214,
-      "prevClose": 1210.35,
-      "changePct": 0.3016,
+      "prevClose": 1149.7,
+      "changePct": 5.5928,
       "unit": "INR/kg"
     },
     "MCX_NATGAS": {
       "price": 253.5,
-      "prevClose": 253.4,
-      "changePct": 0.0395,
+      "prevClose": 259.1,
+      "changePct": -2.1613,
       "unit": "INR/mmBtu"
     },
     "USDINR": {
