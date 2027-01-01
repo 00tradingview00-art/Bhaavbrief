@@ -25,7 +25,7 @@ export const yahooChartUrl = (symbol) =>
 
 /**
  * @param {object | null | undefined} meta - chart.result[0].meta
- * @returns {{price: number, prevClose: number, changePct: number, contract: string | null} | null}
+ * @returns {{price: number, prevClose: number, changePct: number, contract: string | null, asOf: string | null} | null}
  *   null when Yahoo gives no price or no move of its own. A missing move is
  *   never reported as 0%: that reads as "flat".
  */
@@ -38,6 +38,7 @@ export function parseWorldQuote(meta) {
     prevClose: price / (1 + changePct / 100),
     changePct,
     contract: meta.shortName ?? null,
+    asOf: meta.regularMarketTime > 0 ? new Date(meta.regularMarketTime * 1000).toISOString() : null,
   }
 }
 

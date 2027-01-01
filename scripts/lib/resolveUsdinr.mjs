@@ -11,23 +11,23 @@
  */
 
 /**
- * @param {{price: number, prevClose: number, changePct: number} | null | undefined} kiteQuote
+ * @param {{price: number, prevClose: number, changePct: number, asOf?: string | null} | null | undefined} kiteQuote
  *   result of fetchKiteCurrencies()?.usdinr (CDS front-month future)
- * @param {{price: number, prevClose: number, changePct: number} | null | undefined} yahooQuote
+ * @param {{price: number, prevClose: number, changePct: number, asOf?: string | null} | null | undefined} yahooQuote
  *   result of yahooMap.USDINR (Yahoo INR=X spot)
  * @param {number | null | undefined} frankfurterRate
  *   ECB reference rate (a single number, not a quote object)
  * @param {number | null | undefined} priorPrice
  *   existing snapshot's USDINR.price — used only to derive a synthetic
  *   prevClose when falling back to Frankfurter, which has no prevClose of its own
- * @returns {{price: number, prevClose: number, changePct: number, unit: 'INR'} | null}
+ * @returns {{price: number, prevClose: number, changePct: number, unit: 'INR', asOf?: string | null} | null}
  */
 export function resolveUsdinr(kiteQuote, yahooQuote, frankfurterRate, priorPrice) {
   if (kiteQuote?.price > 0) {
-    return { price: kiteQuote.price, prevClose: kiteQuote.prevClose, changePct: kiteQuote.changePct, unit: 'INR' }
+    return { price: kiteQuote.price, prevClose: kiteQuote.prevClose, changePct: kiteQuote.changePct, unit: 'INR', asOf: kiteQuote.asOf }
   }
   if (yahooQuote?.price > 0) {
-    return { price: yahooQuote.price, prevClose: yahooQuote.prevClose, changePct: yahooQuote.changePct, unit: 'INR' }
+    return { price: yahooQuote.price, prevClose: yahooQuote.prevClose, changePct: yahooQuote.changePct, unit: 'INR', asOf: yahooQuote.asOf }
   }
   if (typeof frankfurterRate === 'number' && frankfurterRate > 0) {
     const prev = priorPrice > 0 ? priorPrice : frankfurterRate

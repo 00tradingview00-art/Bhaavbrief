@@ -92,6 +92,12 @@ function loadJSON(file) {
 // source is down" when the stale limit trips.
 let kiteAuthRejected = false
 
+// "2026-12-28 17:23:04", in IST
+function kiteTimeToIso(text) {
+  const time = new Date(`${String(text ?? '').replace(' ', 'T')}+05:30`)
+  return Number.isNaN(time.getTime()) ? null : time.toISOString()
+}
+
 // ── Kite live MCX quotes ──────────────────────────────────────────────────────
 
 async function fetchKiteMCX() {
@@ -128,6 +134,7 @@ async function fetchKiteMCX() {
         price,
         prevClose: prevClose > 0 ? prevClose : price,
         changePct: prevClose > 0 ? ((price - prevClose) / prevClose) * 100 : 0,
+        asOf: kiteTimeToIso(q.last_trade_time),
       }
     }
     const n = Object.keys(result).length
@@ -172,6 +179,7 @@ async function fetchKiteCurrencies() {
         price,
         prevClose: prevClose > 0 ? prevClose : price,
         changePct: prevClose > 0 ? ((price - prevClose) / prevClose) * 100 : 0,
+        asOf: kiteTimeToIso(q.last_trade_time),
       }
     }
     console.log(`  Kite CDS: ${Object.keys(result).length}/${pairs.length} pairs`)
@@ -249,7 +257,7 @@ async function main() {
   }
 
   const existing = loadJSON(SNAPSHOT_FILE)  // last good snapshot for stale fallback
-  const mcxCache = loadJSON(MCX_CACHE_FILE)  // intelligence-engine cache (refreshes every 15 min)
+  const mcxCache = loadJSON(MCX_CACHE_FILE)  // last live Kite prices, saved by the hourly job (saveLastPrices in lib/feedFiles.mjs)
 
   // Fetch all external data in parallel
   const [kiteMCX, kiteCDS, indianBasketCrude, ...yahooResults] = await Promise.all([
@@ -316,6 +324,7 @@ async function main() {
         changePct: roundTo(data.changePct, 4),
         unit,
         ...(data.contract ? { contract: data.contract } : {}),
+        ...(data.asOf ? { asOf: data.asOf } : {}),
         ...(data.stale ? { stale: true } : {}),
       }
     }
@@ -416,6 +425,10 @@ async function main() {
       }
     }
   }
+
+  // A second, separate source for the rupee (Kite is the first), so the feed can check it.
+  const secondUsdinr = yahooMap.USDINR?.price ?? frankfurterUSDINR
+  if (kiteCDS?.usdinr?.price > 0 && secondUsdinr > 0) instruments.USDINR.second = roundTo(secondUsdinr, 4)
 
   // Derived values — computed from the same numbers shown in the brief.
   // These can never disagree with the prices next to them. C-04: the actual

@@ -2,7 +2,6 @@ import { NextResponse } from 'next/server'
 import fs from 'fs'
 import path from 'path'
 import { loadSnapshot, snapshotAgeMinutes, isMCXOpenNow } from '@/lib/snapshot'
-import { redisCommand } from '@/lib/redis'
 import { todayIST, isTradingDay, toISTDate, istMinutesSinceMidnight, BRIEF_DEADLINE_IST_MINUTES, holidayCalendarStatus } from '@/lib/tradingCalendar'
 
 export const runtime    = 'nodejs'
@@ -13,11 +12,6 @@ export const revalidate = 0
 // keep these in sync, don't invent a second definition of "stale".
 const SNAPSHOT_STALE_MARKET_OPEN_MIN   = 120
 const SNAPSHOT_STALE_MARKET_CLOSED_MIN = 720
-
-// intelligence-engine.yml runs hourly during MCX hours (since 2026-12-11); >90min
-// silent during market hours means the pipeline is stuck, not just between runs
-// (60 min cadence + GitHub cron start delay + run time).
-const ENGINE_STALE_MARKET_OPEN_MIN = 90
 
 // Code-review follow-up: todayIST/isWeekend/holiday-loading used to be
 // reimplemented inline here, a third copy of logic that also lives in
@@ -39,6 +33,8 @@ function loadJSON<T>(relPath: string): T | null {
   } catch { return null }
 }
 
+// Also the sign that the hourly price job is running: it saves these prices.
+// A feed crash fails that job, which alerts the owner itself.
 async function checkSnapshot() {
   try {
     const snap = await loadSnapshot()
@@ -93,29 +89,6 @@ function checkBrief() {
   }
 }
 
-const ENGINE_STATE_REDIS_KEY = 'engine-state:latest'
-
-async function checkEngine() {
-  try {
-    let state: { lastChecked?: string } | null = null
-    try {
-      const cached = await redisCommand('GET', ENGINE_STATE_REDIS_KEY)
-      if (cached && typeof cached === 'string') state = JSON.parse(cached)
-    } catch { /* fall through to file */ }
-    if (!state) state = loadJSON<{ lastChecked?: string }>('data/engine-state.json')
-
-    if (!state?.lastChecked) return { ok: false, reason: 'engine-state.json missing lastChecked' }
-
-    const ageMinutes = (Date.now() - new Date(state.lastChecked).getTime()) / 60000
-    const marketOpen = isMCXOpenNow()
-    const stale       = marketOpen && ageMinutes > ENGINE_STALE_MARKET_OPEN_MIN
-
-    return { ok: !stale, ageMinutes: Math.round(ageMinutes), marketOpen }
-  } catch (e) {
-    return { ok: false, reason: e instanceof Error ? e.message : 'unknown error' }
-  }
-}
-
 // The holiday calendar feeds every "is the market open / is today a trading
 // day" answer. It used to fail silently (an unreadable file just meant "no
 // holidays"), and it is a yearly list — from 1 December, next year's dates
@@ -140,11 +113,10 @@ export async function GET() {
   const checks = {
     snapshot: await checkSnapshot(),
     brief:    checkBrief(),
-    engine:   await checkEngine(),
     calendar: checkCalendar(),
   }
 
-  const ok = checks.snapshot.ok && checks.brief.ok && checks.engine.ok && checks.calendar.ok
+  const ok = checks.snapshot.ok && checks.brief.ok && checks.calendar.ok
 
   return NextResponse.json(
     { ok, checks, timestamp: new Date().toISOString() },

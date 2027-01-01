@@ -23,6 +23,10 @@ const instrumentSchema = z.object({
   contract: z.string().optional(),
   // Set when MCX does not support this world move (scripts/lib/worldQuotes.mjs).
   moveUnconfirmed: z.boolean().optional(),
+  // When the price last traded (ISO time). The feed refuses a price without it.
+  asOf: z.string().optional(),
+  // USDINR only: the same rate from a second source, for the feed's fact check.
+  second: z.number().positive().optional(),
 })
 
 const snapshotSchema = z.object({

@@ -1,6 +1,6 @@
 /**
  * BhaavBrief — Kite Historical OHLC + Technical Level Calculator
- * Shared module used by intelligence-engine.js
+ * Shared by evening-close-brief.js and backfill-history.mjs
  */
 
 /**

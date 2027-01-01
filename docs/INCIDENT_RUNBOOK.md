@@ -54,13 +54,11 @@ No brief was published today by 10:00 AM IST on a trading day (weekends and date
 day). Check the GitHub Actions tab for `generate-brief.yml` — if it didn't run or
 failed, manually trigger it via `workflow_dispatch`.
 
-**`/api/health` returns 503 with `checks.engine.ok: false`**
-The intelligence engine has been silent for over an hour during MCX market hours.
-Check the Actions tab for `intelligence-engine.yml` — look for a stuck git
-push/rebase loop (the workflow retries commits up to 3x; a 4th consecutive collision
-would stall it) or an Anthropic API outage (steps use `continue-on-error`, so the
-workflow itself should still complete and commit a snapshot-only update — a full stall
-usually means something else broke).
+**`/api/health` returns 503 with `checks.snapshot.ok: false`**
+The hourly job that saves prices has not run. Check its runs in the Actions tab: it may
+be switched off, failing, or stuck on a git push. The same job runs the feed, but a quiet
+feed is not a fault: most hours have nothing to publish. `data/feed-log.jsonl` shows what
+was published or blocked, and why.
 
 **Anthropic/Claude API outage (no direct alert — inferred)**
 All content-generation workflow steps that call Claude use `continue-on-error: true`,
