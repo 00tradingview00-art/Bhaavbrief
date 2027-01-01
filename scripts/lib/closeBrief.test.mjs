@@ -105,6 +105,14 @@ describe('the evening brief', () => {
     expect(writeCloseBrief(f)).toEqual(writeCloseBrief(buildCloseFacts(input())))
   })
 
+  test('does not repeat the last US prices on a day the US is shut', () => {
+    const i = input()
+    for (const key of ['COMEX_GOLD', 'COMEX_SILVER', 'WTI', 'COMEX_COPPER', 'HENRY_HUB']) i.snapshot.instruments[key].marketShut = true
+    const { mdx } = writeCloseBrief(buildCloseFacts(i))
+    expect(mdx).not.toMatch(/COMEX|WTI|Henry Hub gas/)
+    expect(mdx).toContain('## The rupee')
+  })
+
   test('writes nothing without enough confirmed prices, or from an old snapshot', () => {
     const few = input()
     few.quotes = { gold: few.quotes.gold, silver: few.quotes.silver }

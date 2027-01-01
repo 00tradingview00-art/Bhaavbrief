@@ -41,6 +41,7 @@ export interface SnapshotInstrument {
   asOfDate?: string
   contract?: string          // world prices: exact contract month
   moveUnconfirmed?: boolean  // MCX does not support this world move
+  marketShut?: boolean       // US futures are shut: last price, and the move of the day it is from
 }
 
 export interface Snapshot {

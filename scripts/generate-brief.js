@@ -435,6 +435,10 @@ async function generate(prices, news, recentBriefs, snapshot) {
     ? `\nMCX HAS NOT TRADED YET TODAY (it opens at 9:00 AM IST): every MCX price above is the previous session's close, so every MCX changePct of 0 means "not traded yet" — NOT "flat", "unchanged" or "steady". Never describe an MCX contract as flat or unmoved today, and never read meaning into its 0% change. Describe today's direction only from the overnight moves in international markets (COMEX, WTI, Brent, Henry Hub) and how MCX may open against them.\n`
     : ''
 
+  const usShutNote = snapshot && Object.values(snapshot.instruments).some(i => i.marketShut)
+    ? `\nUS FUTURES MARKETS ARE SHUT TODAY FOR A HOLIDAY. Every COMEX, WTI, Brent and Henry Hub price above marked marketShut is the last trade before the holiday, and its change is from that last US trading day. Say once that US markets are closed today. Never say these prices are moving, trading or reacting today, and never expect them to move today.\n`
+    : ''
+
   // Snapshot block — raw JSON so the validator can cross-check every number.
   const snapshotBlock = snapshot ? `
 AUTHORITATIVE MARKET SNAPSHOT (JSON) — use ONLY these numbers, never recall prices from memory:
@@ -442,7 +446,7 @@ ${JSON.stringify(withoutUnconfirmedMoves(snapshot.instruments), null, 2)}
 
 Derived: ${JSON.stringify(snapshot.derived)}
 Snapshot as of: ${snapshot.generatedAtIST}
-${preOpenNote}` : ''
+${preOpenNote}${usShutNote}` : ''
 
   const claimsLedger = loadClaimsLedger()
   const claimsBlock = `
@@ -488,7 +492,8 @@ PRE-CALCULATED CHANGE FROM LAST CLOSE (₹/$, already computed — use these exa
 
   // Only brief_v6 uses this ({{LEAD_MOVER_BLOCK}}); brief_v5 never mentions it.
   const globalPct = (key) => {
-    const v = snapshot?.instruments?.[key]?.changePct
+    const inst = snapshot?.instruments?.[key]
+    const v = inst?.moveUnconfirmed ? null : inst?.changePct
     return v == null ? null : Number(v).toFixed(2)
   }
   const leadMoverBlock = buildLeadMoverBlock({

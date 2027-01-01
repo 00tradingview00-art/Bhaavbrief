@@ -10,6 +10,8 @@
  * that published "Henry Hub -11.8%" while each contract had barely moved.
  */
 
+import { isUsDst } from './mcxHours.js'
+
 export const WORLD_SYMBOLS = {
   COMEX_GOLD: 'GC=F',
   COMEX_SILVER: 'SI=F',
@@ -41,6 +43,68 @@ export function parseWorldQuote(meta) {
   }
 }
 
+const HOUR = 3_600_000
+const addDays = (date, n) => new Date(Date.parse(`${date}T12:00:00Z`) + n * 24 * HOUR).toISOString().slice(0, 10)
+const etToUtcHours = date => (isUsDst(date) ? 4 : 5)
+
+// COMEX and NYMEX shut all day on New Year's Day and Christmas, moved to the
+// Monday from a Sunday, and for Christmas to the Friday from a Saturday. On
+// other US holidays they open and Yahoo gives a move. Good Friday is not here
+// because MCX is shut too, so nothing runs.
+function isUsTradingDay(date) {
+  const weekday = new Date(`${date}T12:00:00Z`).getUTCDay()
+  const day = date.slice(5)
+  if (weekday === 0 || weekday === 6 || day === '01-01' || day === '12-25') return false
+  if (weekday === 1 && (day === '01-02' || day === '12-26')) return false
+  return !(weekday === 5 && day === '12-24')
+}
+
+/** When COMEX and NYMEX last shut, or null while they are open. A trading day runs 6 PM to 5 PM New York time. */
+export function lastUsClose(now) {
+  const et = new Date(now - etToUtcHours(now.toISOString().slice(0, 10)) * HOUR)
+  const date = et.toISOString().slice(0, 10)
+  const hour = et.getUTCHours()
+  if (hour !== 17 && isUsTradingDay(hour >= 18 ? addDays(date, 1) : date)) return null
+  let day = hour >= 17 ? date : addDays(date, -1)
+  while (!isUsTradingDay(day)) day = addDays(day, -1)
+  return new Date(Date.parse(`${day}T17:00:00Z`) + etToUtcHours(day) * HOUR)
+}
+
+const MAX_ROUNDING_PCT = 0.05 // saved closes have 2 decimals: too coarse for gas and copper
+
+/**
+ * A world price while its market is shut. Yahoo then gives the last price but
+ * leaves the day's move out, which on 1 January 2027 made all six prices look
+ * missing and stopped the morning brief. The move comes from the previous
+ * close we saved for the same contract during that same US trading day.
+ * `chartPreviousClose` adds decimals only where it agrees with the saved one:
+ * that morning it was wrong for silver, Brent and copper.
+ * @param {object | null | undefined} meta  chart.result[0].meta
+ * @param {object | null | undefined} saved  this price in the last saved snapshot
+ * @param {string | null | undefined} savedAt  that snapshot's generatedAt
+ * @param {Date} now
+ * @returns {object | null} null when any part can't be confirmed
+ */
+export function worldQuoteWhenShut(meta, saved, savedAt, now) {
+  const close = lastUsClose(now)
+  const price = meta?.regularMarketPrice
+  if (!close || !(price > 0) || !(Math.abs(close - meta.regularMarketTime * 1000) <= 2 * HOUR)) return null
+  if (!saved || saved.stale || !(saved.prevClose > 0) || !saved.contract || saved.contract !== meta.shortName) return null
+  const at = Date.parse(savedAt)
+  if (!(at > close - 20 * HOUR && at <= now)) return null
+
+  const exact = Math.abs(meta.chartPreviousClose - saved.prevClose) <= 0.0051
+  const prevClose = exact ? meta.chartPreviousClose : saved.prevClose
+  const confirmed = !saved.moveUnconfirmed && (exact || (0.005 / prevClose) * 100 <= MAX_ROUNDING_PCT)
+  return {
+    price, prevClose,
+    changePct: (price / prevClose - 1) * 100,
+    contract: saved.contract,
+    marketShut: true,
+    ...(confirmed ? {} : { moveUnconfirmed: true }),
+  }
+}
+
 // Each world price and the MCX contract that follows it. Brent is left out:
 // MCX crude follows WTI, and the Brent-WTI spread moves on its own.
 const MCX_COUNTERPART = {
@@ -68,6 +132,7 @@ export function unconfirmedWorldMoves(instruments) {
     const world = instruments?.[key]
     const mcx = instruments?.[mcxKey]
     if (!world || !mcx || world.stale || mcx.stale) continue
+    if (world.marketShut) continue // its move is from an earlier day than MCX's
     if (!Number.isFinite(world.changePct) || !Number.isFinite(mcx.changePct)) continue
     if (Math.abs(world.changePct - mcx.changePct) > MAX_MOVE_GAP_PTS) {
       out.push({ key, mcxKey, worldPct: world.changePct, mcxPct: mcx.changePct })
