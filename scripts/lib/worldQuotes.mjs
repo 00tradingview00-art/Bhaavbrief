@@ -105,6 +105,24 @@ export function worldQuoteWhenShut(meta, saved, savedAt, now) {
   }
 }
 
+/**
+ * Marks a price from before the MCX session being reported, on a day the US is
+ * shut. Yahoo leaves the move out for only part of such a day: at 3:16 AM on
+ * 2 January 2027 it sent one, and the evening brief gave 31 December's moves
+ * as 1 January's. So this goes by the US calendar, not by what Yahoo sends.
+ * The usual daily close and the weekend come after the session, and are not marked.
+ * @param {object | null} quote  from parseWorldQuote
+ * @param {object | null | undefined} meta  chart.result[0].meta
+ * @param {string | null} session  the MCX session, YYYY-MM-DD
+ * @param {Date} now
+ */
+export function markIfShut(quote, meta, session, now) {
+  const close = quote && session ? lastUsClose(now) : null
+  if (!close || close >= Date.parse(`${session}T09:00:00+05:30`)) return quote
+  if (meta.regularMarketTime * 1000 > close.getTime() + 2 * HOUR) return quote // it did trade
+  return { ...quote, marketShut: true }
+}
+
 // Each world price and the MCX contract that follows it. Brent is left out:
 // MCX crude follows WTI, and the Brent-WTI spread moves on its own.
 const MCX_COUNTERPART = {

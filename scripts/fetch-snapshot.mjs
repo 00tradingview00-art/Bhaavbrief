@@ -42,7 +42,7 @@ import {
 import { fetchIndianBasketCrude } from '../lib/indianBasketCrude.mjs'
 import { buildIndianBasketInstrument } from './lib/buildIndianBasketInstrument.mjs'
 import { resolveUsdinr } from './lib/resolveUsdinr.mjs'
-import { WORLD_SYMBOLS, yahooChartUrl, parseWorldQuote, worldQuoteWhenShut, unconfirmedWorldMoves } from './lib/worldQuotes.mjs'
+import { WORLD_SYMBOLS, yahooChartUrl, parseWorldQuote, worldQuoteWhenShut, markIfShut, unconfirmedWorldMoves } from './lib/worldQuotes.mjs'
 import { validateSnapshot } from './lib/snapshotSchema.mjs'
 import { appendDailySnapshot } from './lib/historicalStore.mjs'
 import { redisSetJSON } from './lib/redisClient.js'
@@ -210,7 +210,10 @@ async function fetchYahooSymbol({ key, sym }) {
     const { chart } = await r.json()
     const meta = chart?.result?.[0]?.meta
     const saved = loadJSON(SNAPSHOT_FILE)
-    const quote = parseWorldQuote(meta) ?? worldQuoteWhenShut(meta, saved?.instruments?.[key], saved?.generatedAt, new Date())
+    const now = new Date()
+    const live = parseWorldQuote(meta)
+    const quote = (key === 'USDINR' ? live : markIfShut(live, meta, SESSION, now)) // the rupee is not a US future
+      ?? worldQuoteWhenShut(meta, saved?.instruments?.[key], saved?.generatedAt, now)
     return quote && { key, ...quote }
   } catch {
     return null

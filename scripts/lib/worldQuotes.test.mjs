@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import {
   WORLD_SYMBOLS, yahooChartUrl, parseWorldQuote, unconfirmedWorldMoves, withoutUnconfirmedMoves, checkUnconfirmedMoves,
-  lastUsClose, worldQuoteWhenShut,
+  lastUsClose, worldQuoteWhenShut, markIfShut,
 } from './worldQuotes.mjs'
 
 describe('parseWorldQuote', () => {
@@ -123,6 +123,28 @@ describe('when US futures are shut', () => {
     ['Yahoo gives no time', { ...gold, regularMarketTime: undefined }, savedGold, savedAt, now],
   ])('gives nothing when %s', (_, meta, saved, at, when) => {
     expect(worldQuoteWhenShut(meta, saved, at, when)).toBeNull()
+  })
+
+  describe('when Yahoo sends a move anyway', () => {
+    const at = iso => Date.parse(iso) / 1000
+    it.each([
+      ['1 January session, read at 3:16 AM', '2027-01-01', '2027-01-01T21:46:00Z', '2026-12-31T21:59:58Z', true],
+      ['1 January, the morning brief', '2027-01-01', '2027-01-01T04:00:00Z', '2026-12-31T21:59:58Z', true],
+      ['a normal night, in the daily hour off', '2026-12-30', '2026-12-30T22:15:00Z', '2026-12-30T21:59:58Z', false],
+      ['Friday session, read early on Saturday', '2026-12-18', '2026-12-18T23:30:00Z', '2026-12-18T21:59:58Z', false],
+      ['a normal morning', '2026-12-30', '2026-12-30T04:00:00Z', '2026-12-30T03:59:00Z', false],
+      ['a trade long after the close, so it was open', '2027-01-01', '2027-01-01T21:46:00Z', '2027-01-01T20:00:00Z', false],
+      ['no MCX session', null, '2027-01-03T12:00:00Z', '2026-12-31T21:59:58Z', false],
+    ])('%s', (_, session, now, traded, shut) => {
+      const meta = { regularMarketPrice: 80.64, regularMarketChangePercent: 5.605, regularMarketTime: at(traded) }
+      const quote = markIfShut(parseWorldQuote(meta), meta, session, new Date(now))
+      expect(quote.marketShut ?? false).toBe(shut)
+      expect(quote.changePct).toBe(5.605)
+    })
+
+    it('leaves a missing quote missing', () => {
+      expect(markIfShut(null, {}, '2027-01-01', new Date('2027-01-01T21:46:00Z'))).toBeNull()
+    })
   })
 
   it("is not compared with MCX's move of another day", () => {
