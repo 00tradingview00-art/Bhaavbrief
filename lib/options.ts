@@ -82,6 +82,30 @@ export function computeFeedFreshness(
   return { feedAgeSeconds, feedStale }
 }
 
+/**
+ * Open interest added since the day's low, or null when Kite has no day low.
+ * Once the day is over Kite resets the day fields to 0 and keeps the open
+ * interest, so subtracting gave the whole open interest as the day's change
+ * (crude 7600 CE on Sat 2 January 2027: 5,410 of 5,410). A low of 0 is real
+ * only for a strike first traded today: the market is open and the day high
+ * covers the current figure.
+ */
+export function oiSinceDayLow(
+  quote: { oi: number; oi_day_low?: number; oi_day_high?: number } | null | undefined,
+  marketOpen: boolean,
+): number | null {
+  if (!quote) return null
+  const low = quote.oi_day_low ?? 0
+  if (low > 0) return quote.oi - low
+  return marketOpen && (quote.oi_day_high ?? 0) > 0 && quote.oi_day_high! >= quote.oi ? quote.oi : null
+}
+
+/** Sum over a chain, leaving out unknown strikes; null when none is known. */
+export function sumOiChange(chain: { CE: { oiChange: number | null }; PE: { oiChange: number | null } }[]): number | null {
+  const known = chain.flatMap(r => [r.CE?.oiChange, r.PE?.oiChange]).filter((v): v is number => v != null)
+  return known.length ? known.reduce((a, b) => a + b, 0) : null
+}
+
 export type Tier = 'LIVE' | 'STALE' | 'JUNK'
 
 // Exported for lib/options.test.ts. Kite's instrument master can still list
@@ -366,7 +390,7 @@ async function getOptionsChainUncached(instrument: string, requestedExpiry: stri
           ltp:      ceLTP,
           absChng:  ceQ ? parseFloat((ceLTP - (ceQ.ohlc?.close ?? ceLTP)).toFixed(2)) : 0,
           oi:       ceOI,
-          oiChange: ceQ ? (ceQ.oi - (ceQ.oi_day_low ?? ceQ.oi)) : 0,
+          oiChange: oiSinceDayLow(ceQ, marketOpen),
           volume:   ceVolume,
           iv:       ceIV !== null && ceIV > 0 ? parseFloat((ceIV * 100).toFixed(2)) : null,
           bid:      ceBid,
@@ -382,7 +406,7 @@ async function getOptionsChainUncached(instrument: string, requestedExpiry: stri
           ltp:      peLTP,
           absChng:  peQ ? parseFloat((peLTP - (peQ.ohlc?.close ?? peLTP)).toFixed(2)) : 0,
           oi:       peOI,
-          oiChange: peQ ? (peQ.oi - (peQ.oi_day_low ?? peQ.oi)) : 0,
+          oiChange: oiSinceDayLow(peQ, marketOpen),
           volume:   peVolume,
           iv:       peIV !== null && peIV > 0 ? parseFloat((peIV * 100).toFixed(2)) : null,
           bid:      peBid,
