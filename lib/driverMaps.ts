@@ -51,7 +51,7 @@ const MAPS: Array<{
   label: string
   href: string
   benchmarkLabel: string
-  benchmark: (p: PriceData) => { price: number; changePct: number }
+  benchmark: (p: PriceData) => { price: number; changePct: number | null }
 }> = [
   { key: 'gold',   label: 'MCX Gold',        href: '/commodities/gold',        benchmarkLabel: 'Global gold',   benchmark: p => ({ price: p.comexGold,   changePct: p.goldComexPct }) },
   { key: 'silver', label: 'MCX Silver',      href: '/commodities/silver',      benchmarkLabel: 'Global silver', benchmark: p => ({ price: p.comexSilver, changePct: p.silverComexPct }) },
@@ -59,7 +59,7 @@ const MAPS: Array<{
   { key: 'natgas', label: 'MCX Natural Gas', href: '/commodities/natural-gas', benchmarkLabel: 'Henry Hub',     benchmark: p => ({ price: p.henryHub,    changePct: p.gasPct }) },
 ]
 
-function reading(price: number | undefined, changePct: number | undefined): DriverReading {
+function reading(price: number | undefined, changePct: number | null | undefined): DriverReading {
   // lib/prices.ts fills a failed fetch with 0 for both price and change, so a
   // missing price is the only reliable "not received" signal.
   if (!price || price <= 0 || changePct == null || !Number.isFinite(changePct)) return { changePct: null, tone: 'neutral' }

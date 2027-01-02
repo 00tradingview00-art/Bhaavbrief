@@ -143,6 +143,11 @@ export function snapshotToPriceData(snap: Snapshot): PriceData {
     }
   }
 
+  // While the US market is shut its move is from an earlier session than MCX's,
+  // so the live feed (readWorldQuote in lib/prices.ts) leaves it out; so does this.
+  const worldMove = (key: string) =>
+    i[key] && !i[key].marketShut && !i[key].moveUnconfirmed ? i[key].changePct : null
+
   return {
     source:          (snap.source?.includes('kite') ? 'kite+twelvedata' : 'stooq') as PriceData['source'],
     updatedAt:       snap.generatedAt,
@@ -160,29 +165,29 @@ export function snapshotToPriceData(snap: Snapshot): PriceData {
     brent:           i.BRENT?.price            ?? 0,
     comexCopper:     i.COMEX_COPPER?.price     ?? 0,
     henryHub:        i.HENRY_HUB?.price        ?? 0,
-    goldComexPct:    i.COMEX_GOLD?.changePct   ?? 0,
-    silverComexPct:  i.COMEX_SILVER?.changePct ?? 0,
-    crudePct:        i.WTI?.changePct          ?? 0,
-    brentPct:        i.BRENT?.changePct        ?? 0,
-    copperComexPct:  i.COMEX_COPPER?.changePct ?? 0,
-    gasPct:          i.HENRY_HUB?.changePct    ?? 0,
+    goldComexPct:    worldMove('COMEX_GOLD'),
+    silverComexPct:  worldMove('COMEX_SILVER'),
+    crudePct:        worldMove('WTI'),
+    brentPct:        worldMove('BRENT'),
+    copperComexPct:  worldMove('COMEX_COPPER'),
+    gasPct:          worldMove('HENRY_HUB'),
 
     gold: {
       ...mcxRow('MCX_GOLD'),
       comex:          i.COMEX_GOLD?.price     ?? 0,
-      comexChangePct: i.COMEX_GOLD?.changePct ?? 0,
+      comexChangePct: worldMove('COMEX_GOLD'),
     },
     silver: {
       ...mcxRow('MCX_SILVER'),
       comex:          i.COMEX_SILVER?.price     ?? 0,
-      comexChangePct: i.COMEX_SILVER?.changePct ?? 0,
+      comexChangePct: worldMove('COMEX_SILVER'),
     },
     crude: {
       ...mcxRow('MCX_CRUDE'),
       wti:            i.WTI?.price       ?? 0,
-      wtiChangePct:   i.WTI?.changePct   ?? 0,
+      wtiChangePct:   worldMove('WTI'),
       brent:          i.BRENT?.price     ?? 0,
-      brentChangePct: i.BRENT?.changePct ?? 0,
+      brentChangePct: worldMove('BRENT'),
     },
     copper:    mcxRow('MCX_COPPER'),
     natgas:    mcxRow('MCX_NATGAS'),

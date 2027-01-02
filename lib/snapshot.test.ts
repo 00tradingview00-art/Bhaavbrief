@@ -153,6 +153,16 @@ describe('snapshotToPriceData', () => {
     expect(data.crude.mcxChangePct).toBe(0.81)
   })
 
+  test('leaves out a world move from while the US was shut, or not confirmed, and keeps the price', () => {
+    const snap = makeSnapshot()
+    snap.instruments.WTI = { ...snap.instruments.WTI, price: 80.64, marketShut: true }
+    snap.instruments.COMEX_SILVER = { ...snap.instruments.COMEX_SILVER, price: 42.54, moveUnconfirmed: true }
+    const data = snapshotToPriceData(snap)
+    expect([data.wti, data.crudePct, data.crude.wtiChangePct]).toEqual([80.64, null, null])
+    expect([data.comexSilver, data.silverComexPct]).toEqual([42.54, null])
+    expect(data.goldComexPct).toBe(0.41)
+  })
+
   test('marks the snapshot stale past the 120-minute threshold while the market is open', () => {
     vi.useFakeTimers()
     vi.setSystemTime(new Date('2026-07-17T06:01:00.000Z')) // 121 min old, Friday 11:31 IST
@@ -185,14 +195,14 @@ describe('snapshotToPriceData', () => {
     expect(data.copperComexPct).toBe(0.67)
   })
 
-  test('comexCopper/copperComexPct fall back to 0 when COMEX_COPPER is missing, same as the other optional benchmarks', () => {
+  test('a missing COMEX_COPPER gives price 0 (hidden by pages) and an unknown move, not 0%', () => {
     vi.useFakeTimers()
     vi.setSystemTime(new Date('2026-07-17T04:05:00.000Z'))
     const snap = makeSnapshot()
     delete (snap.instruments as Record<string, unknown>).COMEX_COPPER
     const data = snapshotToPriceData(snap)
     expect(data.comexCopper).toBe(0)
-    expect(data.copperComexPct).toBe(0)
+    expect(data.copperComexPct).toBeNull()
   })
 
   test('a missing MCX instrument key falls back to a zeroed row instead of throwing', () => {
