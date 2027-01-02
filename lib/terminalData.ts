@@ -1,4 +1,4 @@
-import { getOptionsChain, MCX_INSTRUMENTS, timeToExpiryYears, MIN_IVIX_TIME_YEARS } from './options'
+import { getOptionsChain, sumOiChange, MCX_INSTRUMENTS, timeToExpiryYears, MIN_IVIX_TIME_YEARS } from './options'
 
 // The 5 "core" MCX commodities the Terminal treats as first-class — deliberately
 // excludes the *M (mini) contracts in MCX_INSTRUMENTS, which are the same
@@ -58,10 +58,7 @@ export async function getTerminalData(): Promise<Record<CoreInstrument, Terminal
     CORE_INSTRUMENTS.map(async (instrument): Promise<[CoreInstrument, TerminalInstrumentData | null]> => {
       try {
         const chain = await getOptionsChain(instrument)
-        const oiVsDayLow = chain.chain.reduce(
-          (sum, row) => sum + (row.CE?.oiChange ?? 0) + (row.PE?.oiChange ?? 0),
-          0,
-        )
+        const oiVsDayLow = sumOiChange(chain.chain)
         // No iVIX on an option's expiry day, so read the next expiry's. Leaving
         // the instrument out would make the composite iVIX jump that day.
         const nextExpiry = chain.expiries.find(e => e > chain.expiry)

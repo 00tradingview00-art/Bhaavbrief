@@ -1,5 +1,5 @@
 import { describe, test, expect, afterEach } from 'vitest'
-import { classifyQuote, pickDefaultExpiry, timeToExpiryYears, underlyingChange, computeFeedFreshness } from './options'
+import { classifyQuote, pickDefaultExpiry, timeToExpiryYears, underlyingChange, computeFeedFreshness, oiSinceDayLow, sumOiChange } from './options'
 import { black76, calculateIV } from './black76'
 
 describe('timeToExpiryYears', () => {
@@ -190,5 +190,47 @@ describe('computeFeedFreshness', () => {
   test('a missing or unparseable timestamp reports null age, never stale', () => {
     expect(computeFeedFreshness(undefined, true, now)).toEqual({ feedAgeSeconds: null, feedStale: false })
     expect(computeFeedFreshness('not-a-timestamp', true, now)).toEqual({ feedAgeSeconds: null, feedStale: false })
+  })
+})
+
+describe('oiSinceDayLow', () => {
+  test('open interest added since the day low', () => {
+    expect(oiSinceDayLow({ oi: 5410, oi_day_low: 5000, oi_day_high: 5600 }, true)).toBe(410)
+    expect(oiSinceDayLow({ oi: 5000, oi_day_low: 5000, oi_day_high: 5600 }, true)).toBe(0)
+  })
+
+  test('still known after the close, until Kite resets the day fields', () => {
+    expect(oiSinceDayLow({ oi: 5410, oi_day_low: 5000, oi_day_high: 5600 }, false)).toBe(410)
+  })
+
+  test('market shut and the day low reset to 0: unknown, not the whole open interest', () => {
+    expect(oiSinceDayLow({ oi: 5410, oi_day_low: 0, oi_day_high: 0 }, false)).toBeNull()
+    expect(oiSinceDayLow({ oi: 5410, oi_day_low: 0, oi_day_high: 5600 }, false)).toBeNull()
+  })
+
+  test('market open but no day figures yet: unknown', () => {
+    expect(oiSinceDayLow({ oi: 5410, oi_day_low: 0, oi_day_high: 0 }, true)).toBeNull()
+    expect(oiSinceDayLow({ oi: 5410 }, true)).toBeNull()
+  })
+
+  test('a strike first traded today really did start from 0', () => {
+    expect(oiSinceDayLow({ oi: 12, oi_day_low: 0, oi_day_high: 15 }, true)).toBe(12)
+  })
+
+  test('no quote is unknown', () => {
+    expect(oiSinceDayLow(null, true)).toBeNull()
+  })
+})
+
+describe('sumOiChange', () => {
+  const row = (ce: number | null, pe: number | null) => ({ CE: { oiChange: ce }, PE: { oiChange: pe } })
+
+  test('adds the known strikes', () => {
+    expect(sumOiChange([row(10, null), row(-4, 3)])).toBe(9)
+  })
+
+  test('null when no strike is known, so the card shows a dash and not 0', () => {
+    expect(sumOiChange([row(null, null), row(null, null)])).toBeNull()
+    expect(sumOiChange([])).toBeNull()
   })
 })

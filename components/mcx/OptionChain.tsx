@@ -41,7 +41,7 @@ const INSTRUMENTS = [
 type QuoteTier = 'LIVE' | 'STALE' | 'JUNK'
 interface OptionSide {
   symbol: string|null; ltp: number; absChng: number; oi: number
-  oiChange: number; volume: number; iv: number|null
+  oiChange: number|null; volume: number; iv: number|null
   bid: number|null; ask: number|null; tier: QuoteTier
   delta: number|null; gamma: number|null; theta: number|null; vega: number|null
 }
@@ -81,8 +81,9 @@ const fmtOI = (n: number) =>
 const fmtChng = (n: number) =>
   n > 0 ? `+${fmtN(n)}` : n < 0 ? fmtN(n) : '·'
 
-const fmtOIChng = (n: number) =>
-  n > 0 ? `+${fmtOI(n)}` : n < 0 ? `-${fmtOI(Math.abs(n))}` : '·'
+// null = no day low from Kite (market shut), which is not the same as no change
+const fmtOIChng = (n: number|null) =>
+  n == null ? '—' : n > 0 ? `+${fmtOI(n)}` : n < 0 ? `-${fmtOI(Math.abs(n))}` : '·'
 
 // Best bid/ask in one compact cell — illiquid far strikes commonly have no
 // depth at all, which is expected (thin MCX options liquidity away from ATM),
@@ -966,8 +967,8 @@ export default function OptionChain({ isPro: serverIsPro, preview = false, initi
 
                 const ceChngColor = row.CE.absChng > 0 ? C.up : row.CE.absChng < 0 ? C.dn : C.ink4
                 const peChngColor = row.PE.absChng > 0 ? C.up : row.PE.absChng < 0 ? C.dn : C.ink4
-                const ceOIColor   = row.CE.oiChange > 0 ? C.up : row.CE.oiChange < 0 ? C.dn : C.ink4
-                const peOIColor   = row.PE.oiChange > 0 ? C.up : row.PE.oiChange < 0 ? C.dn : C.ink4
+                const ceOIColor   = (row.CE.oiChange ?? 0) > 0 ? C.up : (row.CE.oiChange ?? 0) < 0 ? C.dn : C.ink4
+                const peOIColor   = (row.PE.oiChange ?? 0) > 0 ? C.up : (row.PE.oiChange ?? 0) < 0 ? C.dn : C.ink4
 
                 return (
                   <tr key={row.strike} ref={isATM ? atmRowRef : undefined} style={{ borderBottom: `1px solid ${C.bdr}`, borderTop: atmBT }}>
