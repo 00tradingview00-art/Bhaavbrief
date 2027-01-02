@@ -17,7 +17,8 @@
  * - mcx_expiry events take their date from data/kite-instruments.json, which
  *   the 08:45 IST rollover (kite-morning-auth.yml) keeps on the live
  *   front-month contract. They were hand-maintained and had all gone stale
- *   (Jul–Sep dates on 30 Sep, e.g. Gold's 5 Oct expiry was missing).
+ *   (Jul–Sep dates on 30 Sep, e.g. Gold's 5 Oct expiry was missing). Their
+ *   time is that date's session close; a saved 11:25 PM was wrong all year.
  * - manual events are left alone (irregular official schedules).
  * - EIA holiday weeks: RULES above is the *regular* weekday/time and has no
  *   concept of a US federal holiday — EIA shifts both the day and the time
@@ -30,7 +31,7 @@
  *   — a human has to refresh it; nothing here infers it automatically.
  */
 
-import { isUsDst } from './mcxHours.js'
+import { isUsDst, mcxCloseMinutesIST } from './mcxHours.js'
 
 // Weekday + time per rule_based event id. dow: 0=Sun..6=Sat; omit dow for a
 // release that comes out every day. US/Eastern-anchored releases use
@@ -178,9 +179,9 @@ export function applyComputedDates(events, now, instruments) {
     if (event.cadence_type === 'mcx_expiry') {
       const expiry = instruments?.[EXPIRY_INSTRUMENT[event.id]]?.expiry
       if (!expiry || !/^\d{4}-\d{2}-\d{2}$/.test(expiry)) return event
-      // Keep the event's own time of day (the session close it describes).
-      const time = String(event.next_release_utc).slice(10) || 'T17:55:00Z'
-      return { ...event, next_release_utc: `${expiry}${time}` }
+      // The session close on that date: 11:30 PM IST, or 11:55 PM in US winter time.
+      const close = new Date(Date.parse(`${expiry}T00:00:00+05:30`) + mcxCloseMinutesIST(expiry) * 60_000)
+      return { ...event, next_release_utc: close.toISOString() }
     }
     return event
   })
