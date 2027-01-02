@@ -76,8 +76,8 @@ describe('the evening brief', () => {
   test.each([
     ['a stale price', i => { i.snapshot.instruments.MCX_COPPER.stale = true }],
     ['a trade from an earlier day', i => { i.quotes.copper.last_trade_time = '2026-12-29 23:54:59' }],
-    ['two different previous closes before midnight', i => {
-      i.now = new Date('2026-12-30T18:25:00Z') // 11:55 PM
+    ['two different previous closes before the session ends', i => {
+      i.now = new Date('2026-12-30T18:20:00Z') // 11:50 PM
       i.snapshot.generatedAt = i.now.toISOString()
       i.quotes.copper.ohlc.close = 1141
     }],

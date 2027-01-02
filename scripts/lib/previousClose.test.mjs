@@ -8,11 +8,26 @@ const CRUDE = [candle('2026-12-29', 7433), candle('2026-12-30', 7225), candle('2
 describe('when the quote can be trusted', () => {
   test.each([
     ['9:30 AM', '2026-12-31T04:00:00Z', false],
-    ['11:59 PM', '2026-12-31T18:29:00Z', false],
+    ['11:50 PM, before the close', '2026-12-31T18:20:00Z', false],
+    ['11:55 PM, the close', '2026-12-31T18:25:00Z', true],
     ['midnight', '2026-12-31T18:30:00Z', true],
     ['2:59 AM', '2026-12-31T21:29:00Z', true],
   ])('at %s', (_, at, replaced) => {
     expect(quoteCloseMayBeReplaced('2026-12-31', new Date(at))).toBe(replaced)
+  })
+
+  test('New Year\'s Day closes at 5 PM, so a 9 PM run uses the history', () => {
+    expect(quoteCloseMayBeReplaced('2027-01-01', new Date('2027-01-01T11:29:00Z'))).toBe(false) // 4:59 PM
+    expect(quoteCloseMayBeReplaced('2027-01-01', new Date('2027-01-01T15:30:00Z'))).toBe(true) // 9 PM
+  })
+
+  test('a day that reopens at 5 PM is not over at noon', () => {
+    expect(quoteCloseMayBeReplaced('2027-03-10', new Date('2027-03-10T06:30:00Z'))).toBe(false)
+  })
+
+  test('in US summer time the session ends at 11:30 PM', () => {
+    expect(quoteCloseMayBeReplaced('2027-06-15', new Date('2027-06-15T17:55:00Z'))).toBe(false) // 11:25 PM
+    expect(quoteCloseMayBeReplaced('2027-06-15', new Date('2027-06-15T18:05:00Z'))).toBe(true) // 11:35 PM
   })
 
   test('Friday night, read on Saturday', () => {

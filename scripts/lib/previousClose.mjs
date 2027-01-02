@@ -10,13 +10,28 @@
  * come from a dated source: Kite's daily history for the same contract.
  */
 
-import { istDate } from './mcxSession.js'
+import { istParts, mcxCloseMinutesIST } from './mcxHours.js'
+import { getHolidayEarlyCloseMinutes, getSpecialOpenWindowMinutes } from './holidays.js'
 
 const MAX_GAP_PCT = 3 // between the day's own candle and the quote's last price
 
-/** True once midnight (IST) has passed on the session being reported. */
+/** When the session's trading stopped, in minutes after IST midnight. */
+function sessionEndMinutes(session) {
+  return getSpecialOpenWindowMinutes(session)?.end
+    ?? getHolidayEarlyCloseMinutes(session)
+    ?? mcxCloseMinutesIST(session)
+}
+
+/**
+ * True once the session being reported has ended. Replacements seen so far
+ * came after midnight, but nothing shows Kite waits for midnight, and on an
+ * early-close day (New Year's Day: 5 PM) the evening run comes hours after
+ * the session. Once trading has stopped the history answers just as well.
+ */
 export function quoteCloseMayBeReplaced(session, now = new Date()) {
-  return !!session && istDate(now) !== session
+  if (!session) return false
+  const { date, minutes } = istParts(now)
+  return date !== session || minutes >= sessionEndMinutes(session)
 }
 
 /**
