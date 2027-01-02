@@ -1,47 +1,30 @@
 {
-  "generatedAt": "2027-01-01T05:24:23.461Z",
+  "generatedAt": "2027-01-02T04:52:57.592Z",
   "overallStatus": "yellow",
   "health": {
-    "status": "yellow",
-    "issues": [
-      {
-        "level": "yellow",
-        "component": "content/briefs",
-        "message": "No brief dated 2027-01-01 or 2026-12-31"
-      }
-    ]
+    "status": "green",
+    "issues": []
   },
   "audit": {
     "learnIssues": [
       {
-        "field": "MCX Gold lot size description",
-        "currentValue": "Gold Mini contract with a 100g lot size",
-        "correctValue": "Gold Mini contract lot size is 100g, but this is not reflected in the ground-truth contract-specs.json which only lists the standard 1kg GOLD27FEBFUT contract",
-        "location": "FAQ schema - 'What is the MCX Gold lot size in 2026?' answer"
+        "field": "MCX Gold lot size reference year",
+        "currentValue": "2026",
+        "correctValue": "2027",
+        "location": "FAQ schema - 'What is the MCX Gold lot size in 2026?' question and answer"
       },
       {
-        "field": "MCX Gold margin estimate",
-        "currentValue": "Gold Mini requires approximately ₹55,000–₹75,000",
-        "correctValue": "Cannot verify against ground-truth data; no Gold Mini specs provided in contract-specs.json",
-        "location": "FAQ schema - 'What is the MCX Gold lot size in 2026?' answer"
-      },
-      {
-        "field": "NSE Gold trading hours",
-        "currentValue": "trades until 11:30 PM IST (11:55 PM from early November to mid-March)",
-        "correctValue": "MCX trades until 11:30 PM IST (11:55 PM from early November to mid-March) — the text conflates NSE Gold trading hours with MCX hours",
-        "location": "FAQ schema - 'What is the difference between NSE Gold Futures and MCX Gold?' answer"
+        "field": "MCX Gold trading hours end time",
+        "currentValue": "11:55 PM from early November to mid-March",
+        "correctValue": "Should verify current DST period (as of 2027-01-02, likely in DST period, but exact cutoff dates need confirmation against MCX official schedule)",
+        "location": "FAQ schema - NSE vs MCX Gold comparison answer"
       }
     ],
     "investIssues": [
       {
-        "item": "Metadata keyword currency",
-        "currentText": "2026",
-        "issue": "Keywords reference '2026' (e.g., 'best gold ETF India 2026', 'gold ETF tax India 2026') but today is 2027-01-01; keywords should be updated to 2027"
-      },
-      {
-        "item": "Page title currency",
-        "currentText": "Gold ETF, Silver ETF, Commodity MFs 2026",
-        "issue": "Title references 2026 but current date is 2027-01-01; should be updated to 2027"
+        "item": "Page metadata keywords",
+        "currentText": "Multiple instances of '2026' in keywords",
+        "issue": "Keywords reference 2026 (e.g., 'best gold ETF India 2026', 'MCX gold mini lot size margin 2026', 'MCX all commodity lot size list 2026'). Should be updated to 2027 for current relevance on 2027-01-02."
       }
     ],
     "circularImpact": []
