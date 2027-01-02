@@ -465,14 +465,16 @@ function CommodityFromQuery({ instrument, onCommodity }: { instrument: string; o
   return null
 }
 
-export default function OptionChain({ isPro: serverIsPro, preview = false, initialData = null }: { isPro: boolean; preview?: boolean; initialData?: OptionsData | null }) {
+// `defaultInstrument` is what the page is about. It matters when the server has no
+// chain to seed (initialData is null): without it, /options/gold-mini opened on Gold.
+export default function OptionChain({ isPro: serverIsPro, preview = false, initialData = null, defaultInstrument = 'GOLD' }: { isPro: boolean; preview?: boolean; initialData?: OptionsData | null; defaultInstrument?: string }) {
   // ISR-safe Pro check: server always passes isPro=false (preserves revalidate=60 cache
   // for the free, now-unconditional chain data). useIsPro() gives the live Redis-backed
   // truth client-side for the two remaining Pro-gated tabs (IV Skew, Volatility) — not
   // Clerk's cached publicMetadata, which nothing force-refreshes after a purchase.
   const clientIsPro = useIsPro()
   const isPro = serverIsPro || clientIsPro
-  const [instrument, setInstrument] = useState(initialData?.instrument ?? 'GOLD')
+  const [instrument, setInstrument] = useState(initialData?.instrument ?? defaultInstrument)
   const [expiry, setExpiry]         = useState<string|null>(null)
   const [data, setData]             = useState<OptionsData|null>(initialData)
   const [loading, setLoading]       = useState(false)

@@ -245,7 +245,7 @@ export default async function OptionsCommodityPage({ params }: Props) {
         </span>
       </div>
 
-      <OptionChain isPro={false} initialData={initialData} />
+      <OptionChain isPro={false} initialData={initialData} defaultInstrument={instrument} />
 
       <div style={{ marginTop: 32 }}>
         <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: 18, fontWeight: 500, color: 'var(--ink)', margin: '0 0 12px' }}>
