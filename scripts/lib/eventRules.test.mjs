@@ -107,8 +107,19 @@ describe('applyComputedDates', () => {
       now,
       { gold: { expiry: '2026-10-05' }, silver: { expiry: '2026-12-04' } },
     )
-    expect(gold.next_release_utc).toBe('2026-10-05T17:55:00Z')
-    expect(silver.next_release_utc).toBe('2026-12-04T17:55:00Z')
+    expect(gold.next_release_utc).toBe('2026-10-05T18:00:00.000Z') // 11:30 PM IST
+    expect(silver.next_release_utc).toBe('2026-12-04T18:25:00.000Z') // 11:55 PM IST, US winter time
+  })
+
+  it('changes the expiry time with the US clock (second Sunday of March, first of November)', () => {
+    const at = (expiry) => applyComputedDates(
+      [{ id: 'mcx_expiry_crude', cadence_type: 'mcx_expiry', next_release_utc: '2026-12-18T17:55:00Z' }],
+      now, { crude: { expiry } })[0].next_release_utc
+    expect(at('2027-01-19')).toBe('2027-01-19T18:25:00.000Z')
+    expect(at('2027-03-12')).toBe('2027-03-12T18:25:00.000Z')
+    expect(at('2027-03-15')).toBe('2027-03-15T18:00:00.000Z')
+    expect(at('2027-11-05')).toBe('2027-11-05T18:00:00.000Z')
+    expect(at('2027-11-08')).toBe('2027-11-08T18:25:00.000Z')
   })
 
   it('keeps an expiry event unchanged when the contract file lacks it', () => {
