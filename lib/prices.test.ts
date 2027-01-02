@@ -1,7 +1,7 @@
 import { describe, test, expect, vi, afterEach } from 'vitest'
 import fs from 'fs'
 import type { KiteQuote, InstrumentInfo } from './kite'
-import { deriveFromYahoo, buildMCXData, buildForexData, resolveTickerUsdinr } from './prices'
+import { deriveFromYahoo, buildMCXData, buildForexData, resolveTickerUsdinr, readWorldQuote } from './prices'
 
 afterEach(() => {
   vi.restoreAllMocks()
@@ -151,5 +151,52 @@ describe('resolveTickerUsdinr', () => {
 
   test('rejects values outside the plausible ₹82–₹110 range at every level', () => {
     expect(resolveTickerUsdinr({ ...kite, ltp: 5 }, { regularMarketPrice: 200, regularMarketChangePercent: 0 }, 0)).toEqual({ usdinr: 0, usdinrChangePct: 0 })
+  })
+})
+
+describe('readWorldQuote', () => {
+  const at = (iso: string) => Date.parse(iso) / 1000
+  const move = 5.605
+
+  test('US shut, no move from Yahoo (its real reply on Sat 2 January 2027): price alone, not 0', () => {
+    const meta = { regularMarketPrice: 42.54, chartPreviousClose: 41.553, shortName: 'Silver Mar 27', regularMarketTime: at('2026-12-31T21:59:58Z') }
+    expect(readWorldQuote('COMEX_SILVER', meta, new Date('2027-01-02T05:10:00Z')))
+      .toEqual({ regularMarketPrice: 42.54, regularMarketChangePercent: null })
+  })
+
+  test('US holiday while MCX trades: 31 December\'s move is not set beside 1 January\'s MCX move', () => {
+    const meta = { regularMarketPrice: 80.64, regularMarketChangePercent: move, regularMarketTime: at('2026-12-31T21:59:58Z') }
+    expect(readWorldQuote('WTI', meta, new Date('2027-01-01T12:00:00Z')))
+      .toEqual({ regularMarketPrice: 80.64, regularMarketChangePercent: null })
+  })
+
+  test('the weekend after that holiday: still not shown beside Friday 1 January\'s MCX move', () => {
+    const meta = { regularMarketPrice: 80.64, regularMarketChangePercent: move, regularMarketTime: at('2026-12-31T21:59:58Z') }
+    expect(readWorldQuote('WTI', meta, new Date('2027-01-02T05:10:00Z'))?.regularMarketChangePercent).toBeNull()
+    expect(readWorldQuote('WTI', meta, new Date('2027-01-03T12:00:00Z'))?.regularMarketChangePercent).toBeNull()
+  })
+
+  test.each([
+    ['trading hours',                '2027-01-05T12:00:00Z', '2027-01-05T11:58:00Z'],
+    ['the daily US break at 4 AM',   '2027-01-05T22:30:00Z', '2027-01-05T21:59:58Z'],
+    ['a normal Saturday',            '2027-01-09T05:00:00Z', '2027-01-08T21:59:58Z'],
+    ['a normal Sunday',              '2027-01-10T12:00:00Z', '2027-01-08T21:59:58Z'],
+    ['Monday before MCX opens',      '2027-01-11T02:00:00Z', '2027-01-11T01:58:00Z'],
+  ])('keeps Yahoo\'s own move: %s', (_, now, traded) => {
+    const meta = { regularMarketPrice: 80.64, regularMarketChangePercent: move, regularMarketTime: at(traded) }
+    expect(readWorldQuote('WTI', meta, new Date(now))).toEqual({ regularMarketPrice: 80.64, regularMarketChangePercent: move })
+  })
+
+  test('no price, or a rupee quote without a move, is left to the backup sources', () => {
+    const now = new Date('2027-01-02T05:10:00Z')
+    expect(readWorldQuote('WTI', null, now)).toBeNull()
+    expect(readWorldQuote('WTI', { regularMarketPrice: 0 }, now)).toBeNull()
+    expect(readWorldQuote('USDINR', { regularMarketPrice: 93.8 }, now)).toBeNull()
+  })
+
+  test('deriveFromYahoo passes an unknown move on as null', () => {
+    const d = deriveFromYahoo({ 'SI=F': { regularMarketPrice: 42.54, regularMarketChangePercent: null } })
+    expect(d.comexSilver).toBe(42.54)
+    expect(d.silverPct).toBeNull()
   })
 })

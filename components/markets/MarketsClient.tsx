@@ -490,7 +490,7 @@ export default function MarketsClient({ initialPrices, eiaData, sparklines, opti
             { label: 'COMEX Silver', exch: 'COMEX', price: p.comexSilver, pct: p.silverComexPct, unit: '/oz',    fmt: (v: number) => fmtUSD(v, 3) },
             { label: 'WTI Crude',    exch: 'NYMEX', price: p.wti,         pct: p.crudePct,       unit: '/bbl',   fmt: fmtUSD },
             { label: 'Henry Hub',    exch: 'NYMEX', price: p.henryHub,    pct: p.gasPct,         unit: '/mmBtu', fmt: fmtUSD },
-          ] as { label: string; exch: string; price: number | undefined; pct: number | undefined; unit: string; fmt: (v: number) => string }[]).map(({ label, exch, price, pct, unit, fmt }) => {
+          ] as { label: string; exch: string; price: number | undefined; pct: number | null | undefined; unit: string; fmt: (v: number) => string }[]).map(({ label, exch, price, pct, unit, fmt }) => {
             const isUp = (pct ?? 0) >= 0
             const EXCH_STYLE: Record<string, { bg: string; color: string }> = {
               COMEX: { bg: '#EEF2FF', color: '#3730A3' },
@@ -505,7 +505,7 @@ export default function MarketsClient({ initialPrices, eiaData, sparklines, opti
                     <Pill tone="neutral" size="xs" style={{ background: exStyle.bg, color: exStyle.color, border: 'none', fontWeight: 700 }}>{exch}</Pill>
                     <span style={{ fontSize: 10, fontWeight: 600, letterSpacing: '0.3px', textTransform: 'uppercase', color: 'var(--ink-3)' }}>{label}</span>
                   </div>
-                  {pct !== undefined && (
+                  {pct != null && (price ?? 0) > 0 && (
                     <Pill tone={isUp ? 'up' : 'down'} size="xs" style={{ fontWeight: 600 }}>
                       {isUp ? '▲' : '▼'} {fmtPct(pct)}
                     </Pill>

@@ -10,8 +10,9 @@
  */
 
 import { unstable_cache } from 'next/cache'
+import { tradingSessionDate } from '../scripts/lib/mcxSession.js'
 import { resolveUsdinr } from '../scripts/lib/resolveUsdinr.mjs'
-import { WORLD_SYMBOLS, yahooChartUrl, parseWorldQuote } from '../scripts/lib/worldQuotes.mjs'
+import { WORLD_SYMBOLS, yahooChartUrl, parseWorldQuote, markIfShut } from '../scripts/lib/worldQuotes.mjs'
 import { KiteClient, type KiteQuote, type InstrumentInfo } from './kite'
 import { isMcxOpen, getSessionNote } from './tradingCalendar'
 import fs from 'fs'
@@ -80,7 +81,7 @@ function loadInstrumentTokens(): InstrumentTokens {
 
 interface QuoteShape {
   regularMarketPrice:         number
-  regularMarketChangePercent: number
+  regularMarketChangePercent: number | null  // null = not known, never shown as 0%
 }
 
 const TD_SYMBOL_MAP: Record<string, string> = {
@@ -177,10 +178,42 @@ const fetchAlphaVantageCached = unstable_cache(fetchAlphaVantage, ['av-prices-v2
 
 // ── Yahoo Finance v8 (primary COMEX/NYMEX source — no key, intraday) ──────────
 
+/** The MCX session whose prices are on show: today's, or the last one on a day MCX is shut. */
+function sessionOnShow(now: Date): string | null {
+  for (let day = 0; day < 10; day++) {
+    const session = tradingSessionDate(new Date(now.getTime() - day * 86_400_000))
+    if (session) return session
+  }
+  return null
+}
+
+/**
+ * One Yahoo price for the live feed. While US futures are shut Yahoo can send
+ * the last price without the day's move. Dropping that price showed silver,
+ * Brent, copper and gas as 0 on 2 January 2027, and WTI with an older move
+ * from the backup source. So the price is kept and the move left out. It is
+ * also left out when Yahoo does send one but it is from before the MCX session
+ * on show, because pages set the two moves side by side.
+ */
+export function readWorldQuote(
+  key: string,
+  meta: { regularMarketPrice?: number; regularMarketTime?: number } | null | undefined,
+  now: Date,
+): QuoteShape | null {
+  const live = parseWorldQuote(meta)
+  if (key === 'USDINR') { // not a US future, and it has its own backups
+    return live && { regularMarketPrice: live.price, regularMarketChangePercent: live.changePct }
+  }
+  const price = meta?.regularMarketPrice
+  if (!price || !(price > 0)) return null
+  const quote = markIfShut(live, meta, sessionOnShow(now), now) as { changePct: number; marketShut?: boolean } | null
+  return { regularMarketPrice: price, regularMarketChangePercent: quote && !quote.marketShut ? quote.changePct : null }
+}
+
 async function fetchYahooComex(): Promise<Record<string, QuoteShape>> {
   const map: Record<string, QuoteShape> = {}
   await Promise.all(
-    Object.values(WORLD_SYMBOLS).map(async (symbol) => {
+    Object.entries(WORLD_SYMBOLS).map(async ([key, symbol]) => {
       try {
         const r = await fetch(
           yahooChartUrl(symbol),
@@ -188,12 +221,8 @@ async function fetchYahooComex(): Promise<Record<string, QuoteShape>> {
         )
         if (!r.ok) return
         const { chart } = await r.json()
-        const quote = parseWorldQuote(chart?.result?.[0]?.meta)
-        if (!quote) return
-        map[symbol] = {
-          regularMarketPrice:         quote.price,
-          regularMarketChangePercent: quote.changePct,
-        }
+        const quote = readWorldQuote(key, chart?.result?.[0]?.meta, new Date())
+        if (quote) map[symbol] = quote
       } catch {}
     })
   )
@@ -290,12 +319,12 @@ export function deriveFromYahoo(yahoo: Record<string, QuoteShape>) {
   return {
     brent, comexGold, comexSilver: comexSilv,
     wti, comexCopper: comexCu, henryHub,
-    goldPct:   yahoo['GC=F']?.regularMarketChangePercent    ?? 0,
-    silverPct: yahoo['SI=F']?.regularMarketChangePercent    ?? 0,
-    crudePct:  yahoo['CL=F']?.regularMarketChangePercent    ?? 0,
-    brentPct:  yahoo['BZ=F']?.regularMarketChangePercent    ?? 0,
-    copperPct: yahoo['HG=F']?.regularMarketChangePercent    ?? 0,
-    gasPct:    yahoo['NG=F']?.regularMarketChangePercent    ?? 0,
+    goldPct:   yahoo['GC=F']?.regularMarketChangePercent    ?? null,
+    silverPct: yahoo['SI=F']?.regularMarketChangePercent    ?? null,
+    crudePct:  yahoo['CL=F']?.regularMarketChangePercent    ?? null,
+    brentPct:  yahoo['BZ=F']?.regularMarketChangePercent    ?? null,
+    copperPct: yahoo['HG=F']?.regularMarketChangePercent    ?? null,
+    gasPct:    yahoo['NG=F']?.regularMarketChangePercent    ?? null,
   }
 }
 
@@ -380,16 +409,17 @@ export interface PriceData {
   brent:          number
   comexCopper:    number
   henryHub:       number
-  goldComexPct:   number
-  silverComexPct: number
-  crudePct:       number
-  brentPct:       number
-  copperComexPct: number
-  gasPct:         number
+  // null = the day's move isn't known (US market shut): show the price alone
+  goldComexPct:   number | null
+  silverComexPct: number | null
+  crudePct:       number | null
+  brentPct:       number | null
+  copperComexPct: number | null
+  gasPct:         number | null
 
-  gold:   MCXData & { comex: number; comexChangePct: number }
-  silver: MCXData & { comex: number; comexChangePct: number }
-  crude:  MCXData & { wti: number; wtiChangePct: number; brent: number; brentChangePct: number }
+  gold:   MCXData & { comex: number; comexChangePct: number | null }
+  silver: MCXData & { comex: number; comexChangePct: number | null }
+  crude:  MCXData & { wti: number; wtiChangePct: number | null; brent: number; brentChangePct: number | null }
   copper:    MCXData
   natgas:    MCXData
   zinc?:     MCXData

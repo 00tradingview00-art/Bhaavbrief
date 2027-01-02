@@ -26,7 +26,7 @@ function fmtPct(p: number): string {
 interface Item {
   label: string
   price: string
-  pct:   number
+  pct:   number | null
 }
 
 // No hardcoded fallback prices — show dashes until live data arrives.
@@ -93,11 +93,11 @@ export default function TickerStrip({ initialPrices }: { initialPrices?: PriceDa
       </span>
       <span style={{
         fontFamily: 'var(--font-sans)', fontWeight: 500,
-        color: item.pct > 0  ? '#4ADE80'
-             : item.pct < 0  ? '#F87171'
+        color: (item.pct ?? 0) > 0  ? '#4ADE80'
+             : (item.pct ?? 0) < 0  ? '#F87171'
              : 'rgba(255,255,255,0.35)',
       }}>
-        {fmtPct(item.pct)}
+        {item.pct != null && fmtPct(item.pct)}
       </span>
     </span>
   )
